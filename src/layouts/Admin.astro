@@ -3,6 +3,7 @@
 import '../styles/situs/dasar.css';
 import '../styles/admin.css';
 import Ikon from '../components/situs/Ikon.astro';
+import { jumlahBaru } from '../lib/pesan.ts';
 
 interface Props {
   judul: string;
@@ -16,6 +17,7 @@ const MENU = [
   { teks: 'Proyek', url: '/admin/proyek', ikon: 'tiket' },
   { teks: 'Keahlian', url: '/admin/keahlian', ikon: 'gerbong' },
   { teks: 'Profil', url: '/admin/profil', ikon: 'orang' },
+  { teks: 'Pesan', url: '/admin/pesan', ikon: 'surat', baru: await jumlahBaru() },
 ];
 const jalur = Astro.url.pathname.replace(/\/$/, '');
 const di = (url: string) => (url === '/admin' ? jalur === url : jalur.startsWith(url));
@@ -63,6 +65,12 @@ const di = (url: string) => (url === '/admin' ? jalur === url : jalur.startsWith
               <use href={`#i-${m.ikon}`} />
             </svg>
             {m.teks}
+            {!!m.baru && (
+              <span class="baru">
+                {m.baru > 99 ? '99+' : m.baru}
+                <span class="hanya-suara"> pesan baru</span>
+              </span>
+            )}
           </a>
         ))}
       </nav>

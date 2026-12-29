@@ -10,9 +10,9 @@ export const PROFIL = {
   kalimat: '',
   email: 'shakaarisyaa@gmail.com',
   tautan: [
-    { teks: 'LinkedIn', url: 'https://www.linkedin.com/in/shaka-arisya-3b92601a7/' },
     { teks: 'GitHub', url: 'https://github.com/ShakaArs' },
-    { teks: 'Blog', url: 'https://shakaars.blogspot.com/' },
+    { teks: 'Instagram', url: 'https://www.instagram.com/shaka_ars/' },
+    { teks: 'LinkedIn', url: 'https://www.linkedin.com/in/shaka-arisya/' },
   ],
   kaki: 'Situs pribadi, tidak berafiliasi dengan PT Kereta Api Indonesia (Persero).',
   tema: 'Cara saya belajar dan bekerja mirip naik kereta. Di *gerbong* ada teman, rekan, dan atasan yang ikut di perjalanan yang sama. *Barang bawaannya* skill saya, ada yang dibawa dari awal, ada juga yang baru didapat di tengah jalan. *Stasiun* jadi tempat berhenti dan belajar, lalu saya lanjut ke stasiun berikutnya.',

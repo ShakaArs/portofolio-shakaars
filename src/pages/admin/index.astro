@@ -2,8 +2,9 @@
 /* Ringkasan: apa saja yang masih kosong di website, lengkap dengan jalan pintasnya. */
 import Admin from '../../layouts/Admin.astro';
 import { daftarProyek, daftarStasiun } from '../../lib/kelola.ts';
+import { jumlahBaru } from '../../lib/pesan.ts';
 
-const [stasiun, proyek] = await Promise.all([daftarStasiun(), daftarProyek()]);
+const [stasiun, proyek, baru] = await Promise.all([daftarStasiun(), daftarProyek(), jumlahBaru()]);
 const tanpaKenangan = stasiun.filter((s) => s.tampil && !s.kenangan);
 const tanpaCerita = proyek.filter((p) => p.tampil && !p.cerita);
 const sembunyi = [
@@ -26,6 +27,17 @@ const DAFTAR = [
 ---
 
 <Admin judul="Ringkasan">
+  {!!baru && (
+    <a class="ada-pesan" href="/admin/pesan">
+      <svg class="ik" aria-hidden="true">
+        <use href="#i-surat" />
+      </svg>
+      Ada {baru} pesan baru
+      <svg class="ik kc" aria-hidden="true">
+        <use href="#i-kanan" />
+      </svg>
+    </a>
+  )}
   <div class="pintas">
     <a class="pil jingga" href="/admin/proyek/baru">
       <svg class="ik kc" aria-hidden="true">

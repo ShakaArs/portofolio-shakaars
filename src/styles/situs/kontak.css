@@ -18,12 +18,46 @@
   line-height: 1.04;
   text-wrap: balance;
 }
-.pesan label {
+.isi-pesan {
   display: flex;
   flex-direction: column;
   gap: 0.375rem;
+}
+.pesan label {
   font-size: 1rem;
   font-weight: 600;
+}
+.isi-pesan small {
+  color: var(--redup);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.isi-pesan small:empty,
+.kabar-pesan:empty {
+  display: none;
+}
+.isi-pesan .galat,
+.kabar-pesan.salah {
+  color: #a5211a;
+}
+.isi-pesan .galat {
+  font-weight: 600;
+}
+.pesan [aria-invalid] {
+  border-color: #b3261e;
+}
+.kabar-pesan {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  scroll-margin-top: 5rem;
+}
+.jebakan {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 .pesan :is(input, textarea) {
   width: 100%;
@@ -55,7 +89,7 @@
   background: var(--biru);
 }
 .celah {
-  height: 23.75rem;
+  min-height: 23.75rem;
   margin: -0.5625rem 1.125rem 0;
   overflow: hidden;
 }
@@ -88,6 +122,7 @@
   font-size: 1.125rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 .penumpang {
   display: flex;

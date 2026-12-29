@@ -1,6 +1,7 @@
 /* Bentuk tabel di database. Kalau menambah kolom, tulis juga perubahannya sebagai berkas SQL baru di db/migrasi. */
 import { blob, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { NAMA_BARANG } from '../barang.ts';
+import { NAMA_LAYANAN } from '../layanan.ts';
 
 export const SUASANA = ['pagi', 'cerah', 'siang', 'sore', 'emas', 'senja', 'malam'] as const;
 /** Orang-orang yang bergerak di peron. Gambar dan gerakannya ada di src/scripts/situs/mesin/orang.js */
@@ -124,6 +125,27 @@ export const media = sqliteTable('media', {
   dibuat: integer('dibuat').notNull(),
 });
 
+/** Pesan dari formulir kontak. `kontak` berisi email, atau nomor yang sudah diawali kode negara. */
+export const pesan = sqliteTable('pesan', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  nama: text('nama').notNull(),
+  kontak: text('kontak').notNull(),
+  isi: text('isi').notNull(),
+  saat: integer('saat').notNull(),
+  dibaca: integer('dibaca', { mode: 'boolean' }).notNull().default(false),
+});
+
+/** Ke mana kabar pesan baru dikirim. Hanya satu baris, dan tidak pernah dibaca halaman depan. */
+export const notifikasi = sqliteTable('notifikasi', {
+  id: integer('id').primaryKey(),
+  aktif: integer('aktif', { mode: 'boolean' }).notNull().default(false),
+  layanan: text('layanan', { enum: NAMA_LAYANAN }).notNull(),
+  nomor: text('nomor').notNull(),
+  token: text('token').notNull(),
+  terakhir: integer('terakhir').notNull().default(0),
+  galat: text('galat').notNull().default(''),
+});
+
 export const pengelola = sqliteTable('pengelola', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   nama: text('nama').notNull().unique(),
@@ -138,7 +160,7 @@ export const sesi = sqliteTable('sesi', {
   habis: integer('habis').notNull(),
 });
 
-/** Percobaan masuk yang gagal, untuk menahan tebakan kata sandi. */
+/** Percobaan yang berulang, untuk menahan tebakan kata sandi dan pesan beruntun. */
 export const percobaan = sqliteTable('percobaan', {
   kunci: text('kunci').primaryKey(),
   jumlah: integer('jumlah').notNull(),

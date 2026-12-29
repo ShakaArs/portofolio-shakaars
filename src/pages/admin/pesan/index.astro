@@ -1,0 +1,82 @@
+---
+/* Daftar pesan dari formulir kontak. Yang tampil di sini langsung dihitung sudah dibaca. */
+import Hapus from '../../../components/admin/Hapus.astro';
+import Admin from '../../../layouts/Admin.astro';
+import { lihatNotifikasi } from '../../../lib/notifikasi.ts';
+import { bukaPesan } from '../../../lib/pesan.ts';
+
+const sebelum = Number(Astro.url.searchParams.get('sebelum')) || undefined;
+const [{ daftar, masihAda }, notif] = await Promise.all([bukaPesan(sebelum), lihatNotifikasi()]);
+const jam = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'Asia/Jakarta',
+});
+const balas = (kontak: string) =>
+  kontak.includes('@')
+    ? { teks: 'Balas lewat email', url: `mailto:${encodeURIComponent(kontak).replace('%40', '@')}` }
+    : { teks: 'Balas lewat WhatsApp', url: `https://wa.me/${kontak.slice(1)}` };
+---
+
+<Admin judul="Pesan">
+  <a slot="kanan" class="pil garis" href="/admin/pesan/whatsapp">
+    Notifikasi WhatsApp
+  </a>
+  <p class="antar">
+    {notif?.aktif
+      ? 'Setiap ada pesan baru, Anda dikabari lewat WhatsApp.'
+      : 'Notifikasi WhatsApp belum dinyalakan. Pesannya tetap masuk ke sini.'}
+  </p>
+  {notif?.aktif && notif.galat && (
+    <p class="kabar salah">
+      Notifikasi terakhir gagal. {notif.galat} <a href="/admin/pesan/whatsapp">Perbaiki</a>
+    </p>
+  )}
+  <ul class="surat">
+    {daftar.map((p) => (
+      <li>
+        <header>
+          <h2>{p.nama}</h2>
+          {!p.dibaca && <b>Baru</b>}
+          <time datetime={new Date(p.saat).toISOString()}>{jam.format(p.saat)} WIB</time>
+        </header>
+        <p class="dari">{p.kontak}</p>
+        <p class="bunyi">{p.isi}</p>
+        <div class="tindakan">
+          <a class="tambah" href={balas(p.kontak).url} target="_blank" rel="noreferrer">
+            {balas(p.kontak).teks}
+          </a>
+          <Hapus
+            aksi="hapusPesan"
+            id={String(p.id)}
+            apa="pesan"
+            tombol="Hapus"
+            nama={`pesan dari ${p.nama}`}
+            akibat="Pesan yang sudah dihapus tidak bisa dikembalikan."
+            lanjut="/admin/pesan"
+          />
+        </div>
+      </li>
+    ))}
+  </ul>
+  {!daftar.length && (
+    <p class="kosong">
+      {sebelum
+        ? 'Tidak ada pesan yang lebih lama.'
+        : 'Belum ada pesan. Yang dikirim pengunjung akan muncul di sini.'}
+    </p>
+  )}
+  {masihAda && (
+    <p class="lebih-lama">
+      <a class="tambah" href={`/admin/pesan?sebelum=${daftar.at(-1)!.id}`}>
+        Lihat pesan yang lebih lama
+      </a>
+    </p>
+  )}
+</Admin>
+<script>
+  import '../../../scripts/admin/utama.ts';
+</script>

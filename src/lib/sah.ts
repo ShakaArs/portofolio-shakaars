@@ -2,8 +2,10 @@
 import { z } from 'astro/zod';
 import { NAMA_BARANG } from './barang.ts';
 import { JENIS, ORANG, SUASANA } from './db/skema.ts';
+import { NAMA_LAYANAN } from './layanan.ts';
 import { LABEL_UCAPAN, type Ucapan } from './pengaturan.ts';
 import { SANDI_MINIMAL } from './sandi.ts';
+import { nomorLengkap } from './teks.ts';
 
 const teks = (maks: number) => z.string().trim().max(maks, `Paling banyak ${maks} karakter.`);
 const wajib = (maks: number) => teks(maks).min(1, 'Belum diisi.');
@@ -168,6 +170,33 @@ export const sahSandi = z
   })
   .refine((s) => s.baru === s.ulang, { path: ['ulang'], message: 'Tidak sama dengan yang di atas.' });
 
+const sebaris = (maks: number) => wajib(maks).transform((s) => s.replace(/\s+/g, ' '));
+
+/** Formulir kontak di halaman depan. Satu-satunya isian yang datang dari pengunjung. */
+export const sahPesan = z.object({
+  nama: sebaris(60),
+  kontak: wajib(100).transform((s, ctx) => {
+    const kontak = s.includes('@') ? (z.email().safeParse(s).data ?? '') : nomorLengkap(s);
+    if (!kontak) ctx.addIssue({ code: 'custom', message: 'Isi email atau nomor yang bisa saya hubungi.' });
+    return kontak;
+  }),
+  isi: wajib(500),
+  /** Kolom yang tidak terlihat. Hanya robot yang mengisinya. */
+  jebakan: z.string().max(200).default(''),
+});
+
+export const sahNotifikasi = z.object({
+  aktif: z.boolean(),
+  layanan: z.enum(NAMA_LAYANAN, 'Pilih salah satu.'),
+  nomor: teks(30).transform((s, ctx) => {
+    const nomor = nomorLengkap(s);
+    if (s && !nomor) ctx.addIssue({ code: 'custom', message: 'Nomornya belum benar. Contoh: 081234567890' });
+    return nomor;
+  }),
+  token: teks(200).regex(/^[\x21-\x7e]*$/, 'Token tidak boleh memuat spasi.'),
+});
+
+export type IsianNotifikasi = z.infer<typeof sahNotifikasi>;
 export type IsianStasiun = z.infer<typeof sahStasiun>;
 export type IsianProyek = z.infer<typeof sahProyek>;
 export type IsianGerbong = z.infer<typeof sahGerbong>;

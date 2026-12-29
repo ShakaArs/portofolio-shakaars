@@ -54,7 +54,7 @@
     min-height: 0;
   }
   .celah {
-    height: auto;
+    min-height: 0;
   }
 }
 

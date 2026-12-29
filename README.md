@@ -33,9 +33,16 @@ npm run dev
 | Proyek     | Tiket proyek, gambar, tautan, dan halaman cerita                                                     |
 | Keahlian   | Isi tiga gerbong                                                                                     |
 | Profil     | Nama, kalimat pembuka, email, tautan, ucapan karakter, teks untuk Google                             |
+| Pesan      | Pesan dari formulir kontak, dan notifikasi WhatsApp                                                  |
 | Akun       | Keluar dan ganti kata sandi                                                                          |
 
 Perubahan langsung tampil di website setelah disimpan.
+
+## Pesan dan notifikasi WhatsApp
+
+Pesan dari formulir kontak masuk ke menu **Pesan** di admin. Satu pengunjung dibatasi 4 pesan per 10 menit, dan semuanya 100 pesan per hari.
+
+Supaya dikabari lewat WhatsApp, buka **Pesan**, **Notifikasi WhatsApp**, lalu ikuti langkah di sana. Pengirimnya layanan pihak ketiga, Fonnte atau CallMeBot. Nomor dan token-nya tersimpan di database dan tidak pernah tampil di halaman depan. Menambah layanan lain cukup di `src/lib/layanan.ts` dan `src/lib/notifikasi.ts`.
 
 ## Perintah
 

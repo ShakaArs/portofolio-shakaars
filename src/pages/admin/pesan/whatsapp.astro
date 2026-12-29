@@ -1,0 +1,110 @@
+---
+/* Ke mana kabar pesan baru dikirim, dan lewat layanan apa. */
+import Kolom from '../../../components/admin/Kolom.astro';
+import Saklar from '../../../components/admin/Saklar.astro';
+import Simpan from '../../../components/admin/Simpan.astro';
+import Admin from '../../../layouts/Admin.astro';
+import { LAYANAN, NAMA_LAYANAN } from '../../../lib/layanan.ts';
+import { lihatNotifikasi } from '../../../lib/notifikasi.ts';
+
+const n = await lihatNotifikasi();
+const dipilih = n?.layanan ?? 'fonnte';
+const saat = n?.terakhir
+  ? new Intl.DateTimeFormat('id-ID', {
+      dateStyle: 'long',
+      timeStyle: 'short',
+      timeZone: 'Asia/Jakarta',
+    }).format(n.terakhir) + ' WIB'
+  : '';
+---
+
+<Admin judul="Notifikasi WhatsApp" kembali={{ teks: 'Pesan', url: '/admin/pesan' }} formulir>
+  <form
+    data-aksi="simpanNotifikasi"
+    data-jadi="Tersimpan. Kirim pesan coba untuk memastikan."
+    data-jaga
+    novalidate
+  >
+    <section class="bagian">
+      <Saklar
+        nama="aktif"
+        label="Kabari saya kalau ada pesan baru"
+        petunjuk="Isinya nama, pesan, dan tautan ke halaman ini. Paling banyak 20 kali sehari."
+        nyala={n?.aktif ?? false}
+      />
+      <div class="saklar-bawah isi-bagian sempit">
+        <Kolom
+          nama="nomor"
+          label="Nomor WhatsApp Anda"
+          nilai={n?.nomor}
+          maks={30}
+          contoh="081234567890"
+          petunjuk="Tidak pernah ditampilkan di website."
+        />
+      </div>
+    </section>
+    <section class="bagian">
+      <h2>Dikirim lewat</h2>
+      <p>
+        Keduanya layanan pihak ketiga, bukan resmi dari WhatsApp. Nama dan isi pesan pengunjung ikut lewat
+        server mereka.
+      </p>
+      <div class="pilihan" role="radiogroup" aria-label="Dikirim lewat">
+        {NAMA_LAYANAN.map((k) => (
+          <label>
+            <input type="radio" name="layanan" value={k} checked={k === dipilih} />
+            <b>{LAYANAN[k].nama}</b>
+            <span>{LAYANAN[k].catatan}</span>
+          </label>
+        ))}
+      </div>
+      {NAMA_LAYANAN.map((k) => (
+        <div data-layanan={k} hidden={k !== dipilih}>
+          <h3>Cara memasang {LAYANAN[k].nama}</h3>
+          <ol class="langkah">
+            {LAYANAN[k].langkah.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ol>
+          <p>
+            <a class="tambah" href={LAYANAN[k].situs} target="_blank" rel="noreferrer">
+              Buka {LAYANAN[k].nama}
+              <svg class="ik kc" aria-hidden="true">
+                <use href="#i-luar" />
+              </svg>
+            </a>
+          </p>
+        </div>
+      ))}
+      <div class="isi-bagian sempit">
+        <Kolom
+          nama="token"
+          label="Token atau API key"
+          jenis="password"
+          lengkapi="new-password"
+          maks={200}
+          petunjuk={
+            n?.adaToken
+              ? 'Sudah tersimpan. Kosongkan kalau tidak diganti.'
+              : 'Setelah disimpan, token-nya tidak ditampilkan lagi.'
+          }
+        />
+      </div>
+    </section>
+    <section class="bagian">
+      <h2>Coba dulu</h2>
+      <p>Simpan pengaturannya, lalu kirim satu pesan ke WhatsApp Anda.</p>
+      <button type="button" class="tambah" data-coba>
+        Kirim pesan coba
+      </button>
+      <p class:list={['kabar', { salah: n?.galat }]} role="status" data-kabar-coba>
+        {saat && (n!.galat ? `Terakhir gagal, ${saat}. ${n!.galat}` : `Terakhir terkirim ${saat}.`)}
+      </p>
+    </section>
+    <Simpan />
+  </form>
+</Admin>
+<script>
+  import '../../../scripts/admin/utama.ts';
+  import '../../../scripts/admin/notifikasi.ts';
+</script>

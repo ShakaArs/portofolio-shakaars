@@ -1,6 +1,7 @@
 /* Masuk, keluar, dan sesi pengelola. Kunci sesi hanya ada di cookie; yang disimpan di database sidik jarinya. */
 import { createHash, randomBytes } from 'node:crypto';
-import { and, eq, gt, lt, ne, sql } from 'drizzle-orm';
+import { and, eq, gt, lt, ne } from 'drizzle-orm';
+import { catatPercobaan } from './batas.ts';
 import { db } from './db/klien.ts';
 import { pengelola, percobaan, sesi } from './db/skema.ts';
 import { acakSandi, cocokSandi } from './sandi.ts';
@@ -19,22 +20,8 @@ let umpan: Promise<string> | undefined;
 export async function masuk(nama: string, sandi: string, alamat: string) {
   const saat = Date.now(),
     kunciCoba = `${alamat}|${nama.toLowerCase()}`;
-  // Dihitung dulu sebelum diperiksa, jadi permintaan yang datang bersamaan tetap terhitung semua
-  const [coba] = await db
-    .insert(percobaan)
-    .values({ kunci: kunciCoba, jumlah: 1, sampai: saat + LAMA_KUNCI })
-    .onConflictDoUpdate({
-      target: percobaan.kunci,
-      set: {
-        jumlah: sql`CASE WHEN ${percobaan.sampai} < ${saat} THEN 1 ELSE ${percobaan.jumlah} + 1 END`,
-        sampai: sql`CASE WHEN ${percobaan.sampai} < ${saat} OR ${percobaan.jumlah} < ${MAKS_COBA} THEN ${saat + LAMA_KUNCI} ELSE ${percobaan.sampai} END`,
-      },
-    })
-    .returning();
-  if (coba.jumlah > MAKS_COBA) {
-    const menit = Math.max(1, Math.ceil((coba.sampai - saat) / 60_000));
-    return { galat: `Terlalu banyak percobaan. Coba lagi ${menit} menit lagi.` };
-  }
+  const menit = await catatPercobaan(kunciCoba, MAKS_COBA, LAMA_KUNCI);
+  if (menit) return { galat: `Terlalu banyak percobaan. Coba lagi ${menit} menit lagi.` };
 
   const [orang] = await db.select().from(pengelola).where(eq(pengelola.nama, nama.toLowerCase()));
   const benar = await cocokSandi(

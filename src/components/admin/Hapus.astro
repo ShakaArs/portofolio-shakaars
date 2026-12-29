@@ -1,14 +1,15 @@
 ---
 /* Tombol hapus dengan pertanyaan lebih dulu. */
 interface Props {
-  aksi: 'hapusStasiun' | 'hapusProyek';
+  aksi: 'hapusStasiun' | 'hapusProyek' | 'hapusPesan';
   id: string;
   apa: string;
+  tombol?: string;
   nama: string;
   akibat: string;
   lanjut: string;
 }
-const { aksi, id, apa, nama, akibat, lanjut } = Astro.props;
+const { aksi, id, apa, tombol = `Hapus ${apa} ini`, nama, akibat, lanjut } = Astro.props;
 ---
 
 <div class="hapus" data-hapus={aksi} data-id={id} data-lanjut={lanjut}>
@@ -16,10 +17,10 @@ const { aksi, id, apa, nama, akibat, lanjut } = Astro.props;
     <svg class="ik kc">
       <use href="#i-buang"></use>
     </svg>
-    Hapus {apa} ini
+    {tombol}
   </button>
-  <dialog aria-labelledby="hapus-judul">
-    <h2 id="hapus-judul">Hapus {nama}?</h2>
+  <dialog aria-labelledby={`hapus-${id}`}>
+    <h2 id={`hapus-${id}`}>Hapus {nama}?</h2>
     <p>{akibat}</p>
     <p class="kabar salah" role="alert" data-kabar></p>
     <div>

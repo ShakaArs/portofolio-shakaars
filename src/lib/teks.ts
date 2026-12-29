@@ -37,5 +37,16 @@ export function siput(teks: string) {
   );
 }
 
+/** "0812-3456-789" menjadi "+628123456789". Kosong kalau bukan nomor telepon. */
+export function nomorLengkap(teks: string) {
+  let n = teks.replace(/[\s().-]/g, '');
+  if (!/^\+?\d+$/.test(n)) return '';
+  if (n.startsWith('+')) n = n.slice(1);
+  else if (n.startsWith('00')) n = n.slice(2);
+  else if (/^[08]/.test(n)) n = '62' + n.replace(/^0/, '');
+  n = n.replace(/^620/, '62');
+  return /^[1-9]\d{8,14}$/.test(n) ? '+' + n : '';
+}
+
 /** Data untuk ditaruh di dalam <script>. Tanda < diganti supaya isinya tidak bisa menutup tag-nya. */
 export const jsonAman = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');

@@ -9,18 +9,40 @@ const { profil } = Astro.props;
 
 <section id="kontak" class="bagian">
   <div class="pesan">
-    <form id="form">
+    <form id="form" novalidate>
       <h2>Kereta berikutnya berangkat bersama Anda</h2>
-      <label>
-        Nama
-        <input id="nama" type="text" maxlength="28" autocomplete="name" />
-      </label>
-      <label>
-        Pesan<textarea id="pesan" maxlength="150"></textarea>
-      </label>
+      <div class="isi-pesan">
+        <label for="nama">Nama</label>
+        <input id="nama" type="text" maxlength="60" autocomplete="name" aria-describedby="g-nama" />
+        <small class="galat" id="g-nama"></small>
+      </div>
+      <div class="isi-pesan">
+        <label for="kontakmu">Email atau nomor WhatsApp</label>
+        <input
+          id="kontakmu"
+          type="text"
+          maxlength="100"
+          autocomplete="email"
+          autocapitalize="none"
+          spellcheck="false"
+          aria-describedby="g-kontak p-kontak"
+        />
+        <small id="p-kontak">Hanya saya pakai untuk membalas pesan ini.</small>
+        <small class="galat" id="g-kontak"></small>
+      </div>
+      <div class="isi-pesan">
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" maxlength="500" aria-describedby="g-isi"></textarea>
+        <small class="galat" id="g-isi"></small>
+      </div>
+      <!-- Tidak terlihat oleh pengunjung. Yang mengisinya pasti robot, dan pesannya ditolak. -->
+      <div class="jebakan" aria-hidden="true">
+        <input name="jebakan" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <p class="kabar-pesan" id="kabar-pesan" role="status"></p>
       <div class="tombol">
         <button class="pil jingga" type="submit" id="cetak">
-          Cetak tiket
+          Cetak dan kirim
         </button>
         <a class="pil" id="kirim" href={`mailto:${profil.email}`} hidden>
           Kirim lewat email
@@ -37,7 +59,7 @@ const { profil } = Astro.props;
           <i class="pita"></i>
           <div class="kop">
             <span>Tiket pesan</span>
-            <em>Tujuan: {profil.nama.split(' ')[0]}</em>
+            <em id="k-tujuan">Tujuan: {profil.nama.split(' ')[0]}</em>
           </div>
           <div class="tulis">
             <p id="k-pesan">Pesan Anda tercetak di sini.</p>

@@ -1,10 +1,22 @@
-/* Yang bisa dilakukan dari halaman admin. Selain `masuk`, semuanya hanya untuk pengelola yang sudah masuk. */
+/* Yang bisa dilakukan lewat website. `kirimPesan` untuk pengunjung dan `masuk` untuk pengelola.
+   Sisanya hanya untuk pengelola yang sudah masuk. */
 import { ActionError, defineAction, type ActionAPIContext } from 'astro:actions';
 import { z } from 'astro/zod';
 import { LABEL_ISI } from '../lib/isi.ts';
 import * as kelola from '../lib/kelola.ts';
 import * as akun from '../lib/masuk.ts';
-import { sahGerbong, sahProfil, sahProyek, sahSandi, sahStasiun } from '../lib/sah.ts';
+import { nanti } from '../lib/nanti.ts';
+import { cobaNotifikasi, kabarkan, simpanNotifikasi } from '../lib/notifikasi.ts';
+import { hapusPesan, simpanPesan } from '../lib/pesan.ts';
+import {
+  sahGerbong,
+  sahNotifikasi,
+  sahPesan,
+  sahProfil,
+  sahProyek,
+  sahSandi,
+  sahStasiun,
+} from '../lib/sah.ts';
 
 /** Menjalankan satu pekerjaan, dan mengubah kesalahannya jadi pesan yang bisa dibaca pengelola. */
 async function kerjakan<H>(kerja: () => Promise<H>) {
@@ -47,10 +59,29 @@ function ubahIsi<S extends z.ZodType, H>(input: S, kerja: (isi: z.output<S>) => 
   });
 }
 
+/** Alamat website untuk ditulis di notifikasi. Di Vercel diambil dari Vercel, bukan dari permintaan pengunjung. */
+const alamatWebsite = (ctx: ActionAPIContext) => {
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return vercel ? `https://${vercel}` : ctx.url.origin;
+};
+const tolakKalau = (galat: string) => {
+  if (galat) throw new ActionError({ code: 'CONFLICT', message: galat });
+};
+
 const satuId = z.object({ id: z.string().min(1).max(60) });
 const tabel = z.enum(['stasiun', 'proyek']);
 
 export const server = {
+  kirimPesan: defineAction({
+    input: sahPesan,
+    handler: ({ jebakan, ...isi }, ctx) =>
+      kerjakan(async () => {
+        if (jebakan) throw new ActionError({ code: 'BAD_REQUEST', message: 'Pesannya belum terkirim.' });
+        const { galat, kembar } = await simpanPesan(isi, ctx.clientAddress);
+        if (galat) throw new ActionError({ code: 'TOO_MANY_REQUESTS', message: galat });
+        if (!kembar) nanti(kabarkan(isi, alamatWebsite(ctx)));
+      }),
+  }),
   masuk: defineAction({
     input: z.object({
       nama: z.string().trim().min(1, 'Belum diisi.').max(60),
@@ -77,6 +108,10 @@ export const server = {
     const ya = await akun.gantiSandi(ctx.locals.pengelola!.id, lama, baru, ctx.cookies.get(akun.KUKI)!.value);
     if (!ya) throw new ActionError({ code: 'CONFLICT', message: 'Kata sandi yang sekarang salah.' });
   }),
+
+  hapusPesan: untukPengelola(satuId, async ({ id }) => void (await hapusPesan(id))),
+  simpanNotifikasi: untukPengelola(sahNotifikasi, async (isi) => tolakKalau(await simpanNotifikasi(isi))),
+  cobaNotifikasi: untukPengelola(z.object({}), async () => tolakKalau(await cobaNotifikasi())),
 
   simpanStasiun: ubahIsi(sahStasiun, async (isi) => ({ id: await kelola.simpanStasiun(isi) })),
   hapusStasiun: ubahIsi(satuId, ({ id }) => kelola.hapusStasiun(id)),
