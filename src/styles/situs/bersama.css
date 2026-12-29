@@ -1,4 +1,4 @@
-/* Kalimat perjalanan bersama, dengan rel yang menyatu lalu berpisah */
+/* Kalimat perjalanan bersama: rel yang menyatu lalu berpisah, melintas di kaki gunung berkabut */
 .bersama {
   position: relative;
   display: grid;
@@ -7,8 +7,71 @@
   gap: 1.5rem 1rem;
   /* Selebar layar supaya relnya sampai ke tepi, isinya tetap sejajar dengan bagian lain */
   margin: -2.5rem calc(50% - 50vw) 0;
-  padding: 2.5rem calc(50vw - 50% + 5rem) 2.75rem calc(50vw - 50%);
+  padding: max(13rem, 42vw - 28rem) calc(50vw - 50% + 5rem) 2.75rem calc(50vw - 50%);
   overflow: clip;
+  view-timeline: --bersama;
+}
+/* Gunungnya menempati baris rel, dan kabutnya habis menjadi putih halaman */
+.bs-alam {
+  position: absolute;
+  grid-row: 1 / 2;
+  left: 0;
+  right: 0;
+  bottom: -3.5rem;
+  aspect-ratio: 3200/1344;
+  overflow: clip;
+  background: linear-gradient(#fff 4%, #eaeefc 30%, #f6ebf3 46%, #ffe9db 58%, #fff 78%);
+  mask-image: linear-gradient(transparent, #000 22%, #000 74%, transparent 97%);
+}
+.bs-alam img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bs-kabut {
+  position: absolute;
+  left: -30%;
+  top: 60%;
+  width: 95%;
+  height: 34%;
+  background: radial-gradient(closest-side, #ffffffe6, #ffffff8c 45%, #fff0);
+  animation: bs-kabut 34s ease-in-out infinite alternate;
+}
+.bs-kabut + .bs-kabut {
+  left: 42%;
+  top: 54%;
+  width: 80%;
+  animation-duration: 43s;
+  animation-direction: alternate-reverse;
+}
+@keyframes bs-kabut {
+  to {
+    transform: translate3d(38%, 0, 0);
+  }
+}
+/* Saat digulir, gunung yang jauh bergerak lebih pelan daripada bukit di depannya */
+@supports (animation-timeline: view()) {
+  .bs-jauh,
+  .bs-tengah {
+    animation: bs-geser linear both;
+    animation-timeline: --bersama;
+  }
+  .bs-jauh {
+    --g: 6%;
+  }
+  .bs-tengah {
+    --g: 2%;
+  }
+  @keyframes bs-geser {
+    from {
+      transform: translate3d(0, calc(var(--g) * -1), 0);
+    }
+    to {
+      transform: translate3d(0, var(--g), 0);
+    }
+  }
 }
 .bs-rel {
   position: relative;

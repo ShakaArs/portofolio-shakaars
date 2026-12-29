@@ -3,6 +3,7 @@ import Bersama from '../components/situs/Bersama.astro';
 import Cerita from '../components/situs/Cerita.astro';
 import Dok from '../components/situs/Dok.astro';
 import Ikon from '../components/situs/Ikon.astro';
+import Jeda from '../components/situs/Jeda.astro';
 import Keahlian from '../components/situs/Keahlian.astro';
 import Kepala from '../components/situs/Kepala.astro';
 import Kontak from '../components/situs/Kontak.astro';
@@ -44,6 +45,7 @@ const untukBrowser = {
       <Cerita proyek={p} isi={isi} />
     ))}
   <div class="pojok" id="pojok" aria-hidden="true"></div>
+  <Jeda />
   <Dok />
   <Pembesar />
   <script is:inline type="application/json" id="isi" set:html={jsonAman(untukBrowser)} />

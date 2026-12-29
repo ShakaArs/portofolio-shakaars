@@ -162,23 +162,25 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     margin: 0;
-    padding: 0.25rem 0 2rem;
+    padding: 14rem 0 2rem;
     overflow: visible;
     overflow-y: clip;
   }
-  .bersama::before {
-    content: '';
-    position: absolute;
+  /* Gunungnya di atas kalimat pertama, dan rel jingganya muncul dari balik kabut */
+  .bs-alam {
     z-index: 1;
-    left: var(--rel);
+    grid-row: auto;
+    left: calc(50% - 50vw);
+    right: auto;
     top: 0;
-    width: 1.125rem;
-    height: 1.125rem;
-    margin-left: -0.5625rem;
-    box-sizing: border-box;
-    border: 0.3125rem solid var(--jingga);
-    border-radius: 50%;
-    background: #fff;
+    bottom: auto;
+    width: 100vw;
+    height: 17rem;
+    aspect-ratio: auto;
+    mask-image: linear-gradient(#000 70%, transparent 94%);
+  }
+  .bs-alam img {
+    object-position: 21% 0;
   }
   .bs-rel {
     grid-area: 2 / 1;
@@ -516,6 +518,10 @@
   body {
     padding-bottom: calc(3.875rem + env(safe-area-inset-bottom));
   }
+  .jeda {
+    left: 0.75rem;
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
   .dok {
     position: fixed;
     left: 0;
@@ -666,15 +672,38 @@
   }
 }
 
+/* Perangkat yang meminta sedikit gerakan: halamannya tidak digulir pelan-pelan, dan ada tombol jeda (jeda.js) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  ::before,
-  ::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-    animation-duration: 0.01ms !important;
+}
+/* Animasinya dihentikan pengunjung lewat tombol jeda */
+.diam *,
+.diam ::before,
+.diam ::after {
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  animation-duration: 0.01ms !important;
+}
+.diam .bs-alam * {
+  animation: none;
+}
+
+/* HP yang sangat sempit */
+@media (max-width: 359.98px) {
+  #rute .judul .tombol {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  #rute .judul .tombol .pil {
+    padding: 0 0.75rem;
+  }
+  .peta-titik button {
+    font-size: 0.71875rem;
+  }
+  .tuas .baris {
+    gap: 0.75rem;
+    font-size: 0.9375rem;
   }
 }

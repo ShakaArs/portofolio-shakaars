@@ -12,6 +12,7 @@ import { muatGambar } from './tiket.js';
 import './gerbong.js';
 import './pesan.js';
 import './cerita.js';
+import './jeda.js';
 
 /* Gambar diunduh sebelum bagiannya terlihat, sisanya menyusul satu per satu */
 stasiun(kini.st, true);

@@ -12,6 +12,8 @@ export const ORANG = [
   'belajar',
   'kantor',
   'tim',
+  'rekan',
+  'klien',
   'kosong',
 ] as const;
 export const JENIS = ['Mobile', 'Web', 'Desktop', 'Lainnya'] as const;

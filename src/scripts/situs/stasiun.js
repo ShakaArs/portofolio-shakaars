@@ -1,4 +1,4 @@
-import { $, aman, diam, getar, ikon, jepit, lebar, teks } from './alat.js';
+import { $, aman, getar, ikon, jepit, lebar, teks, caraGulir } from './alat.js';
 import { PROYEK, STASIUN, UCAPAN, kini } from './isi.js';
 import { kenangan } from './kenangan.js';
 import { AdeganStasiun } from './mesin/adegan-stasiun.js';
@@ -92,6 +92,15 @@ export function stasiun(i, awal) {
       (p) => `<button type="button" data-id="${p.id}"><span>${aman(p.nama)}</span>${ikon('kanan')}</button>`,
     )
     .join('');
+  // Tautannya biasanya ada di dinding kenangan. Kalau stasiunnya belum punya kenangan, tampil di sini.
+  const taut = s.kenangan.length ? [] : s.tautan;
+  $('st-taut').hidden = !taut.length;
+  $('st-taut').innerHTML = taut
+    .map(
+      (t) =>
+        `<a class="pil garis" href="${aman(t.url)}" target="_blank" rel="noopener">${aman(t.teks)}${ikon('luar')}</a>`,
+    )
+    .join('');
   $('adegan').setAttribute('aria-label', 'Kereta datang dari tikungan lalu berhenti di stasiun ' + s.pendek);
   tumpukan(s);
   kenangan(s);
@@ -120,7 +129,7 @@ $('st-putar').onclick = () => {
   putar = true;
   $('st-putar').setAttribute('aria-pressed', true);
   $('st-putar').innerHTML = ikon('henti', 1) + '<span>Berhenti</span>';
-  $('peta').scrollIntoView({ block: 'start', behavior: diam ? 'instant' : 'smooth' });
+  $('peta').scrollIntoView({ block: 'start', behavior: caraGulir });
   if (kini.st === STASIUN.length - 1) stasiun(0);
   else if (rel.keadaan.tahap === 'diam') stasiun(kini.st + 1);
 };
@@ -134,7 +143,7 @@ function perlihatkan(tombol) {
   const kurang = $('adegan').getBoundingClientRect().bottom + 16 - innerHeight,
     boleh = tombol.getBoundingClientRect().top - 96,
     d = Math.min(kurang, boleh);
-  if (d > 4) scrollBy({ top: d, behavior: diam ? 'instant' : 'smooth' });
+  if (d > 4) scrollBy({ top: d, behavior: caraGulir });
 }
 const dariTombol = (b, ke) => {
   b.onclick = () => {

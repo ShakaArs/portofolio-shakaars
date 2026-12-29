@@ -2,6 +2,7 @@
    Tokoh(el) menggambar tokohnya di dalam el, lalu mengembalikan { pose(nama), hidup(ya), wisuda(ya) }.
    Pose: santai, sapa, arah, raih, angkat (topi), turun, peluit, kaget, dan awas (peluit dan tongkat merah).
    Lengannya digerakkan pegas, dan berhenti menggambar begitu pegasnya tenang. */
+import { diam } from './tenang.js';
 
 const G = '#26140f',
   K = '#e4b08a',
@@ -241,7 +242,6 @@ const GAGANG = pergelangan(-1, RAIH.a1, RAIH.a2, RAIH.al, RAIH.am)[1];
 export const mukaShaka = () => KEPALA.replace(/(id="|url\(#)tk-/g, '$1muka-');
 
 export const Tokoh = function (el) {
-  const tenang = matchMedia('(prefers-reduced-motion: reduce)');
   el.innerHTML =
     kanvas('tk-l', KIRI + KANAN) +
     kanvas('tk-d', BADAN + GAUN + `<g transform="translate(-6 22) scale(.840)">${KEPALA}</g>`) +
@@ -339,7 +339,7 @@ export const Tokoh = function (el) {
     nama = n;
     el.dataset.pose = n;
     sejak = performance.now();
-    if (tenang.matches) {
+    if (diam) {
       Object.assign(x, POSE[n]);
       gambar();
       return;
@@ -378,7 +378,7 @@ export const Tokoh = function (el) {
     },
     hidup(ya) {
       clearTimeout(kedip);
-      if (ya && !tenang.matches) berkedip();
+      if (ya && !diam) berkedip();
     },
   };
 };

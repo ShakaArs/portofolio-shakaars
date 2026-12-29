@@ -1,4 +1,4 @@
-import { $, diam, getar, hp, teks } from './alat.js';
+import { $, getar, hp, teks, caraGulir } from './alat.js';
 import { PROFIL } from './isi.js';
 
 /* Tiket pesan */
@@ -30,5 +30,5 @@ $('form').addEventListener('submit', (e) => {
   cetak(true);
   $('kirim').focus({ preventScroll: true });
   getar([10, 60, 10, 60, 30]);
-  if (hp.matches) $('kirim').scrollIntoView({ block: 'start', behavior: diam ? 'instant' : 'smooth' });
+  if (hp.matches) $('kirim').scrollIntoView({ block: 'start', behavior: caraGulir });
 });

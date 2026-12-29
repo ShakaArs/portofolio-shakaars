@@ -6,6 +6,7 @@
 import { LANGIT } from '../../../lib/suasana.ts';
 import GERAK from './gerak.json';
 import { Mesin } from './mesin.js';
+import { diam } from './tenang.js';
 import { ROMBONGAN, Rombongan, gambarRombongan } from './orang.js';
 
 const { jepit, warna, campur, halus, muat } = Mesin;
@@ -39,8 +40,7 @@ const SUASANA = {
 const BAYANG = { pagi: 'sore', emas: 'sore', cerah: 'siang', malam: 'senja' }; // arah mataharinya hampir sama, bayangannya dipakai bersama
 
 export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
-  const kurang = matchMedia('(prefers-reduced-motion: reduce)'),
-    hp = matchMedia('(max-width:719.98px)');
+  const hp = matchMedia('(max-width:719.98px)');
   let mesin = Mesin.buat(kanvas);
   if (!mesin) {
     const baru = kanvas.cloneNode();
@@ -70,6 +70,8 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
   let terlihat = false,
     ditahan = true,
     ditinggal = false,
+    pergi = 0,
+    ulang = false,
     jalan = 0,
     t0 = 0,
     siapkan = null;
@@ -147,10 +149,13 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     kamera();
     const perlu = Math.max(0.4, k * Math.min(3, devicePixelRatio || 1) * 1.05);
     if (!rombongan[n] || rombongan[n].skala < perlu * 0.75) {
-      const m = mesin;
+      const m = mesin,
+        batas = Math.min(4096, m.maks || 4096);
       rombongan[n] = {
         skala: perlu,
-        janji: gambarRombongan(n, perlu, Math.min(4096, m.maks || 4096))
+        // Kalau memorinya tidak cukup untuk gambar tajam, dicoba sekali lagi dengan ukuran lebih kecil
+        janji: gambarRombongan(n, perlu, batas)
+          .catch(() => gambarRombongan(n, Math.min(perlu, 0.7), 1400))
           .then(async ({ kanvas: g, petak }) => ({ t: m.gpu ? await m.tekstur(g, 0) : g, petak }))
           .catch(() => null),
       };
@@ -448,7 +453,9 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     c5 = (12 * -JAUH - 6 * LAJU0 * TIBA) / (2 * TIBA ** 5);
   const tiba = (t) => (t >= TIBA ? 0 : JAUH + LAJU0 * t + c3 * t ** 3 + c4 * t ** 4 + c5 * t ** 5);
   const BERANGKAT = 2.1,
-    GANTI = 0.8;
+    GANTI = 0.8,
+    SABAR = 1.4,
+    PERGI = 2500;
 
   async function mulai(i, langsung) {
     const tanda = (siapkan = {});
@@ -464,7 +471,7 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     }
     if (siapkan !== tanda) return;
     d.tunggu =
-      kini && kini.s === 0 && !kurang.matches && !langsung
+      kini && kini.s === 0 && !diam && !langsung
         ? Math.max(0, BERANGKAT - GANTI - (tahap === 'berangkat' ? jam : 0))
         : 0;
     siapkan = { d };
@@ -475,7 +482,7 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     if (i === tujuan && (kini || siapkan)) return;
     tujuan = i;
     if (!gerak || !w) return;
-    if (kini && kini.s === 0 && tahap === 'diam' && !kurang.matches) {
+    if (kini && kini.s === 0 && tahap === 'diam' && !diam) {
       tahap = 'berangkat';
       jam = 0;
     }
@@ -488,10 +495,11 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     if (lama) lama.jalan = tahap === 'berangkat' ? jam : lama.s < 0 ? -1 : -2;
     kini = d;
     d.pudar = lama ? 0 : 1;
-    d.jam = 0;
+    d.jam = d.sabar = 0;
     tahap = 'tiba';
     jam = 0;
-    if (kurang.matches) {
+    ulang = false;
+    if (diam) {
       d.s = 0;
       d.pudar = d.lihat = 1;
       if (d.orang) d.orang.diamkan();
@@ -524,7 +532,9 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     if (siapkan && siapkan.d && (siapkan.d.tunggu -= dt) <= 0) gantikan(siapkan.d);
     if (tahap === 'tiba' && kini) {
       kini.pudar = lama ? halus(jepit(0, 1, jam / GANTI)) : 1;
-      const tunda = ditinggal || (ditahan && !kini.jam);
+      // Kalau adegannya cuma terlihat sebagian, keretanya tetap datang setelah ditunggu sebentar
+      if (!ditinggal) kini.sabar += dt;
+      const tunda = ditinggal || (ditahan && !kini.jam && kini.sabar < SABAR);
       kini.jam = tunda ? 0 : kini.jam + dt;
       const q = Math.max(0, kini.jam - (lama ? 0.25 : 0));
       kini.s = tiba(q);
@@ -540,10 +550,10 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
       if (kini.s === 0) {
         tahap = 'diam';
         rapikan();
-        if (lapor.tiba) lapor.tiba(kini.i);
+        if (lapor.tiba && !ulang) lapor.tiba(kini.i);
       }
     }
-    if (!kurang.matches && tahap !== 'periksa') {
+    if (!diam && tahap !== 'periksa') {
       if (kini?.orang)
         kini.orang.langkah(
           dt,
@@ -555,7 +565,7 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
       geser *= Math.exp(-dt * 9);
       if (Math.abs(geser) < 0.2) geser = 0;
     }
-    if (!kurang.matches && kini) {
+    if (!diam && kini) {
       const q = letak(kini.s);
       tunggu -= dt * (tahap === 'diam' ? 0.5 : 1);
       if (q && tunggu <= 0) {
@@ -580,7 +590,7 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     }
     gambar(t);
     if (sibuk) penjaga.catat(beda);
-    if (!kurang.matches || sibuk || seret || geser || muncul < 1) nyala(true);
+    if (!diam || sibuk || seret || geser || muncul < 1) nyala(true);
   }
   function nyala(lanjut) {
     if (jalan || !terlihat) return;
@@ -645,12 +655,28 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     { rootMargin: '60px' },
   ).observe(kartu);
   /* Setiap kereta menunggu sampai adegannya benar-benar terlihat, supaya kedatangannya tidak terlewat.
-     Kalau adegannya ditinggal sebelum kereta berhenti, kedatangannya diulang saat dilihat lagi. */
+     Kalau adegannya ditinggal sebelum kereta berhenti, kedatangannya diulang saat dilihat lagi.
+     Kalau sudah berhenti lalu pengunjungnya pergi ke bagian lain, keretanya juga datang lagi saat ia kembali. */
+  const datangLagi = () => {
+    if (diam || tahap !== 'diam' || !kini || kini.s !== 0 || siapkan) return;
+    kini.jam = kini.sabar = kini.lihat = 0;
+    kini.s = JAUH;
+    dekat = 0;
+    jam = GANTI;
+    tahap = 'tiba';
+    ulang = true;
+  };
   new IntersectionObserver(
     (e) => {
-      const r = e[e.length - 1].intersectionRatio;
-      ditahan = r < 0.45;
+      const x = e[e.length - 1],
+        r = x.intersectionRatio;
+      ditahan = r < 0.45 && x.intersectionRect.height < innerHeight * 0.45;
       ditinggal = r < 0.12;
+      if (!r) pergi = x.time;
+      else if (pergi) {
+        if (x.time - pergi > PERGI) datangLagi();
+        pergi = 0;
+      }
       if (!ditahan) nyala();
     },
     { threshold: [0, 0.12, 0.45, 0.6] },

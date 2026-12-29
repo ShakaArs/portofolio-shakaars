@@ -3,6 +3,7 @@
    dengan ketajaman penuh sesuai layar.
    Satuan k = lebar satu meter di layar, dalam piksel CSS. */
 import { Mesin } from './mesin.js';
+import { diam } from './tenang.js';
 
 const { jepit, sisa, warna, campur, muat, PANJANG } = Mesin;
 
@@ -20,8 +21,7 @@ const PANTUL = [
 const METER = 6.5 / 40; // meter di layar untuk tiap satuan jarak
 
 export const AdeganKereta = function (kartu, kanvas, sorot, lapor) {
-  const kurang = matchMedia('(prefers-reduced-motion: reduce)'),
-    hp = matchMedia('(max-width:719.98px)');
+  const hp = matchMedia('(max-width:719.98px)');
   let mesin = Mesin.buat(kanvas);
   const kereta = Mesin.Rangkaian(-1);
   if (!mesin) {
@@ -157,7 +157,7 @@ export const AdeganKereta = function (kartu, kanvas, sorot, lapor) {
   function ke(i) {
     henti = i;
     panKe = titik(i);
-    if (kurang.matches) pan = panKe;
+    if (diam) pan = panKe;
     nyala();
   }
   const pulang = () => {
@@ -309,8 +309,7 @@ export const AdeganKereta = function (kartu, kanvas, sorot, lapor) {
     angin += dt * 0.22;
     if (tx.badan) kameraJalan(dt);
     berasap =
-      kereta.maju(dt, v * METER * dt, v * METER, tuas ? 0.25 + tuas / 11 : 0, ms / 1000, kurang.matches) &&
-      tx.badan;
+      kereta.maju(dt, v * METER * dt, v * METER, tuas ? 0.25 + tuas / 11 : 0, ms / 1000, diam) && tx.badan;
     malam += jepit(-dt / 0.8, dt / 0.8, keMalam - malam);
     gema = Math.max(0, gema - dt);
     let naik = false;
@@ -387,7 +386,7 @@ export const AdeganKereta = function (kartu, kanvas, sorot, lapor) {
     ukur();
   });
 
-  if (kurang.matches) {
+  if (diam) {
     buka = 1;
     tuas = 0;
   }
@@ -408,7 +407,7 @@ export const AdeganKereta = function (kartu, kanvas, sorot, lapor) {
       sorotLama = '';
       nyala();
     },
-    diam: kurang.matches,
+    diam,
     get keadaan() {
       return {
         mesin: mesin.gpu ? 'gpu' : '2d',

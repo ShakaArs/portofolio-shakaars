@@ -107,7 +107,7 @@ export const sahGerbong = z.object({
 export const sahProfil = z.object({
   nama: wajib(40),
   sebutan: wajib(60),
-  kalimat: wajib(240),
+  kalimat: teks(240),
   email: z.string().trim().pipe(z.email('Alamat emailnya belum benar.')),
   tautan,
   judul: wajib(70),

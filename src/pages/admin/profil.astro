@@ -18,7 +18,14 @@ const daftarBersama = Object.entries(LABEL_BERSAMA) as [keyof Bersama, string][]
       <div class="isi-bagian">
         <Kolom nama="nama" label="Nama" nilai={profil.nama} maks={40} lebar="separuh" />
         <Kolom nama="sebutan" label="Pekerjaan" nilai={profil.sebutan} maks={60} lebar="separuh" />
-        <Kolom nama="kalimat" label="Kalimat perkenalan" nilai={profil.kalimat} maks={240} baris={3} />
+        <Kolom
+          nama="kalimat"
+          label="Kalimat perkenalan"
+          nilai={profil.kalimat}
+          maks={240}
+          baris={3}
+          petunjuk="Tampil besar di bawah kereta. Kalau dikosongkan, bagiannya tidak tampil."
+        />
       </div>
     </section>
     <section class="bagian">

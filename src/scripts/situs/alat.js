@@ -1,4 +1,6 @@
 /* Pembantu kecil yang dipakai semua bagian halaman. */
+import { tenang } from './mesin/tenang.js';
+
 export const $ = (id) => document.getElementById(id);
 export const aman = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 export const jepit = (a, b, x) => Math.max(a, Math.min(b, x));
@@ -7,7 +9,9 @@ export const teks = (id, s) => {
 };
 export const ikon = (n, kecil) =>
   `<svg class="ik${kecil ? ' kc' : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-export const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export { diam } from './mesin/tenang.js';
+/** Cara menggulir halaman ke suatu bagian. */
+export const caraGulir = tenang ? 'instant' : 'smooth';
 export const hp = matchMedia('(max-width:719.98px)');
 export const lebar = matchMedia('(min-width:1400px)');
 export const getar = (ms) => {

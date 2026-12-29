@@ -32,11 +32,34 @@ const tegak = WARNA.map((_, o) => {
     ? `M720 ${masuk}H${x + r}Q${x} ${masuk} ${x} ${masuk + r}V${keluar - r}Q${x} ${keluar} ${x + r} ${keluar}H900`
     : `M${x} -500V1500`;
 });
+// Gunung pagi: lapis jauh dan lapis tengah, digeser berbeda saat halaman digulir
+const gunung = ['jauh', 'tengah'].map((n) => ({
+  n,
+  src: `/img/gunung-${n}-1600.webp`,
+  srcset: [1000, 1600, 3200].map((w) => `/img/gunung-${n}-${w}.webp ${w}w`).join(', '),
+}));
 // Rel jingga digambar terakhir supaya selalu di atas
 const urut = [1, 2, 3, 4, 5, 0];
 ---
 
 <section class="bersama" id="bersama">
+  <div class="bs-alam" aria-hidden="true">
+    {gunung.map((g) => (
+      <img
+        class={'bs-' + g.n}
+        src={g.src}
+        srcset={g.srcset}
+        sizes="(max-width: 719.98px) 160vw, 100vw"
+        width="3200"
+        height="1344"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    ))}
+    <i class="bs-kabut"></i>
+    <i class="bs-kabut"></i>
+  </div>
   <div class="bs-rel" aria-hidden="true">
     <svg class="bs-datar" viewBox="0 0 1120 330">
       {urut.map((o) => (

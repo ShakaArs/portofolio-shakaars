@@ -69,6 +69,26 @@ const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 [KODE, CATATAN].forEach((d) => d.forEach((x) => (x[2] = rgb(x[2]))));
 const KERTAS = ['#f06b24', '#f6c22d', '#4d58e6', '#ffffff', '#37b56b'].map(rgb);
 
+/* Kain bendera dipotong tipis-tipis supaya berkibar. Ujung tiangnya di atas telapak orang ke-i. */
+function kibar(g, i, sisi, kain, lebar, t) {
+  const [x, y] = g.telapak(i, sisi),
+    s = g.skala(i),
+    N = 34;
+  for (let n = 0; n < N; n++) {
+    const q = (n + 1) / N,
+      ombak = t * 5 - q * 7.5;
+    g.iris(
+      kain,
+      1 - q,
+      1 / N,
+      x - q * lebar * s,
+      y - 238 * s + sin(ombak) * q * 12 * s,
+      s,
+      0.93 + 0.07 * sin(ombak + 1),
+    );
+  }
+}
+
 const NAVY = '#26346b',
   BIRU = '#2f55c8',
   JINGGA = '#f06b24';
@@ -188,23 +208,7 @@ const BEM = {
     [3, 'b', 'toa', 8, 14, 58, { tegak: 1 }],
   ],
   setiap(g, n, t) {
-    const [x, y] = g.telapak(0, 'a'),
-      s = g.skala(0);
-    /* Bendera dipotong tipis-tipis supaya berkibar */
-    const N = 34;
-    for (let i = 0; i < N; i++) {
-      const q = (i + 1) / N,
-        ombak = t * 5 - q * 7.5;
-      g.iris(
-        'bendera',
-        1 - q,
-        1 / N,
-        x - q * 170 * s,
-        y - 238 * s + sin(ombak) * q * 12 * s,
-        s,
-        0.93 + 0.07 * sin(ombak + 1),
-      );
-    }
+    kibar(g, 0, 'a', 'bendera', 170, t);
     if (n > 0 && sisa(n, 5) < 2.4) {
       const q = sisa(n, 0.8) / 0.8,
         p = g.telapak(3, 'b');
@@ -547,6 +551,124 @@ const TIM = {
   },
 };
 
+/* Rekan kerja: mengibarkan merah putih, menyapa kereta, lalu berfoto bersama dengan gaya bebas */
+const SIKLUS_REKAN = 11,
+  CEKREK = [7.4, 8.9];
+const REKAN = {
+  orang: [
+    { x: 664, j: 12.7, kulit: 2, rambut: 'ikal', pakai: 'kaos', baju: '#c4262e', pendek: 1 },
+    {
+      x: 822,
+      j: 12.1,
+      kulit: 0,
+      hijab: '#e3d3b8',
+      pakai: 'jas',
+      baju: '#f4f5fa',
+      dalam: '#e8eaf3',
+      rok: '#23232c',
+    },
+    { x: 978, j: 12.5, kulit: 1, rambut: 'cepak', kacamata: 1, pakai: 'kaos', baju: '#c4262e', pendek: 1 },
+    { x: 1134, j: 12, kulit: 1, rambut: 'jambul', pakai: 'kaos', baju: '#f4f5fa', pendek: 1, swafoto: 1 },
+  ].map((o, i) => ({
+    tanganA: 'dua',
+    tanganB: o.swafoto ? 'buka' : 'dua',
+    ...o,
+    sapa: i && i < 3 ? (t) => ({ b1: 28, b2: 156 + 17 * sin(t * 8.5 + i) }) : undefined,
+    gerak: (t, n) => {
+      const u = sisa(n, SIKLUS_REKAN),
+        sorak = u < 3.4,
+        foto = u > 6.6 && u < 10;
+      if (i === 0)
+        return { a1: 84, a2: 158 + 5 * sin(t * 2.6), ...(sorak ? kepalan('b', t) : lambai('b', t)), sorak };
+      const rapat = i < 3; // yang di tengah mengangkat tangan dekat badan supaya tidak menutupi temannya
+      if (sorak)
+        return {
+          ...(rapat ? { b1: 134 + 14 * sin(t * 6 + i), b2: 186 } : kepalan('b', t)),
+          y: lompat(t, 18, i * 0.5),
+          sorak: 1,
+        };
+      if (!foto) return rapat ? { b1: 28, b2: 156 + 17 * sin(t * 8.5 + i) } : lambai('b', t);
+      if (o.swafoto) return { b1: 96, b2: 128, a1: 24, a2: 152, sorak: 1 };
+      return i === 1
+        ? { a1: 24, a2: 152, miring: 2 }
+        : { a1: 24, a2: 152, b1: 24, b2: 152, miring: -2, sorak: 1 };
+    },
+  })),
+  dipegang: [
+    [0, 'a', 'tiang', 0, 14, 0, { tegak: 1 }],
+    [3, 'b', 'hape', 2, 24, 0],
+  ],
+  setiap(g, n, t) {
+    kibar(g, 0, 'a', 'merahPutih', 190, t);
+    const u = sisa(n, SIKLUS_REKAN);
+    for (const c of CEKREK) if (n > 0 && u > c && u < c + 0.4) g.kilat(3, 'b', 1 - (u - c) / 0.4);
+  },
+};
+
+/* Klien proyek lepas: kontraktor dengan denah bangunannya, dan websitenya yang sudah jadi di tablet */
+const SIKLUS_KLIEN = 9.5;
+const KLIEN = {
+  orang: [
+    { x: 700, j: 12.6, kulit: 2, rambut: 'cepak', helm: '#f6c22d', pakai: 'rompi', baju: '#26346b' },
+    {
+      x: 1112,
+      j: 12.2,
+      kulit: 1,
+      hijab: '#26346b',
+      helm: '#f4f5fa',
+      pakai: 'rompi',
+      baju: '#dfe6fb',
+      rok: '#2b2f45',
+    },
+    {
+      x: 912,
+      j: 12.1,
+      kulit: 1,
+      rambut: 'belah',
+      kacamata: 1,
+      pakai: 'kemeja',
+      baju: '#dfe6fb',
+      celana: '#23232c',
+    },
+  ].map((o, i) => ({
+    ...o,
+    gerak: (t, n) => {
+      const u = sisa(n, SIKLUS_KLIEN),
+        sapa = u < 3.2,
+        senang = u > 7;
+      if (i === 0)
+        return {
+          ...pegang('a'),
+          ...(sapa ? lambai('b', t) : senang ? kepalan('b', t) : { b1: 26, b2: -92 + 9 * sin(t * 3.2) }),
+          sorak: senang,
+        };
+      if (i === 1)
+        return {
+          b1: 18,
+          b2: 28,
+          ...lambai('a', t, 1.4),
+          ...(sapa || senang ? {} : pegang('a')),
+          sorak: senang,
+        };
+      return {
+        ...pegang('b'),
+        ...(sapa
+          ? lambai('a', t, 0.7)
+          : senang
+            ? kepalan('a', t, 0.6)
+            : { a1: 26, a2: -90 + 8 * sin(t * 3.6) }),
+        y: senang ? lompat(t, 10) : 0,
+        sorak: senang,
+      };
+    },
+  })),
+  dipegang: [
+    [0, 'a', 'denah', 0, 0, 0, { tegak: 1 }],
+    [1, 'b', 'gulungan', 0, 8, 0, { tegak: 1 }],
+    [2, 'b', 'tablet', 0, -6, 0, { tegak: 1 }],
+  ],
+};
+
 export const ROMBONGAN = {
   teman: TEMAN,
   wisuda: WISUDA,
@@ -556,6 +678,8 @@ export const ROMBONGAN = {
   belajar: BELAJAR,
   kantor: KANTOR,
   tim: TIM,
+  rekan: REKAN,
+  klien: KLIEN,
 };
 
 /* ---- Tekstur ---- */
@@ -814,7 +938,7 @@ export function Rombongan(nama, tekstur, petak) {
         const n = tiba - 1.5;
         const mau =
           fase !== 'bertemu'
-            ? sambut(t, p.i)
+            ? (p.o.sapa || sambut)(t, p.i)
             : n < 0 && nama !== 'wisuda'
               ? girang(t, p.i)
               : p.o.gerak(t, max(0, n), p.i);

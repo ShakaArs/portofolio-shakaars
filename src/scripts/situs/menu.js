@@ -1,4 +1,4 @@
-import { $, diam, jepit } from './alat.js';
+import { $, jepit, caraGulir } from './alat.js';
 
 /* Menu bawah di HP menandai bagian yang sedang dilihat */
 const dok = [...$('dok').querySelectorAll('a')],
@@ -23,7 +23,7 @@ document.querySelectorAll('a[href="#atas"]').forEach((a) =>
   a.addEventListener('click', (e) => {
     if ($('beranda').hidden) return;
     e.preventDefault();
-    scrollTo({ top: 0, behavior: diam ? 'instant' : 'smooth' });
+    scrollTo({ top: 0, behavior: caraGulir });
   }),
 );
 

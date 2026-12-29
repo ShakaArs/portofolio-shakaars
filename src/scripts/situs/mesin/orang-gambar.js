@@ -58,6 +58,9 @@ function rambut(o) {
 const PECI = `<path d="M-56-34C-58-66-50-92-46-96C-18-104 18-104 46-96C50-92 58-66 56-34C24-46-24-46-56-34Z" fill="#1c1c24" ${garis}/><path d="M-44-88C-18-95 14-95 34-91" fill="none" stroke="#4a4a5a" stroke-width="4" stroke-linecap="round"/>`;
 const CAPING = `<path d="M-104-34C-60-62-20-98 0-112C20-98 60-62 104-34C60-22-60-22-104-34Z" fill="#e3bd76" ${garis}/><path d="M0-108L-60-32M0-108L-20-27M0-108L22-27M0-108L62-32" stroke="#b98f4a" stroke-width="3" fill="none"/>`;
 
+const helm = (w) =>
+  `<path d="M-64-30C-68-74-42-108 0-108C42-108 68-74 64-30Z" fill="${w}" ${garis}/><path d="M-11-107C-14-84-14-60-12-36H12C14-60 14-84 11-107Z" fill="#fff" fill-opacity=".45" stroke="${G}" stroke-width="3"/><path d="M-76-28C-50-44 50-44 76-28C78-20 72-16 66-18C30-28-30-28-66-18C-72-16-78-20-76-28Z" fill="${w}" ${garis}/><path d="M-46-66C-42-82-34-90-26-95" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
+
 const wajah = (o) => {
   const [, gelap, pipi] = KULIT[o.kulit];
   return `<path d="M-40-14C-34-21-20-22-13-17M13-17C20-22 34-21 40-14" fill="none" stroke="#33231d" stroke-width="5.400" stroke-linecap="round"/>
@@ -71,7 +74,7 @@ export const kepala = (o) => {
   const telinga = o.hijab
     ? ''
     : `<path d="M-57-6C-70-14-74 6-66 18C-63 24-57 22-56 16ZM57-6C70-14 74 6 66 18C63 24 57 22 56 16Z" fill="${k}" ${garis}/>`;
-  return `${telinga}<path d="${WAJAH}" fill="${k}" ${garis}/><path d="M56-18C58 20 48 52 8 65C44 58 57 34 57 6Z" fill="${gelap}" opacity=".5"/>${wajah(o)}${o.kepala === 'peci' ? rambut({ rambut: 'cepak' }) + PECI : rambut(o)}${o.kepala === 'caping' ? CAPING : ''}`;
+  return `${telinga}<path d="${WAJAH}" fill="${k}" ${garis}/><path d="M56-18C58 20 48 52 8 65C44 58 57 34 57 6Z" fill="${gelap}" opacity=".5"/>${wajah(o)}${o.kepala === 'peci' ? rambut({ rambut: 'cepak' }) + PECI : rambut(o)}${o.kepala === 'caping' ? CAPING : o.helm ? helm(o.helm) : ''}`;
 };
 
 /* ---- Badan ---- */
@@ -123,6 +126,13 @@ const PAKAIAN = {
   kemeja: (o) =>
     (o.rok ? rok(o.rok, '#17171d') : kaki(o.celana || '#2b2f45', '#17171d')) +
     torso(o.baju, `${kancing}${kerah(o.baju)}${o.kalung ? kalung(o.kalung) : ''}`),
+  // Rompi proyek dengan pita pemantul cahaya
+  rompi: (o) =>
+    (o.rok ? rok(o.rok, '#17171d') : kaki(o.celana || '#3a4468', '#6b4a2e')) +
+    torso(
+      o.baju,
+      `<path d="M-27-243C-50-239-61-229-63-206L-58-112C-42-107-26-106-12-105L-9-190ZM27-243C50-239 61-229 63-206L58-112C42-107 26-106 12-105L9-190Z" fill="#f47b20" stroke="${G}" stroke-width="3.400" stroke-linejoin="round"/><path d="M-59-142C-42-137-26-136-12-135M59-142C42-137 26-136 12-135M-40-236L-36-140M40-236L36-140" fill="none" stroke="#f4f1a6" stroke-width="8"/>`,
+    ),
   jas: (o) =>
     (o.rok ? rok(o.rok, '#17171d') : kaki(o.celana || o.baju, '#17171d')) +
     torso(
@@ -232,6 +242,18 @@ const TANGAN = {
   },
   kepal: (k) =>
     `<path d="M-11-3C-18 4-19 22-12 28C-4 32 8 32 14 27C20 20 18 4 11-3Z" fill="${k}" ${garis}/><path d="M-10 29V18M-1 31V19M8 30V18M-14 12C-4 16 6 16 13 11" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`,
+  /* Dua jari, gaya andalan saat difoto */
+  dua: (k) => {
+    const j = [
+      [-6, 16, -16, 44, 9.8],
+      [3, 17, 9, 45, 9.8],
+    ];
+    const g = (w, t) =>
+      j
+        .map(([a, b, c, d, e]) => `<path d="M${a} ${b}L${c} ${d}" stroke="${w}" stroke-width="${e + t}"/>`)
+        .join('');
+    return `<g fill="none" stroke-linecap="round">${g(G, 7.6)}</g><path d="M-11-3C-17 5-17 18-10 24C-3 28 9 28 14 22C18 15 16 4 11-3Z" fill="${k}" ${garis}/><g fill="none" stroke-linecap="round">${g(k, 0)}</g><path d="M-6 21C0 14 10 13 14 18" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`;
+  },
   oke: (k) => {
     const j = [
       [-8, 14, -20, 38, 9],
@@ -282,6 +304,22 @@ export const BENDA = {
   bendera: {
     kotak: [0, -52, 170, 104],
     svg: `<rect x="0" y="-48" width="166" height="96" fill="#252272"/><path d="M0 22H166V48H0Z" fill="#f06b24"/><path d="M0 16H166V22H0Z" fill="#fff"/><path d="M83-38L91-20L111-18L96-5L101 14L83 4L65 14L70-5L55-18L75-20Z" fill="#fff"/><path d="M0-48H166V48H0Z" fill="none" stroke="${G}" stroke-width="${TEBAL}"/>`,
+  },
+  denah: {
+    kotak: [-66, -52, 132, 100],
+    svg: `<path d="M-58-42H58V38H-58Z" fill="#2f62c9" ${garis}/><path d="M-46-30H46V26H-46ZM-46 0H-8M-8-30V10M-8 26V20M14-30V-6M14 4V26M14 4H46" fill="none" stroke="#dbe8ff" stroke-width="3.400"/><path d="M-8 10A10 10 0 0 1 2 20" fill="none" stroke="#dbe8ff" stroke-width="2.600"/><path d="M-62-44C-68-20-68 16-62 40M62-44C68-20 68 16 62 40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+  },
+  gulungan: {
+    kotak: [-14, -72, 28, 124],
+    svg: `<rect x="-9" y="-66" width="18" height="112" rx="8" fill="#e8f0ff" ${garis}/><path d="M-9-34H9M-9 20H9" stroke="#2f62c9" stroke-width="5"/><ellipse cy="-62" rx="9" ry="4.600" fill="#b9cdf5" stroke="${G}" stroke-width="3"/>`,
+  },
+  tablet: {
+    kotak: [-64, -48, 128, 96],
+    svg: `<rect x="-58" y="-42" width="116" height="84" rx="10" fill="#17171d" ${garis}/><rect x="-50" y="-34" width="100" height="68" rx="3" fill="#1b2a55"/><rect x="-50" y="-34" width="100" height="10" fill="#f4f5fa"/><path d="M-44-29H-30M12-29H20M26-29H34" stroke="#8b8fb0" stroke-width="3" stroke-linecap="round"/><path d="M-42-12H-4M-42-1H-14" stroke="#fff" stroke-width="5.600" stroke-linecap="round"/><path d="M-9-1H4" stroke="#f6a21b" stroke-width="5.600" stroke-linecap="round"/><rect x="-42" y="11" width="30" height="11" rx="5.500" fill="#e0a63c"/><rect x="12" y="-6" width="30" height="28" rx="4" fill="#fff"/><path d="M18 3H34M18 12H28" stroke="#1b2a55" stroke-width="3.600" stroke-linecap="round"/>`,
+  },
+  merahPutih: {
+    kotak: [0, -58, 190, 116],
+    svg: `<rect x="0" y="-54" width="186" height="54" fill="#d8232a"/><rect x="0" y="0" width="186" height="54" fill="#fff"/><path d="M0-54H186V54H0Z" fill="none" stroke="${G}" stroke-width="6"/>`,
   },
   undak: {
     kotak: [-250, -44, 500, 48],

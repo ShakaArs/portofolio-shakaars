@@ -1,12 +1,12 @@
 /* Pembesar foto: cubit atau putar roda tetikus untuk memperbesar, seret untuk melihat bagian lain,
    ketuk dua kali untuk masuk dan keluar, geser atau tekan panah untuk ganti foto, Esc untuk menutup. */
+import { diam } from './tenang.js';
 
 const jepit = (a, b, x) => Math.max(a, Math.min(b, x)),
   MAKS = 5;
 
 export const Pembesar = function (kotak, ganti) {
-  const diam = matchMedia('(prefers-reduced-motion: reduce)'),
-    q = (n) => kotak.querySelector('[data-z=' + n + ']'),
+  const q = (n) => kotak.querySelector('[data-z=' + n + ']'),
     panggung = q('panggung'),
     gambar = q('gambar');
   let daftar = [],
@@ -36,7 +36,7 @@ export const Pembesar = function (kotak, ganti) {
     y = jepit(-b, b, y);
   }
   function pasang(halus) {
-    gambar.classList.toggle('halus', !!halus && !diam.matches);
+    gambar.classList.toggle('halus', !!halus && !diam);
     gambar.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
     q('kurang').disabled = s <= 1.01;
     q('tambah').disabled = s >= MAKS - 0.01;
@@ -75,7 +75,7 @@ export const Pembesar = function (kotak, ganti) {
     q('hitung').textContent = i + 1 + ' dari ' + daftar.length;
     q('mundur').hidden = q('maju').hidden = q('hitung').hidden = daftar.length < 2;
     pasang();
-    if (arah && !diam.matches)
+    if (arah && !diam)
       gambar.animate(
         [
           { transform: `translate3d(${arah * 14}%,0,0)`, opacity: 0 },
@@ -101,7 +101,7 @@ export const Pembesar = function (kotak, ganti) {
     } catch (e) {
       /* ukurannya memakai perkiraan */
     }
-    if (diam.matches || !dari) return;
+    if (diam || !dari) return;
     const a = dari.getBoundingClientRect(),
       { w } = pas(),
       r = panggung.getBoundingClientRect();

@@ -1,4 +1,4 @@
-import { $, aman, diam, getar, ikon, muat, teks } from './alat.js';
+import { $, aman, diam, caraGulir, getar, ikon, muat, teks } from './alat.js';
 import { PROYEK, STASIUN, nomorStasiun } from './isi.js';
 
 /* Tiket proyek */
@@ -23,7 +23,7 @@ export function pilih(id) {
     if (ini && d.scrollWidth > d.clientWidth)
       d.scrollTo({
         left: b.offsetLeft - (d.clientWidth - b.offsetWidth) / 2,
-        behavior: diam ? 'auto' : 'smooth',
+        behavior: caraGulir,
       });
   });
   teks('t-nama', p.nama);
