@@ -833,3 +833,8 @@ body.masuk {
     transition: none !important;
   }
 }
+
+/* Pilihan orang di peron, sebelum deretan saklar */
+#k-orang {
+  margin-bottom: 1rem;
+}

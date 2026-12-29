@@ -16,6 +16,12 @@ export const PROFIL = {
     { teks: 'Blog', url: 'https://shakaars.blogspot.com/' },
   ],
   kaki: 'Situs pribadi, tidak berafiliasi dengan PT Kereta Api Indonesia (Persero).',
+  bersama: {
+    awal: 'Selama perjalanan, banyak yang terlibat.',
+    bersama: 'Kita bersama sampai di pemberhentian yang sama.',
+    berpisah: 'Setelah itu, kita melanjutkan perjalanan masing-masing.',
+    penutup: 'Maknai setiap perjalanan.',
+  },
 };
 
 export const GERBONG = [
@@ -85,6 +91,7 @@ export const STASIUN = [
     kuliah: true,
     wisuda: true,
     suasana: 'pagi',
+    orang: 'wisuda',
     peran: 'Teknik Informatika, Fakultas Ilmu Komputer',
     isi: 'Lulus cumlaude. Di sini saya mulai membuat situs web dan aplikasi, dari tugas kuliah sampai proyek untuk desa sendiri.',
     ucapan: 'Alhamdulillah, wisuda!',
@@ -107,7 +114,13 @@ export const STASIUN = [
       },
       { besar: '/img/foto/udinus-4.webp', kecil: '/img/foto/udinus-4-k.webp', ket: 'Website Cryptocurrency' },
     ],
-    kenangan: [],
+    kenangan: [
+      {
+        besar: '/img/foto/udinus-wisuda.webp',
+        kecil: '/img/foto/udinus-wisuda-k.webp',
+        ket: 'Wisuda ke-83 Universitas Dian Nuswantoro, 2025',
+      },
+    ],
   },
   {
     id: 'bem',
@@ -119,6 +132,7 @@ export const STASIUN = [
     kuliah: false,
     wisuda: false,
     suasana: 'cerah',
+    orang: 'organisasi',
     peran: 'Front End Developer',
     isi: 'Membuat situs FIKRANIA, acara seni dan budaya fakultas, bersama tim berisi tiga orang. Pendaftarannya tersambung ke notifikasi panitia.',
     ucapan: 'Di sini saya bikin FIKRANIA.',
@@ -156,6 +170,7 @@ export const STASIUN = [
     kuliah: false,
     wisuda: false,
     suasana: 'siang',
+    orang: 'pengabdian',
     peran: 'Project Manager, Front End Developer',
     isi: 'Memimpin tim SIRESMA, sistem bank sampah untuk warga Sambiroto, Semarang. Aplikasinya terbit di Play Store dan dipakai 140 pengguna.',
     ucapan: 'Turun langsung ke warga.',
@@ -222,6 +237,7 @@ export const STASIUN = [
     kuliah: false,
     wisuda: false,
     suasana: 'sore',
+    orang: 'koding',
     peran: 'Front End Mobile Developer',
     isi: 'Membangun versi mobile dari platform belajar kampus dengan Flutter, untuk kelas mobile, data science, dan web.',
     ucapan: 'Kelasnya pindah ke HP.',
@@ -267,6 +283,7 @@ export const STASIUN = [
     kuliah: true,
     wisuda: false,
     suasana: 'emas',
+    orang: 'belajar',
     peran: 'SwiftUI Developer',
     isi: 'Belajar membuat aplikasi iOS, lalu membangun MoGu, pengingat servis motor, bersama tim berisi enam orang.',
     ucapan: 'Kenalan dengan SwiftUI.',
@@ -295,6 +312,7 @@ export const STASIUN = [
     kuliah: false,
     wisuda: false,
     suasana: 'senja',
+    orang: 'kantor',
     peran: 'Junior Mobile Application Developer',
     isi: 'Mengerjakan KLIK 7, aplikasi pemantauan tunjangan sertifikasi dosen, dari rancangan UI/UX sampai frontend.',
     ucapan: 'Magang di sini.',
@@ -323,6 +341,7 @@ export const STASIUN = [
     kuliah: false,
     wisuda: false,
     suasana: 'malam',
+    orang: 'tim',
     peran: 'Mobile Developer',
     isi: 'Magang Januari sampai April 2025 membangun Elang AI, yang dipakai lebih dari 2.500 anggota tim sales di Jawa Tengah, Jawa Timur, dan Bali Nusra. Lanjut sebagai pekerja lepas sampai Juni untuk Elang AI v2, Mitra Elang, Elang AI Pro, dan BRAIND.',
     ucapan: 'Dipakai 2.500 orang lebih.',

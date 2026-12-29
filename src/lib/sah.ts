@@ -1,6 +1,6 @@
 /* Aturan isian admin. Pesannya langsung tampil di bawah kolom yang salah. */
 import { z } from 'astro/zod';
-import { JENIS, SUASANA } from './db/skema.ts';
+import { JENIS, ORANG, SUASANA } from './db/skema.ts';
 import { LABEL_UCAPAN, type Ucapan } from './pengaturan.ts';
 import { SANDI_MINIMAL } from './sandi.ts';
 
@@ -47,6 +47,7 @@ export const sahStasiun = z.object({
   kuliah: z.boolean(),
   wisuda: z.boolean(),
   suasana: z.enum(SUASANA, 'Pilih salah satu.'),
+  orang: z.enum(ORANG, 'Pilih salah satu.'),
   peran: wajib(90),
   isi: wajib(500),
   ucapan: wajib(40),
@@ -112,6 +113,7 @@ export const sahProfil = z.object({
   judul: wajib(70),
   deskripsi: wajib(200),
   kaki: teks(200),
+  bersama: z.object({ awal: wajib(90), bersama: wajib(90), berpisah: wajib(90), penutup: wajib(60) }),
   ucapan: z.object(
     Object.fromEntries(Object.keys(LABEL_UCAPAN).map((k) => [k, wajib(60)])) as Record<
       keyof Ucapan,

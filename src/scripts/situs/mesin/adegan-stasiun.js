@@ -6,31 +6,34 @@
 import { LANGIT } from '../../../lib/suasana.ts';
 import GERAK from './gerak.json';
 import { Mesin } from './mesin.js';
+import { ROMBONGAN, Rombongan, gambarRombongan } from './orang.js';
 
 const { jepit, warna, campur, halus, muat } = Mesin;
 const L = 2560,
   T = 1280,
   PUTIH = [1, 1, 1],
+  TEDUH = [0.07, 0.05, 0.14],
   BATAS = [0, 0.3, 0.565];
 
-/* Suasana tiap latar: warna langit (dari lib/suasana), warna awan, dan cahaya yang jatuh ke kereta */
-const S = (langit, awan, tebal, deret, celup, lampu, ekstra) => ({
+/* Suasana tiap latar: warna langit (dari lib/suasana), warna awan, dan cahaya yang jatuh ke kereta serta orang-orangnya */
+const S = (langit, awan, tebal, deret, celup, lampu, orang, ekstra) => ({
   langit: langit.map(warna),
   awan: warna(awan),
   tebal,
   deret,
   celup: warna(celup),
   lampu,
+  orang: warna(orang),
   ...ekstra,
 });
 const SUASANA = {
-  pagi: S(LANGIT.pagi, '#fff4e6', 0.95, 'siang', '#fff3e2', 0.35),
-  siang: S(LANGIT.siang, '#ffffff', 1, 'siang', '#ffffff', 0.25),
-  sore: S(LANGIT.sore, '#ffe6c8', 0.95, 'siang', '#ffe9cb', 0.45),
-  cerah: S(LANGIT.cerah, '#ffffff', 1, 'siang', '#fffaf0', 0.25),
-  emas: S(LANGIT.emas, '#ffe0c0', 0.95, 'siang', '#ffe3c0', 0.5),
-  senja: S(LANGIT.senja, '#ffc0b0', 0.8, 'senja', '#ffffff', 1),
-  malam: S(LANGIT.malam, '#6f78b8', 0.5, 'senja', '#9fb2ec', 1.05, { bintang: 1 }),
+  pagi: S(LANGIT.pagi, '#fff4e6', 0.95, 'siang', '#fff3e2', 0.35, '#fff2e2'),
+  siang: S(LANGIT.siang, '#ffffff', 1, 'siang', '#ffffff', 0.25, '#ffffff'),
+  sore: S(LANGIT.sore, '#ffe6c8', 0.95, 'siang', '#ffe9cb', 0.45, '#ffe8d0'),
+  cerah: S(LANGIT.cerah, '#ffffff', 1, 'siang', '#fffaf0', 0.25, '#fffcf6'),
+  emas: S(LANGIT.emas, '#ffe0c0', 0.95, 'siang', '#ffe3c0', 0.5, '#ffdfc0'),
+  senja: S(LANGIT.senja, '#ffc0b0', 0.8, 'senja', '#ffffff', 1, '#dcb4c6'),
+  malam: S(LANGIT.malam, '#6f78b8', 0.5, 'senja', '#9fb2ec', 1.05, '#bac1ef', { bintang: 1 }),
 };
 
 const BAYANG = { pagi: 'sore', emas: 'sore', cerah: 'siang', malam: 'senja' }; // arah mataharinya hampir sama, bayangannya dipakai bersama
@@ -66,12 +69,14 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     muncul = 0;
   let terlihat = false,
     ditahan = true,
+    ditinggal = false,
     jalan = 0,
     t0 = 0,
     siapkan = null;
   const deret = {},
     latar = {},
     tulisan = {},
+    rombongan = {},
     asap = Array.from({ length: 22 }, () => ({ umur: 9 }));
   let giliran = 0,
     tunggu = 0;
@@ -135,13 +140,32 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     if (!tulisan[i]) tulisan[i] = Promise.resolve(papan(i)).then((k) => mesin.tekstur(k, 0));
     return tulisan[i];
   }
+  /* Orang-orangnya digambar seukuran layar. Kalau gambarnya gagal dibuat, stasiunnya tetap jalan tanpa mereka. */
+  async function pakaiOrang(i) {
+    const n = daftar[i].orang;
+    if (!ROMBONGAN[n]) return null;
+    kamera();
+    const perlu = Math.max(0.4, k * Math.min(3, devicePixelRatio || 1) * 1.05);
+    if (!rombongan[n] || rombongan[n].skala < perlu * 0.75) {
+      const m = mesin;
+      rombongan[n] = {
+        skala: perlu,
+        janji: gambarRombongan(n, perlu, Math.min(4096, m.maks || 4096))
+          .then(async ({ kanvas: g, petak }) => ({ t: m.gpu ? await m.tekstur(g, 0) : g, petak }))
+          .catch(() => null),
+      };
+    }
+    const g = await rombongan[n].janji;
+    return g && Rombongan(n, g.t, g.petak);
+  }
   const siapkanStasiun = async (i) => {
-    const [x, , t] = await Promise.all([
+    const [x, , t, orang] = await Promise.all([
       pakaiLatar(i),
       pakaiDeret(SUASANA[daftar[i].suasana].deret),
       pakaiTulisan(i),
+      pakaiOrang(i),
     ]);
-    return { i, latar: x, papan: t, suasana: SUASANA[daftar[i].suasana], s: -200, pudar: 1, lihat: 0 };
+    return { i, latar: x, papan: t, orang, suasana: SUASANA[daftar[i].suasana], s: -200, pudar: 1, lihat: 0 };
   };
 
   function pakai2D() {
@@ -157,7 +181,7 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     mulai(tujuan, true);
   }
   function lupakan() {
-    for (const o of [deret, latar, tulisan]) Object.keys(o).forEach((n) => delete o[n]);
+    for (const o of [deret, latar, tulisan, rombongan]) Object.keys(o).forEach((n) => delete o[n]);
     awan = kini = lama = null;
     tahap = 'diam';
   }
@@ -403,6 +427,7 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
       pudar: p,
       celup: u.lampu > 0.9 ? [0.93, 0.92, 1] : campur(PUTIH, u.celup, 0.5),
     });
+    if (d.orang) d.orang.gambar(mesin, { k, X0, Y0, geser }, { celup: u.orang, pudar: p, teduh: TEDUH });
   }
   function gambar(t) {
     if (!w || !kini) return;
@@ -469,6 +494,7 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     if (kurang.matches) {
       d.s = 0;
       d.pudar = d.lihat = 1;
+      if (d.orang) d.orang.diamkan();
       lama = null;
       tahap = 'diam';
       dekat = 1;
@@ -481,10 +507,10 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     const beda = ms - t0,
       dt = Math.min(0.05, beda / 1000),
       t = ms / 1000;
-    if (tahap === 'diam' && !siapkan && !seret && !geser && !lama && beda < 30) {
+    if (tahap === 'diam' && !siapkan && !seret && !geser && !lama && beda < (kini?.orang ? 12 : 30)) {
       nyala(true);
       return;
-    } // saat berhenti cukup 30 gambar per detik
+    } // saat berhenti cukup 60 gambar per detik, atau 30 kalau peronnya kosong
     t0 = ms;
     angin += dt;
     muncul = Math.min(1, muncul + dt * 2);
@@ -498,10 +524,11 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     if (siapkan && siapkan.d && (siapkan.d.tunggu -= dt) <= 0) gantikan(siapkan.d);
     if (tahap === 'tiba' && kini) {
       kini.pudar = lama ? halus(jepit(0, 1, jam / GANTI)) : 1;
-      kini.jam = ditahan ? 0 : kini.jam + dt;
+      const tunda = ditinggal || (ditahan && !kini.jam);
+      kini.jam = tunda ? 0 : kini.jam + dt;
       const q = Math.max(0, kini.jam - (lama ? 0.25 : 0));
       kini.s = tiba(q);
-      if (!ditahan) kini.lihat += dt;
+      if (!tunda) kini.lihat += dt;
       dekat = halus(jepit(0, 1, q / TIBA));
       if (lama) {
         if (lama.jalan >= 0) {
@@ -515,6 +542,14 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
         rapikan();
         if (lapor.tiba) lapor.tiba(kini.i);
       }
+    }
+    if (!kurang.matches && tahap !== 'periksa') {
+      if (kini?.orang)
+        kini.orang.langkah(
+          dt,
+          tahap === 'berangkat' ? 'berpisah' : tahap === 'diam' ? 'bertemu' : 'menunggu',
+        );
+      if (lama?.orang) lama.orang.langkah(dt, 'berpisah');
     }
     if (!seret && geser) {
       geser *= Math.exp(-dt * 9);
@@ -609,17 +644,17 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     },
     { rootMargin: '60px' },
   ).observe(kartu);
-  /* Kereta pertama menunggu sampai adegannya benar-benar terlihat, supaya kedatangannya tidak terlewat */
-  const lihat = new IntersectionObserver(
+  /* Setiap kereta menunggu sampai adegannya benar-benar terlihat, supaya kedatangannya tidak terlewat.
+     Kalau adegannya ditinggal sebelum kereta berhenti, kedatangannya diulang saat dilihat lagi. */
+  new IntersectionObserver(
     (e) => {
-      if (e.some((x) => x.isIntersecting)) {
-        ditahan = false;
-        lihat.disconnect();
-      }
+      const r = e[e.length - 1].intersectionRatio;
+      ditahan = r < 0.45;
+      ditinggal = r < 0.12;
+      if (!ditahan) nyala();
     },
-    { threshold: 0.45 },
-  );
-  lihat.observe(kartu);
+    { threshold: [0, 0.12, 0.45, 0.6] },
+  ).observe(kartu);
   document.addEventListener('visibilitychange', () => {
     penjaga.ulang();
     if (!document.hidden) {
@@ -680,7 +715,9 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
       mulai(i);
     },
     ke,
-    periksa(s) {
+    periksa(s, detik = 0) {
+      for (let q = 0; q < detik && kini.orang; q += 1 / 60)
+        kini.orang.langkah(1 / 60, s < 0 ? 'menunggu' : 'bertemu');
       kini.s = s;
       kini.pudar = kini.lihat = 1;
       tahap = 'periksa';

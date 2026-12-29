@@ -4,10 +4,11 @@ import Larik from '../../components/admin/Larik.astro';
 import Simpan from '../../components/admin/Simpan.astro';
 import Admin from '../../layouts/Admin.astro';
 import { ambilPengaturan } from '../../lib/isi.ts';
-import { LABEL_UCAPAN, type Ucapan } from '../../lib/pengaturan.ts';
+import { LABEL_BERSAMA, LABEL_UCAPAN, type Bersama, type Ucapan } from '../../lib/pengaturan.ts';
 
 const { profil, ucapan } = await ambilPengaturan();
 const daftarUcapan = Object.entries(LABEL_UCAPAN) as [keyof Ucapan, string][];
+const daftarBersama = Object.entries(LABEL_BERSAMA) as [keyof Bersama, string][];
 ---
 
 <Admin judul="Profil" formulir>
@@ -18,6 +19,20 @@ const daftarUcapan = Object.entries(LABEL_UCAPAN) as [keyof Ucapan, string][];
         <Kolom nama="nama" label="Nama" nilai={profil.nama} maks={40} lebar="separuh" />
         <Kolom nama="sebutan" label="Pekerjaan" nilai={profil.sebutan} maks={60} lebar="separuh" />
         <Kolom nama="kalimat" label="Kalimat perkenalan" nilai={profil.kalimat} maks={240} baris={3} />
+      </div>
+    </section>
+    <section class="bagian">
+      <h2>Kalimat sebelum perjalanan</h2>
+      <div class="isi-bagian">
+        {daftarBersama.map(([k, label]) => (
+          <Kolom
+            nama={`bersama.${k}`}
+            label={label}
+            nilai={profil.bersama?.[k]}
+            maks={k === 'penutup' ? 60 : 90}
+            lebar="separuh"
+          />
+        ))}
       </div>
     </section>
     <section class="bagian">

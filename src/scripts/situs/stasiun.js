@@ -128,11 +128,23 @@ export const pilihStasiun = (i) => {
   henti();
   stasiun(i);
 };
-titik.forEach((b, i) => {
-  b.onclick = () => pilihStasiun(i);
-});
-$('st-mundur').onclick = () => pilihStasiun(kini.st - 1);
-$('st-maju').onclick = () => pilihStasiun(kini.st + 1);
+/* Kalau adegannya belum kelihatan utuh, layarnya digeser secukupnya supaya keretanya terlihat datang.
+   Tombol yang barusan ditekan tidak boleh ikut hilang ke balik menu atas. */
+function perlihatkan(tombol) {
+  const kurang = $('adegan').getBoundingClientRect().bottom + 16 - innerHeight,
+    boleh = tombol.getBoundingClientRect().top - 96,
+    d = Math.min(kurang, boleh);
+  if (d > 4) scrollBy({ top: d, behavior: diam ? 'instant' : 'smooth' });
+}
+const dariTombol = (b, ke) => {
+  b.onclick = () => {
+    pilihStasiun(ke());
+    perlihatkan(b);
+  };
+};
+titik.forEach((b, i) => dariTombol(b, () => i));
+dariTombol($('st-mundur'), () => kini.st - 1);
+dariTombol($('st-maju'), () => kini.st + 1);
 $('st-proyek').onclick = (e) => {
   const b = e.target.closest('button');
   if (!b) return;

@@ -1,14 +1,16 @@
 /* Dinding kenangan: foto yang disorot berganti sendiri selama terlihat, dan berhenti begitu pengunjung memilih.
+   Foto lainnya berjalan pelan di kolase bawahnya (lihat kolase.js).
    Foto yang punya alamat video tampil sebagai sampulnya, dan membuka video itu saat diklik. */
 import { $, aman, diam, ikon, muat, teks } from './alat.js';
 import { kini } from './isi.js';
+import { Kolase } from './kolase.js';
 import { perbesar } from './tumpukan.js';
 
-const dinding = $('kn-dinding'),
+const kolase = Kolase($('kn-dinding'), (i) => sorot(i)),
   besar = $('kn-besar'),
-  foto = besar.firstElementChild,
+  foto = besar.querySelector('img'),
   video = $('kn-video'),
-  sampul = video.firstElementChild;
+  sampul = video.querySelector('img');
 let kn = [],
   ks = 0,
   jamSorot = 0,
@@ -20,20 +22,11 @@ export function kenangan(s) {
   clearInterval(jamSorot);
   $('kenangan').hidden = !kn.length;
   if (!kn.length) return;
-  dinding.scrollTo({ left: 0, top: 0, behavior: 'instant' });
   besar.hidden = !!kn[0].video;
   video.hidden = !kn[0].video;
   $('kenangan').dataset.n = kn.length;
   teks('kn-judul', 'Kenangan di ' + s.pendek);
-  dinding.innerHTML =
-    kn.length < 2
-      ? ''
-      : kn
-          .map(
-            (f) =>
-              `<button type="button"${f.video ? ' class="video"' : ''} aria-label="Sorot ${f.video ? 'video' : 'foto'}: ${aman(f.ket)}"><img alt="" ${kini.fotoBoleh ? '' : 'data-'}src="${aman(f.kecil)}" width="600" height="400" decoding="async" draggable="false"></button>`,
-          )
-          .join('');
+  kolase.isi(kini.fotoBoleh && kn.length > 1 ? kn : []);
   $('kn-taut').innerHTML = s.tautan
     .map(
       (t) =>
@@ -50,15 +43,7 @@ function sorot(i, awal) {
   ks = i;
   teks('kn-ket', f.ket);
   besar.setAttribute('aria-label', 'Perbesar foto: ' + f.ket);
-  [...dinding.children].forEach((b, n) => {
-    b.setAttribute('aria-pressed', n === i);
-    if (n !== i || awal) return;
-    const behavior = diam ? 'auto' : 'smooth';
-    if (dinding.scrollWidth > dinding.clientWidth + 2)
-      dinding.scrollTo({ left: b.offsetLeft - (dinding.clientWidth - b.offsetWidth) / 2, behavior });
-    else if (dinding.scrollHeight > dinding.clientHeight + 2)
-      dinding.scrollTo({ top: b.offsetTop - (dinding.clientHeight - b.offsetHeight) / 2, behavior });
-  });
+  kolase.tandai(i);
   if (sama || !kini.fotoBoleh) return;
   muat(f.besar).then(() => {
     if (kn[ks] !== f) return;
@@ -72,7 +57,7 @@ function sorot(i, awal) {
       video.setAttribute('aria-label', 'Tonton video: ' + f.ket);
     }
     if (!awal && !diam)
-      g.parentElement.animate(
+      g.closest('button, a').animate(
         [
           { opacity: 0.25, transform: 'scale(.975)' },
           { opacity: 1, transform: 'none' },
@@ -98,10 +83,6 @@ new IntersectionObserver(
 ).observe($('kenangan'));
 $('kenangan').addEventListener('pointerdown', () => clearInterval(jamSorot));
 $('kenangan').addEventListener('focusin', () => clearInterval(jamSorot));
-dinding.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (b) sorot([...dinding.children].indexOf(b));
-});
 
 /* Pembesar hanya berisi foto, videonya dilewati */
 besar.addEventListener('click', () => {

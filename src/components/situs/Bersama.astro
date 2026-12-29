@@ -1,0 +1,66 @@
+---
+/* Kalimat sebelum perjalanan. Relnya datang dari berbagai arah, menyatu di satu stasiun, lalu berpisah lagi.
+   Rel jingga milik Shaka, dan ujungnya turun ke bagian Perjalanan. Orang-orangnya dijalankan oleh scripts/situs/bersama.js */
+import type { Bersama } from '../../lib/pengaturan.ts';
+
+interface Props {
+  kata: Bersama;
+}
+const { kata } = Astro.props;
+
+const WARNA = ['#f06b24', '#252272', '#c42a7d', '#1f9aa8', '#f2b233', '#7321c0'];
+
+// Layar lebar: rel berjalan dari kiri ke kanan, rel jingga paling bawah
+const TENGAH = 165;
+const datar = WARNA.map((_, o) => {
+  const lajur = o ? o - 1 : 5,
+    y = TENGAH + (lajur - 2.5) * 9,
+    masuk = [18, 78, 134, 196, 252, 312][lajur],
+    keluar = [14, 58, 102, 140, 170][lajur];
+  return `M-420 ${masuk}H20C160 ${masuk} 170 ${y} 320 ${y}H780${
+    o ? `C940 ${y} 930 ${keluar} 1080 ${keluar}H1560` : `C980 ${y} 1085 ${y + 40} 1085 330V900`
+  }`;
+});
+
+// HP: rel berjalan dari atas ke bawah, rel jingga paling kiri
+const tegak = WARNA.map((_, o) => {
+  const x = 24 + o * 9,
+    masuk = 8 + o * 25,
+    keluar = 552 - o * 25,
+    r = 34;
+  return o
+    ? `M720 ${masuk}H${x + r}Q${x} ${masuk} ${x} ${masuk + r}V${keluar - r}Q${x} ${keluar} ${x + r} ${keluar}H900`
+    : `M${x} -500V1500`;
+});
+// Rel jingga digambar terakhir supaya selalu di atas
+const urut = [1, 2, 3, 4, 5, 0];
+---
+
+<section class="bersama" id="bersama">
+  <div class="bs-rel" aria-hidden="true">
+    <svg class="bs-datar" viewBox="0 0 1120 330">
+      {urut.map((o) => (
+        <path data-o={o} d={datar[o]} stroke={WARNA[o]} pathLength="1" />
+      ))}
+      <rect class="bs-singgah" x="346" y="117" width="428" height="96" rx="48"></rect>
+    </svg>
+    <svg class="bs-tegak" viewBox="0 0 354 560">
+      {urut.map((o) => (
+        <path data-o={o} d={tegak[o]} stroke={WARNA[o]} pathLength="1" />
+      ))}
+      <rect class="bs-singgah" x="10" y="118" width="74" height="326" rx="37"></rect>
+    </svg>
+    <div class="bs-orang" id="bs-orang">
+      {WARNA.map((w) => (
+        <span style={`--w:${w}`} />
+      ))}
+    </div>
+  </div>
+  <p data-babak="0">{kata.awal}</p>
+  <p data-babak="1">{kata.bersama}</p>
+  <p data-babak="2">{kata.berpisah}</p>
+  <p data-babak="3" class="bs-penutup">
+    {kata.penutup}
+  </p>
+  <i class="bs-panah" aria-hidden="true"></i>
+</section>

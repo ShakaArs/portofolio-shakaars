@@ -30,9 +30,9 @@ const tepiTopi = (() => {
     [X, Y, C] = lengkung(1);
   return `M${-x} ${y}Q0 ${c} ${x} ${y}L${X} ${Y}Q0 ${C} ${-X} ${Y}Z`;
 })();
-const bulu = (s) =>
-  `<g transform="scale(${s} 1)"><path d="M8-3C16-13 26-15 33-13C31-8 26-5 21-4C24-3 27-3 29-2C26 2 21 3 17 2C19 4 20 5 21 7C16 8 11 6 8 3Z"/></g>`;
-const lambang = `<g transform="translate(0 -176) scale(.94)"><path d="M0-31C15-31 31-20 35-1C37 15 27 24 0 25C-27 24-37 15-35-1C-31-20-15-31 0-31Z" fill="#17130f" stroke="${G}" stroke-width="3"/><path d="M0-26C13-26 26-16 30-1C31 12 23 19 0 20C-23 19-31 12-30-1C-26-16-13-26 0-26Z" fill="none" stroke="${EMAS}" stroke-width="1.600"/><g fill="${EMAS}" transform="scale(.82)">${bulu(1)}${bulu(-1)}</g><circle r="8.500" fill="#17130f" stroke="${EMAS}" stroke-width="3"/><path d="M0-7V7M-7 0H7M-5-5L5 5M5-5L-5 5" stroke="${EMAS}" stroke-width="1.300"/></g>`;
+/* Lambang di topi: perisai biru dengan huruf A dari rel dan bantalan jingga, sama dengan logo SA */
+const lambang = `<g transform="translate(0 -178)"><path d="M0-33C12-26 24-24 33-25C36 2 24 22 0 33C-24 22-36 2-33-25C-24-24-12-26 0-33Z" fill="#252272" stroke="${G}" stroke-width="9" stroke-linejoin="round"/><path d="M0-33C12-26 24-24 33-25C36 2 24 22 0 33C-24 22-36 2-33-25C-24-24-12-26 0-33Z" fill="#252272" stroke="${EMAS}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-6 -5H6M-9 4H9M-12 13H12" stroke="#f06b24" stroke-width="4.600"/><path d="M-4-18L-17 17M4-18L17 17" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/></g>`;
 const TOGA = `<g class="tk-toga" stroke-linejoin="round"><path d="M-192-188L0-287L190-188L107-80C60-104-54-104-103-80Z" fill="#191920" stroke="#0b0b0f" stroke-width="5"/><path d="M-192-188L0-287L190-188L0-243Z" fill="#2c2c38"/>
   <path d="M-105-82C-110-120-108-158-100-184C-54-212 58-212 104-184C112-158 114-120 109-82C64-138-58-138-105-82Z" fill="#24242e" stroke="#0b0b0f" stroke-width="5"/><path d="M-94-170C-50-196 50-196 98-172" fill="none" stroke="#474758" stroke-width="3" opacity=".8"/>
   <path d="M-4-262C-70-250-122-226-142-204C-152-186-148-140-150-112" fill="none" stroke="#0b0b0f" stroke-width="8" stroke-linecap="round"/><path d="M-4-262C-70-250-122-226-142-204C-152-186-148-140-150-112" fill="none" stroke="#55556a" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/>
@@ -98,8 +98,7 @@ const BADAN = `<g class="tk-seragam">
   <path d="M-60 146C-30 168 30 168 60 146L40 138L0 172L-40 138Z" fill="${ABU}"/>
   ${pundak(1)}${pundak(-1)}${saku(-52)}${saku(52)}
   <g transform="translate(-52 207)"><rect x="-29" y="-7" width="58" height="13" rx="2" fill="#1b1d2e"/><text y="3" text-anchor="middle" font-size="7.600" font-weight="700" textLength="52" lengthAdjust="spacingAndGlyphs" fill="#fff">SHAKA ARISYA</text></g>
-  <g transform="translate(52 192) scale(.72)" fill="${EMAS}" stroke="${G}" stroke-width="1.600">${bulu(1)}${bulu(-1)}<circle r="7.500" fill="#2f8f4e"/></g>
-  <image href="/img/logo-sa.svg" x="35" y="201" width="34" height="14.725"/>
+  <image href="/img/logo-sa.svg" x="30" y="191" width="44" height="19.050"/>
   <path d="M-10 164L10 164L15 178L22 306L0 326L-22 306L-15 178Z" fill="${BIRU}" stroke="${G}" stroke-width="4" stroke-linejoin="round"/><path d="M3 184L18 306L2 321Z" fill="${BIRUG}" opacity=".7"/>
   <path d="M-15 262H15" stroke="#e9ecf6" stroke-width="4"/>
   <path d="M-13 156H13L10 180H-10Z" fill="${BIRU}" stroke="${G}" stroke-width="4" stroke-linejoin="round"/>
@@ -237,6 +236,9 @@ const POSE = {
 };
 const KERAS = { a1: 95, a2: 66, al: 90, am: 90, b1: 105, b2: 85, bl: 90, bm: 90, pegang: 400 };
 const GAGANG = pergelangan(-1, RAIH.a1, RAIH.a2, RAIH.al, RAIH.am)[1];
+
+/** Wajahnya saja, dipakai di gambar rel. Tanda pengenalnya dibedakan supaya tidak bentrok dengan tokohnya. */
+export const mukaShaka = () => KEPALA.replace(/(id="|url\(#)tk-/g, '$1muka-');
 
 export const Tokoh = function (el) {
   const tenang = matchMedia('(prefers-reduced-motion: reduce)');

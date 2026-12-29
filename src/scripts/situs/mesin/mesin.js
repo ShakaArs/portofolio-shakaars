@@ -333,6 +333,12 @@ void main(){
         siapkan(t, o);
         for (const [x, y] of daftar) kotak(x - r, y - r, r * 2, r * 2, c, s);
       },
+      /* Sepotong gambar yang diputar pada titik tengahnya, untuk orang-orang di peron */
+      bagian(t, petak, x, y, w, h, c, s, celup, pudar) {
+        gl.uniform1i(u.jenis, 0);
+        siapkan(t, { petak, celup, pudar });
+        kotak(x - w / 2, y - h / 2, w, h, c, s);
+      },
     };
   }
 
@@ -503,6 +509,22 @@ void main(){
           c.setTransform(skala * a, skala * s, -skala * s, skala * a, x * skala, y * skala);
           potong(t, -r, -r, r * 2, r * 2, o.petak);
         }
+        c.setTransform(skala, 0, 0, skala, 0, 0);
+        selesai();
+      },
+      bagian(t, petak, x, y, w, h, a, s, celup, pudar) {
+        if (pudar <= 0) return;
+        let [u, v, uw, vh] = petak;
+        const balik = uw < 0 ? -1 : 1;
+        if (balik < 0) {
+          u += uw;
+          uw = -uw;
+        }
+        cahaya({ celup });
+        c.globalAlpha = jepit(0, 1, pudar);
+        c.setTransform(skala * a, skala * s, -skala * s, skala * a, x * skala, y * skala);
+        c.scale(balik, 1);
+        c.drawImage(t, u * t.width, v * t.height, uw * t.width, vh * t.height, -w / 2, -h / 2, w, h);
         c.setTransform(skala, 0, 0, skala, 0, 0);
         selesai();
       },

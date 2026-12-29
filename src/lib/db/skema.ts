@@ -2,6 +2,18 @@
 import { blob, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 export const SUASANA = ['pagi', 'cerah', 'siang', 'sore', 'emas', 'senja', 'malam'] as const;
+/** Orang-orang yang bergerak di peron. Gambar dan gerakannya ada di src/scripts/situs/mesin/orang.js */
+export const ORANG = [
+  'teman',
+  'wisuda',
+  'organisasi',
+  'pengabdian',
+  'koding',
+  'belajar',
+  'kantor',
+  'tim',
+  'kosong',
+] as const;
 export const JENIS = ['Mobile', 'Web', 'Desktop', 'Lainnya'] as const;
 
 export type Tautan = { teks: string; url: string };
@@ -23,6 +35,7 @@ export const stasiun = sqliteTable('stasiun', {
   kuliah: ya('kuliah', false),
   wisuda: ya('wisuda', false),
   suasana: text('suasana', { enum: SUASANA }).notNull(),
+  orang: text('orang', { enum: ORANG }).notNull().default('teman'),
   peran: text('peran').notNull(),
   isi: text('isi').notNull(),
   ucapan: text('ucapan').notNull(),

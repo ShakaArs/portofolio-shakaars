@@ -6,9 +6,21 @@ import LarikFoto from '../../../components/admin/LarikFoto.astro';
 import Saklar from '../../../components/admin/Saklar.astro';
 import Simpan from '../../../components/admin/Simpan.astro';
 import Admin from '../../../layouts/Admin.astro';
-import { SUASANA } from '../../../lib/db/skema.ts';
+import { ORANG, SUASANA } from '../../../lib/db/skema.ts';
 import { satuStasiun } from '../../../lib/kelola.ts';
 import { LANGIT } from '../../../lib/suasana.ts';
+
+const LABEL_ORANG: Record<(typeof ORANG)[number], string> = {
+  teman: 'Teman-teman menyambut',
+  wisuda: 'Wisudawan melempar toga dan berfoto',
+  organisasi: 'Pengurus organisasi dengan bendera',
+  pengabdian: 'Pengabdian di kampung',
+  koding: 'Belajar koding di papan layar',
+  belajar: 'Diskusi ide dengan kertas tempel',
+  kantor: 'Rekan kantor pemerintahan',
+  tim: 'Tim kerja dengan grafik',
+  kosong: 'Tidak ada orang',
+};
 
 const baru = Astro.params.id === 'baru';
 const s = baru ? null : await satuStasiun(Astro.params.id!);
@@ -136,6 +148,16 @@ if (!baru && !s) return Astro.redirect('/admin/perjalanan');
             </label>
           ))}
         </div>
+      </div>
+      <div class="kolom separuh">
+        <label for="k-orang">Orang di peron</label>
+        <select id="k-orang" name="orang">
+          {ORANG.map((x) => (
+            <option value={x} selected={x === (s?.orang ?? 'teman')}>
+              {LABEL_ORANG[x]}
+            </option>
+          ))}
+        </select>
       </div>
       <Saklar
         nama="kuliah"

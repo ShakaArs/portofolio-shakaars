@@ -10,7 +10,17 @@ export type Profil = {
   email: string;
   tautan: Tautan[];
   kaki: string;
+  bersama: Bersama;
 };
+
+/** Kalimat di antara pembuka dan perjalanan, satu untuk tiap babak gambar relnya. */
+export const LABEL_BERSAMA = {
+  awal: 'Saat relnya datang dari berbagai arah',
+  bersama: 'Saat semuanya singgah bersama',
+  berpisah: 'Saat relnya berpisah',
+  penutup: 'Penutup, tampil paling besar',
+};
+export type Bersama = Record<keyof typeof LABEL_BERSAMA, string>;
 
 /** Gambar keretanya punya tiga gerbong, jadi jumlahnya tetap tiga. */
 export type Gerbong = { nama: string; kereta: string; keterangan: string; ucapan: string };

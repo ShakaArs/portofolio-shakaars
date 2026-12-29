@@ -95,6 +95,17 @@ h1:focus {
   flex-direction: column;
   gap: 8.5rem;
 }
+/* Di layar lebar, rel di Bersama.astro diteruskan sampai tepi layar. Tepinya dipotong oleh body. */
+@media (min-width: 74.01rem) {
+  .isi {
+    overflow-x: visible;
+  }
+  #rute {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+    overflow-x: clip;
+  }
+}
 .bagian {
   scroll-margin-top: 6.25rem;
 }

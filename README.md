@@ -27,13 +27,13 @@ npm run dev
 
 ## Yang bisa diubah dari admin
 
-| Menu       | Isinya                                                                         |
-| ---------- | ------------------------------------------------------------------------------ |
-| Perjalanan | Stasiun pengalaman kerja dan kuliah, foto kenangan, video YouTube, foto produk |
-| Proyek     | Tiket proyek, gambar, tautan, dan halaman cerita                               |
-| Keahlian   | Isi tiga gerbong                                                               |
-| Profil     | Nama, kalimat pembuka, email, tautan, ucapan karakter, teks untuk Google       |
-| Akun       | Keluar dan ganti kata sandi                                                    |
+| Menu       | Isinya                                                                                               |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| Perjalanan | Stasiun pengalaman kerja dan kuliah, orang-orang di peron, foto kenangan, video YouTube, foto produk |
+| Proyek     | Tiket proyek, gambar, tautan, dan halaman cerita                                                     |
+| Keahlian   | Isi tiga gerbong                                                                                     |
+| Profil     | Nama, kalimat pembuka, email, tautan, ucapan karakter, teks untuk Google                             |
+| Akun       | Keluar dan ganti kata sandi                                                                          |
 
 Perubahan langsung tampil di website setelah disimpan.
 
@@ -64,7 +64,7 @@ src/
   components/admin/   potongan formulir admin
   layouts/            kerangka halaman depan dan admin
   styles/             gaya tampilan
-  scripts/situs/      interaksi halaman depan, mesin/ berisi animasi kereta
+  scripts/situs/      interaksi halaman depan, mesin/ berisi animasi kereta dan orang di peron
   scripts/admin/      formulir, daftar, dan unggah foto
   actions/            yang boleh dilakukan dari admin
   lib/                database, masuk, validasi, dan penyimpanan

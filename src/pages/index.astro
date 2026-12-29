@@ -1,4 +1,5 @@
 ---
+import Bersama from '../components/situs/Bersama.astro';
 import Cerita from '../components/situs/Cerita.astro';
 import Dok from '../components/situs/Dok.astro';
 import Ikon from '../components/situs/Ikon.astro';
@@ -31,6 +32,7 @@ const untukBrowser = {
   <Kepala nama={profil.nama} />
   <main class="lebar isi" id="beranda">
     <Pembuka isi={isi} />
+    {profil.bersama && <Bersama kata={profil.bersama} />}
     <Perjalanan />
     <Tiket proyek={proyek} />
     <Keahlian gerbong={gerbong} />

@@ -4,6 +4,7 @@ import { STASIUN, kini } from './isi.js';
 import { tokoh } from './pemandu.js';
 import { adegan } from './masinis.js';
 import './menu.js';
+import './bersama.js';
 import { kenangan } from './kenangan.js';
 import { rel, stasiun } from './stasiun.js';
 import { zum } from './tumpukan.js';

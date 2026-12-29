@@ -155,6 +155,71 @@
   .kata {
     font-size: 1.6875rem;
   }
+
+  /* Perjalanan bersama: relnya turun dari atas ke bawah, kalimatnya di samping rel jingga */
+  .bersama {
+    --rel: 6.78%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0.25rem 0 2rem;
+    overflow: visible;
+    overflow-y: clip;
+  }
+  .bersama::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: var(--rel);
+    top: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-left: -0.5625rem;
+    box-sizing: border-box;
+    border: 0.3125rem solid var(--jingga);
+    border-radius: 50%;
+    background: #fff;
+  }
+  .bs-rel {
+    grid-area: 2 / 1;
+    margin: 1.25rem 0;
+  }
+  .bs-rel > .bs-datar {
+    display: none;
+  }
+  .bs-rel > .bs-tegak {
+    display: block;
+  }
+  .bersama p {
+    grid-column: 1;
+    margin-left: 3.5rem;
+    font-size: 1.5rem;
+  }
+  .bersama p[data-babak='0'] {
+    grid-row: 1;
+  }
+  .bersama p[data-babak='1'] {
+    grid-row: 2;
+    align-self: center;
+    margin-left: 33%;
+  }
+  .bersama p[data-babak='2'] {
+    grid-row: 3;
+  }
+  .bersama .bs-penutup {
+    grid-row: 4;
+    margin-top: 1.5rem;
+    font-size: 2.375rem;
+  }
+  .bs-orang span {
+    --d: calc(var(--u, 1px) * 48);
+  }
+  .bs-panah {
+    position: absolute;
+    left: var(--rel);
+    bottom: 0;
+    margin: 0 0 0 -0.6875rem;
+  }
   .judul {
     gap: 1rem;
     margin-bottom: 1.375rem;
@@ -262,7 +327,10 @@
     margin-left: -1.875rem;
   }
   .kn-sorot img {
-    max-height: min(68vw, 20rem);
+    max-width: calc(100cqw - 0.875rem);
+    max-height: calc(100cqh - 0.875rem);
+  }
+  .kn-bingkai {
     border-width: 0.4375rem;
   }
   .kn-sisi h3 {
@@ -273,29 +341,15 @@
     min-height: 0;
     font-size: 1.0625rem;
   }
-  .kn-dinding,
-  .kenangan[data-n='2'] .kn-dinding,
-  .kenangan[data-n='4'] .kn-dinding {
-    display: flex;
-    gap: 0.75rem;
-    max-height: none;
-    margin: 0.875rem -1.125rem 0;
-    padding: 0.375rem 1.125rem 0.625rem;
-    overflow: auto hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-  .kn-dinding:empty,
-  .kenangan[data-n='2'] .kn-dinding:empty {
-    display: none;
-  }
-  .kn-dinding button {
-    flex: 0 0 6.5rem;
+  .kn-dinding {
+    --tinggi: 6.75rem;
+    margin: 0 -1.125rem;
+    padding: 0.625rem 0 0.75rem;
   }
   .kn-taut {
     margin-top: 0.75rem;
   }
-  .kn-sorot a span {
+  .kn-main {
     left: 1rem;
     bottom: 1rem;
     height: 2.75rem;
