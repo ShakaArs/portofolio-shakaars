@@ -3,6 +3,7 @@
 import { asc, eq } from 'drizzle-orm';
 import { db } from './db/klien.ts';
 import { foto, keahlian, pengaturan, proyek, stasiun } from './db/skema.ts';
+import type { NamaBarang } from './barang.ts';
 import type { Gerbong, Pengaturan, Profil, Ucapan } from './pengaturan.ts';
 import { tahunAwal } from './teks.ts';
 
@@ -16,12 +17,13 @@ export type Stasiun = Omit<BarisStasiun, 'urutan' | 'tampil'> & {
   kenangan: Foto[];
 };
 export type Proyek = Omit<BarisProyek, 'urutan' | 'tampil'>;
+export type Keahlian = { nama: string; dipakai: string; barang: NamaBarang; guna: string };
 export type Isi = {
   profil: Profil;
   ucapan: Ucapan;
   stasiun: Stasiun[];
   proyek: Proyek[];
-  gerbong: (Gerbong & { isi: { nama: string; dipakai: string }[] })[];
+  gerbong: (Gerbong & { isi: Keahlian[] })[];
 };
 
 /** Label halaman depan di jaringan Vercel, dipakai untuk membuangnya saat admin menyimpan */
@@ -74,7 +76,9 @@ async function baca(): Promise<Isi> {
     proyek: barisProyek.filter((p) => ada.has(p.stasiunId)).map(({ urutan: _, tampil: __, ...p }) => p),
     gerbong: teks.gerbong.map((g, i) => ({
       ...g,
-      isi: barisKeahlian.filter((k) => k.gerbong === i).map(({ nama, dipakai }) => ({ nama, dipakai })),
+      isi: barisKeahlian
+        .filter((k) => k.gerbong === i)
+        .map(({ nama, dipakai, barang, guna }) => ({ nama, dipakai, barang, guna })),
     })),
   };
 }

@@ -24,7 +24,7 @@ export async function pasangIsiAwal() {
     db.insert(stasiun).values(barisStasiun as (typeof stasiun.$inferInsert)[]),
     db.insert(foto).values(barisFoto),
     db.insert(proyek).values(barisProyek as (typeof proyek.$inferInsert)[]),
-    db.insert(keahlian).values(barisKeahlian),
+    db.insert(keahlian).values(barisKeahlian as (typeof keahlian.$inferInsert)[]),
     db.insert(pengaturan).values([
       { kunci: 'profil', nilai: PROFIL },
       { kunci: 'gerbong', nilai: GERBONG.map(({ isi: _, ...g }) => g) },

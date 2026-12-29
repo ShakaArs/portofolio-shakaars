@@ -1,5 +1,6 @@
 /* Bentuk tabel di database. Kalau menambah kolom, tulis juga perubahannya sebagai berkas SQL baru di db/migrasi. */
 import { blob, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { NAMA_BARANG } from '../barang.ts';
 
 export const SUASANA = ['pagi', 'cerah', 'siang', 'sore', 'emas', 'senja', 'malam'] as const;
 /** Orang-orang yang bergerak di peron. Gambar dan gerakannya ada di src/scripts/situs/mesin/orang.js */
@@ -42,6 +43,8 @@ export const stasiun = sqliteTable('stasiun', {
   isi: text('isi').notNull(),
   ucapan: text('ucapan').notNull(),
   logo: text('logo').notNull().default(''),
+  /** Orang-orang yang ikut di perjalanan ini, disebut perannya saja */
+  penumpang: text('penumpang').notNull().default(''),
   tautan: text('tautan', { mode: 'json' }).$type<Tautan[]>().notNull(),
 });
 
@@ -87,13 +90,16 @@ export const proyek = sqliteTable('proyek', {
   ceritaBab: text('cerita_bab', { mode: 'json' }).$type<Bab[]>().notNull(),
 });
 
-/** Keahlian, dikelompokkan per gerbong (0, 1, atau 2 sesuai gambar keretanya). */
+/** Keahlian, dikelompokkan per gerbong (0, 1, atau 2 sesuai gambar keretanya).
+    `guna` menjelaskan kegunaannya. `barang` hanya gambar yang menemaninya, daftarnya di src/lib/barang.ts */
 export const keahlian = sqliteTable('keahlian', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   gerbong: integer('gerbong').notNull(),
   urutan: urutan(),
   nama: text('nama').notNull(),
   dipakai: text('dipakai').notNull(),
+  barang: text('barang', { enum: NAMA_BARANG }).notNull().default('koper'),
+  guna: text('guna').notNull().default(''),
 });
 
 /** Teks yang hanya ada satu: profil, nama gerbong, dan ucapan karakter. Lihat src/lib/pengaturan.ts */

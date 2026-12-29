@@ -90,6 +90,8 @@ export async function gambarRombongan(nama, skala, maks, logo) {
         py,
         w: lb,
         h: tb,
+        // Titik yang tidak ikut bergeser dan jangkauannya, sebagai bagian dari kotaknya
+        lentur: b.pusat && [(b.pusat[0] - px) / lb, (b.pusat[1] - py) / tb, lb / b.pusat[2], tb / b.pusat[3]],
       };
     }
     return { kanvas: k, petak };
@@ -118,7 +120,8 @@ export function Rombongan(nama, tekstur, petak) {
   const kegiatan = () => (tiba < 0 ? -1 : tiba - (nama === 'wisuda' ? 0 : JEDA_RIANG));
 
   const g = {
-    /* Satu bagian: poros di (x, y) dalam satuan latar, diputar, dan bila perlu dicerminkan */
+    /* Satu bagian: poros di (x, y) dalam satuan latar, diputar, dan bila perlu dicerminkan.
+       lentur: { toleh, dongak, atas, bawah, mampat } dalam satuan orang, mengelilingi `pusat` bagian itu (lihat badan) */
     taruh(n, x, y, s, sudut = 0, balik = 1, o = {}) {
       const p = petak[n];
       if (!p) return;
@@ -128,7 +131,8 @@ export function Rombongan(nama, tekstur, petak) {
         sy = s * (o.tinggi ?? 1),
         dx = (p.px + p.w / 2) * sx * balik,
         dy = (p.py + p.h / 2) * sy,
-        [u, v, uw, vh] = p.uv;
+        [u, v, uw, vh] = p.uv,
+        l = p.lentur && o.lentur;
       m.bagian(
         tekstur,
         balik < 0 ? [u + uw, v, -uw, vh] : [u, v, uw, vh],
@@ -140,6 +144,16 @@ export function Rombongan(nama, tekstur, petak) {
         d,
         o.celup ? dasar.celup.map((q, i) => q * o.celup[i]) : dasar.celup,
         dasar.pudar * (o.pudar ?? 1),
+        l && {
+          geser: [
+            (l.toleh || 0) * sx * kam.k,
+            (l.dongak || 0) * sy * kam.k,
+            (l.atas || 0) * sx * kam.k,
+            (l.bawah || 0) * sx * kam.k,
+          ],
+          pusat: p.lentur,
+          mampat: l.mampat,
+        },
       );
     },
     bayang(x, y, lebar, tinggi, kuat) {

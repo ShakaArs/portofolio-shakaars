@@ -10,6 +10,7 @@ import Kontak from '../components/situs/Kontak.astro';
 import Pembesar from '../components/situs/Pembesar.astro';
 import Pembuka from '../components/situs/Pembuka.astro';
 import Perjalanan from '../components/situs/Perjalanan.astro';
+import Tema from '../components/situs/Tema.astro';
 import Tiket from '../components/situs/Tiket.astro';
 import Situs from '../layouts/Situs.astro';
 import { ambilIsi, LABEL_ISI } from '../lib/isi.ts';
@@ -24,6 +25,7 @@ const { profil, proyek, gerbong } = isi;
 const untukBrowser = {
   ...isi,
   profil: { nama: profil.nama, judul: profil.judul, email: profil.email },
+  gerbong: gerbong.map(({ nama, ucapan }) => ({ nama, ucapan })), // raknya sudah digambar di server
   proyek: proyek.map(({ ceritaRingkas, ceritaGambar, ceritaBab, ...p }) => p),
 };
 ---
@@ -33,6 +35,7 @@ const untukBrowser = {
   <Kepala nama={profil.nama} />
   <main class="lebar isi" id="beranda">
     <Pembuka isi={isi} />
+    {profil.tema && <Tema kata={profil.tema} />}
     {profil.bersama && <Bersama kata={profil.bersama} />}
     <Perjalanan />
     <Tiket proyek={proyek} />

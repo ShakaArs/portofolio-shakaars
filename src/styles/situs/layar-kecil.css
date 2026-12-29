@@ -418,15 +418,44 @@
     --k: 1rem;
   }
   .muatan {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
+    margin-top: 1.375rem;
+  }
+  .narasi-gerbong h3 {
+    font-size: 1.75rem;
+  }
+  .narasi-gerbong p {
     margin-top: 0.625rem;
+    font-size: 1.1875rem;
   }
-  .muatan div {
-    padding: 0.9375rem 0;
+  /* Raknya jadi bersusun ke bawah, barangnya di kiri */
+  .rak {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.75rem;
   }
-  .muatan b {
-    font-size: 1.125rem;
+  .rak li {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    gap: 1.125rem;
+    align-items: start;
+  }
+  .papan-rak,
+  .rak li .papan-rak {
+    border-bottom-width: 0.3125rem;
+    border-radius: 0.1875rem;
+  }
+  .papan-rak::after {
+    left: 0.75rem;
+    height: 0.75rem;
+    margin-top: 0.3125rem;
+  }
+  .br {
+    width: 5.25rem;
+    height: 4.9rem;
+    margin-inline: auto;
+  }
+  .rak li > div:last-child {
+    padding: 0;
   }
   .pesan form,
   .mesin {
@@ -530,7 +559,7 @@
     z-index: 20;
     display: flex;
     padding-bottom: env(safe-area-inset-bottom);
-    background: #fff;
+    background: rgb(255 255 255 / 0.996); /* alasannya sama dengan .atas di dasar.css */
     border-top: 0.0625rem solid var(--garis);
     --d: 0;
     transition: transform 0.25s;

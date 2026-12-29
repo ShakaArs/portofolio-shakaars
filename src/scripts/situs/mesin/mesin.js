@@ -10,8 +10,13 @@ export const Mesin = (function () {
   const halus = (t) => t * t * (3 - 2 * t);
 
   const VERTEKS = `#version 300 es
-in vec2 a; uniform vec4 kotak, petak; uniform vec2 layar, arah; out vec2 uv, di;
+in vec2 a; uniform vec4 kotak, petak, lentur, pusat; uniform float mampat; uniform vec2 layar, arah; out vec2 uv, di;
 void main(){ di = a; uv = petak.xy + a * petak.zw; vec2 r = (a - .5) * kotak.zw;
+  /* Badan dan kepala orang bisa menoleh dan melengkung: bagian tengahnya bergeser, tepinya tetap (xy),
+     sisi atasnya melengkung (z), dan sisi bawahnya, seperti ujung toga, tertinggal (w) */
+  if (pusat.z > 0.) { vec2 d = clamp((a - pusat.xy) * pusat.zw, -1., 1.), b = (1. - d * d) * (1. - d * d); float v = a.y - pusat.y;
+    if (v > 0.) r.y -= v * kotak.w * mampat;
+    r += lentur.xy * b.x * b.y; r.x += v * v * (v < 0. ? lentur.z : lentur.w); }
   vec2 p = (kotak.xy + kotak.zw * .5 + vec2(r.x * arah.x - r.y * arah.y, r.x * arah.y + r.y * arah.x)) / layar;
   gl_Position = vec4(p.x * 2. - 1., 1. - p.y * 2., 0, 1); }`;
 
@@ -149,13 +154,25 @@ void main(){
       'lewat',
       'siang',
       'ukur',
+      'lentur',
+      'pusat',
+      'mampat',
     ].forEach((n) => {
       u[n] = gl.getUniformLocation(prog, n);
     });
     gl.uniform1i(u.gambar, 0);
     gl.uniform1i(u.kaca, 1);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+    /* Empat titik pertama untuk kotak biasa, sisanya jaring rapat untuk bagian yang melengkung */
+    const titik = [0, 0, 1, 0, 0, 1, 1, 1],
+      KOLOM = 10,
+      BARIS = 12;
+    for (let b = 0; b < BARIS; b++) {
+      if (b) titik.push(0, b / BARIS);
+      for (let k = 0; k <= KOLOM; k++) titik.push(k / KOLOM, b / BARIS, k / KOLOM, (b + 1) / BARIS);
+      titik.push(1, (b + 1) / BARIS);
+    }
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(titik), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.enable(gl.BLEND);
@@ -333,11 +350,19 @@ void main(){
         siapkan(t, o);
         for (const [x, y] of daftar) kotak(x - r, y - r, r * 2, r * 2, c, s);
       },
-      /* Sepotong gambar yang diputar pada titik tengahnya, untuk orang-orang di peron */
-      bagian(t, petak, x, y, w, h, c, s, celup, pudar) {
+      /* Sepotong gambar yang diputar pada titik tengahnya, untuk orang-orang di peron.
+         l: { geser: [x, y, atas, bawah], pusat: [x, y, 1/jari-jari x, 1/jari-jari y], mampat } */
+      bagian(t, petak, x, y, w, h, c, s, celup, pudar, l) {
         gl.uniform1i(u.jenis, 0);
         siapkan(t, { petak, celup, pudar });
-        kotak(x - w / 2, y - h / 2, w, h, c, s);
+        if (!l) return kotak(x - w / 2, y - h / 2, w, h, c, s);
+        gl.uniform4fv(u.lentur, l.geser);
+        gl.uniform4fv(u.pusat, l.pusat);
+        gl.uniform1f(u.mampat, l.mampat || 0);
+        gl.uniform2f(u.arah, c, s);
+        gl.uniform4f(u.kotak, x - w / 2, y - h / 2, w, h);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 4, titik.length / 2 - 4);
+        gl.uniform4f(u.pusat, 0, 0, 0, 0);
       },
     };
   }
@@ -512,7 +537,7 @@ void main(){
         c.setTransform(skala, 0, 0, skala, 0, 0);
         selesai();
       },
-      bagian(t, petak, x, y, w, h, a, s, celup, pudar) {
+      bagian(t, petak, x, y, w, h, a, s, celup, pudar, l) {
         if (pudar <= 0) return;
         let [u, v, uw, vh] = petak;
         const balik = uw < 0 ? -1 : 1;
@@ -524,7 +549,29 @@ void main(){
         c.globalAlpha = jepit(0, 1, pudar);
         c.setTransform(skala * a, skala * s, -skala * s, skala * a, x * skala, y * skala);
         c.scale(balik, 1);
-        c.drawImage(t, u * t.width, v * t.height, uw * t.width, vh * t.height, -w / 2, -h / 2, w, h);
+        const potongan = (v0, v1, dx, y0, y1) =>
+          c.drawImage(
+            t,
+            u * t.width,
+            (v + vh * v0) * t.height,
+            uw * t.width,
+            vh * (v1 - v0) * t.height,
+            dx - w / 2,
+            y0 - h / 2,
+            w,
+            y1 - y0,
+          );
+        if (!l) potongan(0, 1, 0, 0, h);
+        else {
+          // Tanpa GPU: lengkungnya didekati dengan irisan mendatar
+          const N = 10,
+            [, , atas, bawah] = l.geser,
+            Y = (q) => (q - Math.max(0, q - l.pusat[1]) * (l.mampat || 0)) * h;
+          for (let i = 0; i < N; i++) {
+            const q = (i + 0.5) / N - l.pusat[1];
+            potongan(i / N, (i + 1) / N, q * q * (q < 0 ? atas : bawah), Y(i / N), Y((i + 1) / N) + 0.6);
+          }
+        }
         c.setTransform(skala, 0, 0, skala, 0, 0);
         selesai();
       },

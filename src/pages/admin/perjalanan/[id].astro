@@ -108,6 +108,14 @@ if (!baru && !s) return Astro.redirect('/admin/perjalanan');
         <Kolom nama="peran" label="Peran Anda" nilai={s?.peran} maks={90} contoh="Mobile Developer" />
         <Kolom nama="isi" label="Yang Anda kerjakan" nilai={s?.isi} maks={500} baris={4} />
         <Kolom
+          nama="penumpang"
+          label="Siapa saja yang ikut"
+          nilai={s?.penumpang}
+          maks={240}
+          baris={3}
+          petunjuk="Tampil besar di bawah gambar stasiun. Apit dengan bintang untuk menebalkan, misalnya *teman magang*. Boleh kosong."
+        />
+        <Kolom
           nama="ucapan"
           label="Ucapan karakter saat kereta tiba"
           nilai={s?.ucapan}

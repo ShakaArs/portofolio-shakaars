@@ -1,13 +1,17 @@
-import { $, aman, diam, jepit } from './alat.js';
+import { $, diam, jepit } from './alat.js';
 import { GERBONG } from './isi.js';
 
-/* Gerbong keahlian yang bisa ditarik */
+/* Gerbong yang bisa ditarik. Barang di raknya ikut miring melawan tarikan, lalu berayun sampai diam,
+   seperti barang di kereta yang baru berangkat atau mengerem. */
 let gb = 0,
   gx = 0,
   gt = 0,
   tarik = null,
   gerak = 0,
-  tl = 0;
+  tl = 0,
+  laju = 0,
+  lama = 0;
+let barang = [];
 const jalur = $('langsir'),
   rangkai = $('rangkai');
 const pusat = (i) => {
@@ -18,10 +22,15 @@ function gerbong(i) {
   gb = i;
   gt = pusat(i);
   [...$('gerbong').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-  $('jenis').innerHTML = `<b>${aman(GERBONG[i].kereta)}</b> ${aman(GERBONG[i].keterangan)}`;
-  $('muatan').innerHTML = GERBONG[i].isi
-    .map((x) => `<div><b>${aman(x.nama)}</b><span>${aman(x.dipakai)}</span></div>`)
-    .join('');
+  [...$('muatan').children].forEach((b, n) => b.classList.toggle('pilih', n === i));
+  // Tiap barang beratnya lain, jadi ayunannya tidak seragam
+  barang = [...$('muatan').children[i].querySelectorAll('.br')].map((el, n) => ({
+    el,
+    x: barang[n]?.x ?? 0,
+    v: barang[n]?.v ?? 0,
+    kaku: 150 + ((n * 67) % 110),
+    redam: 5.4 + ((n * 1.7) % 2.4),
+  }));
   ayun();
 }
 function ayun() {
@@ -29,6 +38,22 @@ function ayun() {
     tl = performance.now();
     gerak = requestAnimationFrame(langkah);
   }
+}
+/* Mengembalikan true kalau semua barangnya sudah diam */
+function ayunkan(dt) {
+  if (!dt || diam) return diam;
+  const kini = (gx - lama) / dt,
+    tarikan = jepit(-1, 1, (kini - laju) / dt / 16000);
+  lama = gx;
+  laju = kini;
+  let tenang = true;
+  for (const b of barang) {
+    b.v += (-tarikan * 620 - b.x * b.kaku - b.v * b.redam) * dt;
+    b.x = jepit(-11, 11, b.x + b.v * dt);
+    if (Math.abs(b.x) + Math.abs(b.v) > 0.05) tenang = false;
+    b.el.style.setProperty('--miring', b.x.toFixed(2) + 'deg');
+  }
+  return tenang;
 }
 function langkah(t) {
   gerak = 0;
@@ -39,7 +64,8 @@ function langkah(t) {
     if (Math.abs(gt - gx) < 0.1) gx = gt;
   }
   rangkai.style.transform = `translate3d(${gx}px,0,0)`;
-  if (tarik || gx !== gt) gerak = requestAnimationFrame(langkah);
+  const reda = ayunkan(dt);
+  if (!reda || tarik || gx !== gt) gerak = requestAnimationFrame(langkah);
 }
 $('gerbong').onclick = (e) => {
   const i = [...$('gerbong').children].indexOf(e.target.closest('button'));
@@ -73,7 +99,7 @@ new ResizeObserver(() => {
   if (!jalur.clientWidth) return;
   gt = pusat(gb);
   if (!tarik) {
-    gx = gt;
+    gx = lama = gt;
     rangkai.style.transform = `translate3d(${gx}px,0,0)`;
   }
 }).observe(jalur);

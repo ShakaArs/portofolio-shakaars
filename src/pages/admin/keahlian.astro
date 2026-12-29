@@ -3,14 +3,19 @@ import Kolom from '../../components/admin/Kolom.astro';
 import Larik from '../../components/admin/Larik.astro';
 import Simpan from '../../components/admin/Simpan.astro';
 import Admin from '../../layouts/Admin.astro';
+import { BARANG } from '../../lib/barang.ts';
 import { ambilPengaturan } from '../../lib/isi.ts';
 import { daftarKeahlian } from '../../lib/kelola.ts';
 
 const [{ gerbong }, keahlian] = await Promise.all([ambilPengaturan(), daftarKeahlian()]);
+const pilihanBarang = Object.entries(BARANG).map(([k, b]): [string, string] => [k, b.label]);
 ---
 
 <Admin judul="Keahlian" formulir>
-  <p class="antar">Keretanya punya tiga gerbong, satu gerbong untuk satu kelompok keahlian.</p>
+  <p class="antar">
+    Keretanya punya tiga gerbong, satu gerbong untuk satu kelompok keahlian. Tiap keahlian ditemani gambar
+    satu barang bawaan.
+  </p>
   <form data-aksi="simpanGerbong" data-jaga novalidate>
     {gerbong.map((g, i) => (
       <section class="bagian">
@@ -25,30 +30,44 @@ const [{ gerbong }, keahlian] = await Promise.all([ambilPengaturan(), daftarKeah
           maks={12}
           kolom={[
             { isi: 'nama', label: 'Keahlian', contoh: 'Flutter', maks: 40 },
+            { isi: 'barang', label: 'Gambar barang', pilihan: pilihanBarang },
+            {
+              isi: 'guna',
+              label: 'Untuk apa',
+              contoh: 'Framework untuk membuat aplikasi Android dan iPhone.',
+              maks: 110,
+              baris: 2,
+            },
             { isi: 'dipakai', label: 'Dipakai di', contoh: 'KLIK 7, SIRESMA', maks: 90 },
           ]}
-          baris={keahlian.filter((k) => k.gerbong === i).map(({ nama, dipakai }) => ({ nama, dipakai }))}
+          baris={keahlian
+            .filter((k) => k.gerbong === i)
+            .map(({ nama, barang, guna, dipakai }) => ({ nama, barang, guna, dipakai }))}
         />
-        <details>
-          <summary>Teks tentang jenis keretanya</summary>
-          <div class="isi-bagian">
-            <Kolom
-              nama={`gerbong.${i}.kereta`}
-              label="Jenis kereta"
-              nilai={g.kereta}
-              maks={40}
-              lebar="separuh"
-            />
-            <Kolom
-              nama={`gerbong.${i}.ucapan`}
-              label="Ucapan karakter"
-              nilai={g.ucapan}
-              maks={40}
-              lebar="separuh"
-            />
-            <Kolom nama={`gerbong.${i}.keterangan`} label="Keterangan" nilai={g.keterangan} maks={90} />
-          </div>
-        </details>
+        <h3>Jenis keretanya</h3>
+        <div class="isi-bagian">
+          <Kolom
+            nama={`gerbong.${i}.kereta`}
+            label="Jenis kereta"
+            nilai={g.kereta}
+            maks={40}
+            lebar="separuh"
+          />
+          <Kolom
+            nama={`gerbong.${i}.ucapan`}
+            label="Ucapan karakter"
+            nilai={g.ucapan}
+            maks={40}
+            lebar="separuh"
+          />
+          <Kolom
+            nama={`gerbong.${i}.keterangan`}
+            label="Narasinya"
+            nilai={g.keterangan}
+            maks={280}
+            baris={3}
+          />
+        </div>
       </section>
     ))}
     <Simpan />

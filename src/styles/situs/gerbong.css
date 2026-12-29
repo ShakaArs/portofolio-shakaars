@@ -36,42 +36,115 @@
   height: 100%;
   pointer-events: none;
 }
-.jenis {
-  margin: 1.125rem 0 0;
-  font-size: 1rem;
-  line-height: 1.35;
-  color: var(--redup);
-}
-@media (max-width: 640px) {
-  .jenis {
-    min-height: 2.7em;
-  }
-}
-.jenis b {
-  margin-right: 0.375rem;
-  font-weight: 600;
-  color: var(--biru);
-}
+/* Ketiga isi gerbong bertumpuk di tempat yang sama, jadi halamannya tidak naik turun saat berganti */
 .muatan {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(26.25rem, 100%), 1fr));
-  gap: 0 3.5rem;
-  min-height: 9.375rem;
-  margin-top: 0.5rem;
+  margin-top: 2.25rem;
 }
-.muatan div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.125rem 1.25rem;
-  padding: 1.125rem 0;
-  border-bottom: 0.0625rem solid var(--garis);
-  font-size: 1rem;
+.isi-gerbong {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    visibility 0s 0.25s;
+}
+.isi-gerbong.pilih {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s 0.1s;
+}
+.narasi-gerbong h3 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+/* Hurufnya sama dengan narasi di stasiun */
+.narasi-gerbong p {
+  max-width: 60rem;
+  margin: 0.875rem 0 0;
+  font-family: 'Zalando Sans Lebar', 'Zalando Sans', Arial, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+
+/* Rak bagasi: barangnya berdiri di papan yang menyambung */
+.rak {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 0;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.papan-rak {
+  position: relative;
+  border-bottom: 0.375rem solid var(--biru);
+}
+.papan-rak::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 1.25rem;
+  width: 0.375rem;
+  height: 1.125rem;
+  margin-top: 0.375rem;
+  border-radius: 0 0 0.1875rem 0.1875rem;
+  background: var(--biru);
+}
+.rak li:first-child .papan-rak {
+  border-radius: 0.1875rem 0 0 0.1875rem;
+}
+.rak li:last-child .papan-rak {
+  border-radius: 0 0.1875rem 0.1875rem 0;
+}
+.br {
+  display: block;
+  width: 8.25rem;
+  height: 7.7rem;
+  margin-left: 2.125rem;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--miring, 0deg));
+}
+.rak li > div:last-child {
+  padding: 1rem 1.5rem 0 2.5rem;
+}
+.rak h4 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+.rak p {
+  margin: 0.4375rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   color: var(--redup);
 }
-.muatan b {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  color: var(--biru);
+.rak small {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--redup);
+}
+
+/* Jarum jam tangan, diatur oleh scripts/situs/jam.js */
+.jam-pendek,
+.jam-panjang,
+.jam-detik {
+  transform-origin: 60px 60px;
+}
+.jam-pendek {
+  transform: rotate(var(--jam, 305deg));
+}
+.jam-panjang {
+  transform: rotate(var(--menit, 60deg));
+}
+.jam-detik {
+  transform: rotate(var(--detik, 180deg));
 }

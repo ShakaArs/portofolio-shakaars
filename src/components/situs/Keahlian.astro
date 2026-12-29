@@ -1,4 +1,6 @@
 ---
+/* Tiga gerbong dengan narasinya, dan barang bawaan di rak tiap gerbong. Satu barang = satu keahlian. */
+import { gambarBarang } from '../../lib/barang.ts';
 import type { Isi } from '../../lib/isi.ts';
 
 interface Props {
@@ -10,8 +12,8 @@ const { gerbong } = Astro.props;
 <section id="keahlian" class="bagian">
   <div class="judul">
     <div>
-      <h2>Isi gerbong</h2>
-      <p>Tarik keretanya ke kiri atau kanan.</p>
+      <h2>Gerbong dan barang bawaan</h2>
+      <p>Tarik keretanya untuk pindah gerbong, lalu lihat isi raknya.</p>
     </div>
     <div class="saring" id="gerbong" role="group" aria-label="Pilih gerbong">
       {gerbong.map((g) => (
@@ -32,6 +34,28 @@ const { gerbong } = Astro.props;
       />
     </div>
   </div>
-  <p class="jenis" id="jenis"></p>
-  <div class="muatan" id="muatan"></div>
+  <div class="muatan" id="muatan">
+    {gerbong.map((g) => (
+      <div class="isi-gerbong">
+        <div class="narasi-gerbong">
+          <h3>{g.kereta}</h3>
+          <p>{g.keterangan}</p>
+        </div>
+        <ul class="rak" aria-label={`Barang bawaan di gerbong ${g.nama}`}>
+          {g.isi.map((k) => (
+            <li>
+              <div class="papan-rak" aria-hidden="true">
+                <svg viewBox="0 0 120 112" class="br" set:html={gambarBarang(k.barang, k.nama)} />
+              </div>
+              <div>
+                <h4>{k.nama}</h4>
+                {k.guna && <p>{k.guna}</p>}
+                <small>Dipakai di {k.dipakai}</small>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
 </section>

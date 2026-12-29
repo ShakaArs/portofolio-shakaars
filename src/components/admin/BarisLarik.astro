@@ -1,0 +1,56 @@
+---
+/* Satu baris di Larik.astro. Kolomnya bisa kotak isian, kotak panjang, atau pilihan. */
+import AlatBaris from './AlatBaris.astro';
+
+export interface KolomLarik {
+  isi: string;
+  label: string;
+  contoh?: string;
+  baris?: number;
+  maks?: number;
+  /** [nilai yang disimpan, tulisan yang tampil] */
+  pilihan?: [string, string][];
+}
+interface Props {
+  kolom: KolomLarik[];
+  isi: Record<string, string>;
+  apa: string;
+}
+const { kolom, isi, apa } = Astro.props;
+---
+
+<div class="baris" data-baris>
+  <div class:list={['isian', { tegak: kolom.some((k) => k.baris) }]}>
+    {kolom.map((k) => (
+      <label>
+        <span>{k.label}</span>
+        {k.pilihan ? (
+          <select data-isi={k.isi}>
+            {k.pilihan.map(([nilai, tulisan]) => (
+              <option value={nilai} selected={nilai === isi[k.isi]}>
+                {tulisan}
+              </option>
+            ))}
+          </select>
+        ) : k.baris ? (
+          <textarea
+            data-isi={k.isi}
+            rows={k.baris}
+            maxlength={k.maks}
+            placeholder={k.contoh}
+            set:text={isi[k.isi]}
+          />
+        ) : (
+          <input
+            data-isi={k.isi}
+            maxlength={k.maks}
+            placeholder={k.contoh}
+            value={isi[k.isi]}
+            autocomplete="off"
+          />
+        )}
+      </label>
+    ))}
+  </div>
+  <AlatBaris apa={apa} />
+</div>

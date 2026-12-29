@@ -1,5 +1,6 @@
 /* Aturan isian admin. Pesannya langsung tampil di bawah kolom yang salah. */
 import { z } from 'astro/zod';
+import { NAMA_BARANG } from './barang.ts';
 import { JENIS, ORANG, SUASANA } from './db/skema.ts';
 import { LABEL_UCAPAN, type Ucapan } from './pengaturan.ts';
 import { SANDI_MINIMAL } from './sandi.ts';
@@ -52,6 +53,7 @@ export const sahStasiun = z.object({
   isi: wajib(500),
   ucapan: wajib(40),
   logo: z.union([z.literal(''), gambar]),
+  penumpang: teks(240),
   tautan,
   foto: z.array(foto).max(20),
   kenangan: z.array(foto).max(40),
@@ -94,10 +96,17 @@ export const sahGerbong = z.object({
       z.object({
         nama: wajib(24),
         kereta: wajib(40),
-        keterangan: wajib(90),
+        keterangan: wajib(280),
         ucapan: wajib(40),
         isi: z
-          .array(z.object({ nama: wajib(40), dipakai: wajib(90) }))
+          .array(
+            z.object({
+              nama: wajib(40),
+              barang: z.enum(NAMA_BARANG, 'Pilih salah satu.'),
+              guna: teks(110),
+              dipakai: wajib(90),
+            }),
+          )
           .min(1, 'Isi minimal satu keahlian.')
           .max(12),
       }),
@@ -114,6 +123,7 @@ export const sahProfil = z.object({
   judul: wajib(70),
   deskripsi: wajib(200),
   kaki: teks(200),
+  tema: teks(420),
   bersama: z.object({ awal: wajib(90), bersama: wajib(90), berpisah: wajib(90), penutup: wajib(60) }),
   ucapan: z.object(
     Object.fromEntries(Object.keys(LABEL_UCAPAN).map((k) => [k, wajib(60)])) as Record<

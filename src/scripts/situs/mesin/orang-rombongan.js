@@ -1,9 +1,11 @@
 /* Siapa saja yang berdiri di tiap stasiun, dan apa yang mereka kerjakan.
    Setiap orang punya tiga keadaan: sapa(t, i) saat keretanya datang, riang(t, i) begitu kereta berhenti, lalu
    gerak(t, n, i), kegiatannya selama kereta berhenti. `t` waktu berjalan, `n` detik sejak kegiatannya dimulai.
-   Yang dikembalikan: letak tangan a (kiri layar) dan b (kanan layar), condong badan, arah lihat, dan seterusnya;
+   Yang dikembalikan: letak tangan a (kiri layar) dan b (kanan layar), condong badan, arah lihat, dan seterusnya.
+   `maju` menggeser tempat berdirinya; kakinya melangkah sendiri ke sana. Selengkapnya
    lihat orang-tulang.js. Kalau tangannya tidak disebut, ia memegang bendanya, atau menggantung santai. */
 import { Ayam, gambarAyam } from './ayam.js';
+import { derau } from './derau.js';
 
 const { sin, cos, max, min, abs, floor, PI } = Math;
 const jepit = (a, b, x) => max(a, min(b, x)),
@@ -19,7 +21,9 @@ export const lantai = (j) => 780.8 + (2.09 * 2204.4) / j,
 /* ---- Gerakan dasar. s = sisi tangan, 'a' atau 'b' ---- */
 const lambai = (s, t, f = 0) => ({
   [s]: [95, -254, 'buka'],
-  goyang: { [s]: 14 * sin(t * 7.6 + f) - 2 },
+  // Tempo dan lebar lambaiannya berubah-ubah, dan bahunya ikut bergerak
+  goyang: { [s]: (11 + 5 * derau(t * 0.9 + f * 3)) * sin(t * (7 + sisa(f, 1.4)) + f) - 2 },
+  geser: 1.6 * sin(t * (3.5 + sisa(f, 1.4) / 2) + f),
 });
 const kepal = (s, t, f = 0) => ({
   [s]: [99, -280, 'kepal', 172],
@@ -39,6 +43,34 @@ const pinggang = (s) => ({ [s]: [60, -146, 'pinggul', -48] });
 const jempol = (s) => ({ [s]: [70, -164, 'jempol', -98, 1] });
 const damai = (s, x = 96, y = -238) => ({ [s]: [x, y, 'dua', 172] });
 const dada = (s) => ({ [s]: [14, -176, 'rapat', -98, 1] });
+/* Mengobrol: tangannya ikut bicara, berganti isyarat setiap kira-kira satu detik */
+const ISYARAT = [
+  [64, -166, 'buka', -58, 1],
+  [88, -178, 'buka', 74],
+  [58, -150, 'buka', -36, 1],
+  [80, -204, 'buka', 122],
+  [48, -174, 'rapat', -84, 1],
+];
+const acak = (x) => sisa(sin(x * 91.7) * 43758.5, 1);
+const ngobrol = (s, t, i = 0) => {
+  const q = (t + i * 3.1) / 1.05 + 0.3 * derau(t * 0.5 + i),
+    k = floor(q);
+  return {
+    [s]: ISYARAT[floor(acak(k + i * 17 + 3) * ISYARAT.length)],
+    ['g' + s]: [5 * derau(t * 1.7 + i), 7 * derau(t * 2.2 + i * 2)],
+    bicara: 1,
+    putar: 0.3 * derau(t * 0.6 + i * 4),
+  };
+};
+/* Menyimak: mengangguk dua tiga kali, diam sebentar, lalu mengangguk lagi */
+const simak = (t, i = 0) => {
+  const u = sisa(t + i * 1.37, 3.3 + (i % 3) * 0.5);
+  return {
+    angguk: u < 1.15 ? 1.15 * max(0, sin(u * 11)) * (1 - u / 1.5) : 0,
+    mulut: 0.25 + 0.2 * derau(t * 0.4 + i),
+    geleng: 2.5 * derau(t * 0.35 + i * 2),
+  };
+};
 /* Menoleh ke kereta yang datang dari kanan */
 const KERETA = { tengok: 0.95, miring: 1.6 };
 
@@ -49,14 +81,20 @@ const PONSEL = (s, di) => ({ n: 'hapeNyala', di, tangan: { [s]: [0, 37, 180, 'ha
 
 const sapaan = (o) => (t, i) => {
   const s = o.salam,
-    u = sisa(t + i * 1.1, 4.2);
-  return { ...KERETA, mulut: 0.45, ...(s && u < 2.7 ? lambai(s, t, i * 1.3) : {}) };
+    lama = 4 + (i % 3) * 0.6,
+    u = sisa(t + i * 1.1, lama),
+    giliran = floor((t + i * 1.1) / lama);
+  if (s && u < 2.5) return { ...KERETA, mulut: 0.6, ...lambai(s, t, i * 1.3) };
+  // Di sela lambaian: berbisik ke teman di sebelahnya, atau berjinjit melihat keretanya
+  return acak(giliran + i * 5) < 0.45
+    ? { tengok: i % 2 ? -0.8 : 0.8, bicara: 1, miring: i % 2 ? -2 : 2 }
+    : { ...KERETA, miring: 3.4, geleng: 3, mulut: 0.35, alis: 0.8 };
 };
 const sorakan = (o) => (t, i) => {
   const s = o.salam;
   return {
     tengok: 0.6,
-    ...(s ? kepal(s, t, i * 0.7) : {}),
+    ...(s ? kepal(s, t * (0.94 + (i % 3) * 0.06), i * 1.3) : {}),
     ...(o.bawa && !s ? { bawa: [o.bawa.di[0], o.bawa.di[1] - 16, o.bawa.di[2]] } : {}),
     loncat: 24,
     mulut: 1,
@@ -117,9 +155,21 @@ const TEMAN = {
     gerak: (t, n, i) => {
       const u = sisa(n + i * 1.9, 8),
         ke = i % 2 ? -0.8 : 0.8;
-      if (u < 2.8) return { ...lambai(i < 2 ? 'a' : 'b', t, i), mulut: 0.5, tengok: 0.5 };
-      if (u < 5.4) return { ...pinggang(i < 2 ? 'b' : 'a'), tengok: ke, bicara: u < 4, miring: ke * 1.5 };
-      return u < 7.2 ? { ...jempol(i < 2 ? 'a' : 'b'), mulut: 0.8, geleng: ke * 4 } : { tengok: ke };
+      // Berpasangan: 0 dengan 1, 2 dengan 3. Yang satu bercerita, yang lain menyimak, lalu bergantian.
+      const w = sisa(n, 11),
+        cerita = w < 7.4,
+        giliran = w < 3.7 === (i % 2 === 0);
+      if (cerita)
+        return {
+          tengok: ke,
+          maju: ke * 13,
+          miring: ke * 1.5,
+          ...(giliran ? ngobrol(i < 2 ? 'a' : 'b', t, i) : simak(t, i)),
+          ...(giliran ? {} : pinggang(i < 2 ? 'b' : 'a')),
+        };
+      return u < 3.4
+        ? { ...lambai(i < 2 ? 'a' : 'b', t, i), mulut: 0.6, tengok: 0.3, maju: -ke * 7 }
+        : { ...jempol(i < 2 ? 'a' : 'b'), mulut: 0.8, geleng: ke * 4, maju: -ke * 7 };
     },
   })),
 };
@@ -193,6 +243,8 @@ const WISUDA = {
       if (u < 9.4) {
         const foto = {
           ...topi,
+          // Merapat ke tengah supaya semuanya masuk foto
+          maju: [3, -4, 9, 0, -7][i],
           tengok: i === 4 ? 0.4 : 0.85,
           mulut: 0.6,
           tawa: JEPRET.some((c) => u > c - 0.7 && u < c + 0.5),
@@ -207,6 +259,7 @@ const WISUDA = {
         ...topi,
         mulut: 0.5,
         tengok: ke * 0.7,
+        bicara: i < 2,
         ...(i === 2 ? lambai('a', t) : i === 3 ? jempol('b') : i === 4 ? lambai('a', t, 1) : {}),
       };
     },
@@ -279,23 +332,25 @@ const BEM = {
         return bicara
           ? {
               a: [84, -196, 'tunjuk', 108],
-              ga: [0, 9 * sin(t * 6)],
+              ga: [5 * derau(t * 1.4), 9 * sin(t * 6)],
               bicara: 1,
               mulut: 0.4,
-              tengok: 0.7,
-              miring: -2,
+              tengok: sisa(t, 3.4) < 2 ? -0.7 : 0.5,
+              miring: -3,
+              maju: sisa(t, 3.4) < 2 ? -6 : 8,
             }
           : { ...kepal('a', t), bawa: [74, -196, 24], mulut: 0.9, tawa: 1, tengok: -0.6 };
       if (bicara)
         return {
           tengok: 0.85,
-          angguk: 0.7 * sin(t * 4 + i),
+          ...simak(t, i),
           ...(i === 2 ? pinggang('a') : {}),
           ...(i === 0 ? { bawa: [-98, -206, -2 + 3 * sin(t * 2)] } : {}),
         };
       const isi = {
         ...(o.salam ? kepal(o.salam, t) : { bawa: [0, -172 - 5 * sin(t * 9), 0] }),
         mulut: 1,
+        maju: [8, 3, 0][i],
         loncat: lagi < 2.2 ? 16 : 0,
         tengok: 0.2,
         tawa: 1,
@@ -360,20 +415,20 @@ const ABDI = {
       if (i === 0) {
         const u = sisa(n, 7);
         return u < 3
-          ? { bawa: [14, -160 - 3 * sin(t * 3), 5], tengok: 0.8, bicara: 1, miring: 2 }
-          : { bawa: [0, -146, 0], tengok: 0.5, mulut: 0.4 };
+          ? { bawa: [16, -160 - 3 * sin(t * 3), 6], tengok: 0.8, bicara: 1, miring: -1, maju: 4 }
+          : { ...simak(t, i), bawa: [0, -146, 0], tengok: 0.5 };
       }
       if (i === 1) {
         const u = sisa(n, 7);
         return u > 3 && u < 5.6
           ? { ...lambai('b', t), mulut: 0.6, tengok: 0.3 }
-          : { tengok: u < 3 ? -0.8 : 0.8, angguk: 0.7 * sin(t * 3.6), b: [6, -168, 'rapat', -104, 1] };
+          : { ...simak(t, i), tengok: u < 3 ? -0.8 : 0.8, b: [6, -168, 'rapat', -104, 1] };
       }
       const u = sisa(n, SIKLUS_BOTOL);
       if (i === 3)
         return u > LEPAS + JATUH && u < SIKLUS_BOTOL - 0.1
-          ? { ...jempol('b'), mulut: 0.9, tawa: 1, tengok: -0.8 }
-          : { tengok: -0.7, angguk: 0.6, geleng: -2 };
+          ? { ...jempol('b'), mulut: 0.9, tawa: 1, tengok: -0.8, maju: 10 }
+          : { tengok: -0.7, angguk: 0.5, geleng: -3, maju: 12, alis: u > 1 && u < 1.9 ? 1 : 0 };
       // Mengambil botol dari belakang badan, mengayun, melempar, lalu senang saat masuk
       if (u < 0.42) return { a: [40, -134, 'kepal', -20, -1], tengok: -0.3, miring: 2, geleng: 3 };
       if (u < LEPAS - 0.16)
@@ -381,12 +436,24 @@ const ABDI = {
           a: [86, -262, 'kepal', 148],
           alat: { a: 'botol' },
           tengok: -0.9,
-          miring: 4,
+          miring: 5,
+          geser: 3,
           ...pinggang('b'),
-          jongkok: u > 0.85 ? 0.5 : 0,
+          jongkok: u > 0.85 ? 0.55 : 0,
+          putar: 0.4,
         };
-      if (u < LEPAS) return { a: [116, -226, 'kepal', 96], alat: { a: 'botol' }, tengok: -0.9, miring: -5 };
-      if (u < LEPAS + JATUH) return { a: [118, -206, 'buka', 96], tengok: -0.9, miring: -4, angguk: 0.5 };
+      if (u < LEPAS)
+        return {
+          a: [116, -226, 'kepal', 96],
+          alat: { a: 'botol' },
+          tengok: -0.9,
+          miring: -7,
+          geser: -8,
+          putar: -0.6,
+          sigap: 1.35,
+        };
+      if (u < LEPAS + JATUH)
+        return { a: [118, -206, 'buka', 96], tengok: -0.9, miring: -7, geser: -8, angguk: 0.3, alis: 1 };
       return u < SIKLUS_BOTOL - 0.35 ? { ...kepal('a', t), mulut: 1, tawa: 1, tengok: -0.4, loncat: 12 } : {};
     },
   })),
@@ -454,13 +521,14 @@ const KODING = {
           return {
             a: { di: [X, Y], jenis: 'tunjuk', g: 92 },
             ...pinggang('b'),
-            tengok: -0.85,
+            maju: jepit(-20, 8, (X - 1060) * 0.35),
+            tengok: sisa(u, 2.3) < 1.6 ? -0.85 : -0.3,
             bicara: 1,
             miring: -2,
           };
         }
         return u < 8.4
-          ? { ...jempol('b'), a: [70, -150, 'buka', 60], mulut: 0.7, tengok: -0.5, geleng: -3 }
+          ? { ...jempol('b'), a: [70, -150, 'buka', 60], bicara: 1, mulut: 0.5, tengok: -0.6, geleng: -4 }
           : { tengok: -0.5 };
       }
       if (i === 1)
@@ -471,20 +539,25 @@ const KODING = {
               b: [26, -140, 'lemas', -14],
               ga: [0, 5 * sin(t * 17)],
               gb: [0, 5 * sin(t * 15 + 2)],
+              // Mengetik sambil menunduk, sesekali melihat ke layar
               angguk: sisa(t, 3.4) < 2.3 ? 1 : -0.2,
-              tengok: sisa(t, 3.4) < 2.3 ? 0 : 0.9,
+              tengok: sisa(t, 3.4) < 2.3 ? 0.1 : 0.9,
+              miring: sisa(t, 3.4) < 2.3 ? 2 : 0,
+              mulut: 0.2,
             };
       if (u > 2.6 && u < 5.4)
         return {
-          a: [74, -304, 'buka', 178],
+          a: [82, -304, 'buka', 176],
           ga: [5 * sin(t * 6), 0],
           bicara: u > 3.4,
           tengok: 0.9,
           miring: 2,
+          alis: 0.9,
+          maju: 10,
         };
       return u > 7
         ? { ...tepuk(t), mulut: 0.9, tengok: 0.6 }
-        : { ...pinggang('a'), tengok: 0.9, angguk: 0.6 * sin(t * 3) };
+        : { ...simak(t, i), ...pinggang('a'), tengok: 0.9, maju: 4 };
     },
   })),
   benda: [
@@ -550,7 +623,6 @@ const BELAJAR = {
       kalung: '#ffffff',
       bawa: PONSEL('b', [34, -184, 4]),
       salam: null,
-      salam: null,
     },
     {
       x: 592,
@@ -576,27 +648,39 @@ const BELAJAR = {
           const [x, y] = CATATAN[k],
             [X, Y] = diLayar(PAPAN, x + 40, y + 6);
           // Mengambil selembar dari bundel, lalu menempelkannya
+          // Ia melangkah mendekat untuk kolom yang jauh
+          const maju = [-15, -4, 10][k % 3];
           return q < 0.36
-            ? { a: [-12, -176, 'rapat', -80, 1], tengok: 0.1, angguk: 0.8 }
-            : { a: { di: [X, Y], jenis: 'rapat', g: 104 }, tengok: -0.9, miring: -2, bicara: 1 };
+            ? { a: [-12, -176, 'rapat', -80, 1], tengok: 0.1, angguk: 0.8, maju }
+            : { a: { di: [X, Y], jenis: 'rapat', g: 104 }, tengok: -0.9, miring: -3, bicara: 1, maju };
         }
         return tos
           ? { ...kepal('a', t), mulut: 1, tawa: 1, tengok: -0.7 }
-          : { tengok: -0.6, a: [70, -146, 'buka', 60] };
+          : { tengok: -0.6, ...ngobrol('a', t, i) };
       }
       const tepi = { mulut: 1, tawa: 1, loncat: 10 },
         pukul = 9 * max(0, sin(t * 7.5));
       if (i === 1)
         return tos
-          ? { ...tepi, a: { di: [TOS[0] + 12 + pukul, TOS[1]], jenis: 'buka', g: 172 }, tengok: -0.9 }
+          ? {
+              ...tepi,
+              a: { di: [TOS[0] + 12 + pukul, TOS[1]], jenis: 'buka', g: 172 },
+              tengok: -0.9,
+              maju: -9,
+            }
           : {
+              ...simak(t, i),
               tengok: u < 5.8 ? 0.9 : -0.6,
-              angguk: 0.5 * sin(t * 2.6),
-              ...(u > 3 && u < 5.6 ? { a: [74, -146, 'buka', 64], bicara: 1 } : {}),
+              ...(u > 3 && u < 5.6 ? ngobrol('a', t, i) : {}),
             };
       if (i === 2)
         return tos
-          ? { ...tepi, b: { di: [TOS[0] - 12 - pukul, TOS[1]], jenis: 'buka', g: 172 }, tengok: 0.9 }
+          ? {
+              ...tepi,
+              b: { di: [TOS[0] - 12 - pukul, TOS[1]], jenis: 'buka', g: 172 },
+              tengok: 0.9,
+              maju: 9,
+            }
           : u < 5.8
             ? {
                 b: [16, -178, 'tulis', -70, 1],
@@ -607,7 +691,13 @@ const BELAJAR = {
             : { tengok: 0.8 };
       return u > 5.6 && u < 8.8
         ? { ...tepuk(t), mulut: 0.9, tawa: 1, tengok: -0.7 }
-        : { a: [4, -222, 'kepal', -156, 1], b: [0, -166, 'rapat', -92], tengok: -0.85, geleng: -4 };
+        : {
+            ...simak(t, i),
+            a: [4, -222, 'kepal', -156, 1],
+            b: [0, -166, 'rapat', -92],
+            tengok: -0.85,
+            geleng: -5,
+          };
     },
   })),
   benda: [
@@ -674,7 +764,7 @@ const KANTOR = {
       rambut: 'belah',
       pakai: 'kemeja',
       baju: '#f4f5fa',
-      celana: '#17171d',
+      celana: '#2b2d3a',
       kalung: BIRU,
       bawa: { n: 'tumpukan', di: [3, -132, 0], tangan: { a: [-56, 6, -128], b: [50, 6, -128] } },
       salam: null,
@@ -702,31 +792,44 @@ const KANTOR = {
               b: { di: [JABAT[0] - 17, JABAT[1] + goyang], jenis: 'rapat', g: 92, pas: 1, lapis: 1 },
               tengok: 0.95,
               bicara: u > 1,
-              miring: 3,
-              ...(u < 3.4 ? {} : { angguk: 1 }),
+              miring: 4,
+              maju: 11,
+              ...(u < 3.3 ? {} : { angguk: 1.4, miring: 6 }),
             }
           : {
               ...(u < 6.4 ? dada('b') : lambai('b', t)),
-              angguk: u < 5 ? 1 : 0,
+              angguk: u < 5 ? 1.4 : 0,
               tengok: u < 6.4 ? 0.8 : 0,
               mulut: 0.5,
+              maju: -4,
             };
       if (i === 1)
         return jabat(n)
           ? {
               a: { di: [JABAT[0] + 17, JABAT[1] + goyang], jenis: 'jabat', g: 92, pas: 1, lapis: 1 },
               tengok: -0.95,
-              mulut: 0.4,
-              miring: -3,
+              mulut: 0.5,
+              miring: -4,
+              maju: -9,
+              angguk: u > 1.2 && u < 1.9 ? 1.2 : 0,
             }
-          : { a: [84, -160, 'buka', 74], ga: [0, 4 * sin(t * 4)], tengok: u < 6.4 ? -0.8 : 0.7, bicara: 1 };
-      if (i === 2)
+          : { ...ngobrol('a', t, i), tengok: u < 6.4 ? -0.8 : 0.7, maju: 4 };
+      if (i === 2) {
+        // Berjalan mondar-mandir membawa tumpukan berkas, sesekali membetulkan pegangannya
+        const w = sisa(n, 9),
+          pergi = w < 4.5,
+          jalan = sisa(w, 4.5) < 1.9,
+          angkat = antara(sisa(w, 4.5), 2.6, 3.3, 0.2);
         return {
-          bawa: [3 + 3 * sin(t * 2.4), -132 - 4 * abs(sin(t * 2.4)), 3.5 * sin(t * 2.4)],
-          miring: 1.5 * sin(t * 2.4),
-          tengok: sisa(t, 5) < 3 ? -0.5 : 0.6,
+          bawa: [3, -132 - 12 * angkat - (jalan ? 3 * abs(sin(t * 8)) : 0), jalan ? 3 * sin(t * 8) : 0],
+          maju: pergi ? 40 : 2,
+          miring: jalan ? (pergi ? 3 : -3) : -1,
+          tengok: jalan ? (pergi ? 0.9 : -0.9) : -0.5,
           mulut: 0.3,
+          jongkok: 0.35 * antara(sisa(w, 4.5), 2.3, 2.8, 0.18),
+          alis: angkat,
         };
+      }
       return u > 4.2 && u < 7.2
         ? { ...jempol('b'), mulut: 0.7, tengok: 0.5 }
         : {
@@ -789,7 +892,9 @@ const TIM = {
             [X, Y] = diLayar(LAYAR_TIM, max(20, -98 + b * 39) + 76, -100 - tinggiBatang(u, b));
           return {
             a: { di: [X, Y], jenis: 'tunjuk', g: 96 },
-            tengok: u < 3.6 ? -0.9 : -0.2,
+            // Berjalan mengikuti batang yang sedang ditunjuk
+            maju: jepit(-26, 8, (X - 1010) * 0.4),
+            tengok: sisa(u, 1.8) < 1.1 ? -0.9 : -0.2,
             bicara: 1,
             miring: -2,
           };
@@ -801,8 +906,14 @@ const TIM = {
       if (senang)
         return { ...tepuk(t, i), loncat: i === 1 && u < 7 ? 10 : 0, mulut: 0.9, tawa: 1, tengok: 0.7 };
       return i === 1
-        ? { ...pinggang('a'), tengok: 0.9, angguk: 0.6 * sin(t * 2.8) }
-        : { a: [4, -222, 'kepal', -156, 1], b: [-2, -164, 'rapat', -92], tengok: 0.9, geleng: 4 };
+        ? { ...simak(t, i), ...pinggang('a'), tengok: u > 3.4 ? -0.8 : 0.9, bicara: u > 3.4 }
+        : {
+            ...simak(t, i),
+            a: [4, -222, 'kepal', -156, 1],
+            b: [-2, -164, 'rapat', -92],
+            tengok: 0.9,
+            geleng: 5,
+          };
     },
   })),
   benda: [
@@ -874,7 +985,13 @@ const REKAN = {
         foto = u > 6.2 && u < 10,
         tawa = CEKREK.some((c) => u > c - 0.7 && u < c + 0.5);
       if (foto) {
-        const gaya = { tengok: i === 3 ? 0.4 : 0.85, mulut: 0.7, tawa };
+        const gaya = {
+          tengok: i === 3 ? 0.4 : 0.85,
+          mulut: 0.7,
+          tawa,
+          alis: tawa ? 1 : 0,
+          maju: [16, 10, 4, -12][i],
+        };
         if (i === 0) return { ...gaya, ...damai('b', 70, -204), geleng: 4 };
         if (i === 1) return { ...gaya, bawa: [2, -156, -4], miring: 2, geleng: 4 };
         if (i === 2) return { ...gaya, ...jempol('a'), ...pinggang('b'), miring: 2 };
@@ -887,7 +1004,7 @@ const REKAN = {
       if (i === 1)
         return u < 3
           ? { bawa: [4, -158 - 3 * sin(t * 3), 4], tengok: 0.3, mulut: 0.8, bicara: 1 }
-          : { angguk: 1, tengok: 0.3, geleng: 6, mulut: 0.3 };
+          : { angguk: 1, tengok: 0.3, geleng: 6, mulut: 0.3, bicara: sisa(u, 2.4) < 1.2 };
       if (i === 2)
         return u < 3
           ? { ...tepuk(t), mulut: 0.9, tengok: -0.7 }
@@ -898,8 +1015,11 @@ const REKAN = {
               tengok: -0.9,
               bicara: 1,
               miring: -2,
+              maju: 8,
             };
-      return u < 3.4 ? { ...lambai('a', t), mulut: 0.6 } : { angguk: 0.8, tengok: 0.3, ...pinggang('a') };
+      return u < 3.4
+        ? { ...lambai('a', t), mulut: 0.6 }
+        : { ...simak(t, i), angguk: 0.8, tengok: 0.3, ...pinggang('a') };
     },
   })),
   hewan: [
@@ -953,7 +1073,7 @@ const KLIEN = {
       kacamata: 1,
       pakai: 'kemeja',
       baju: '#dfe6fb',
-      celana: '#23232c',
+      celana: '#2f3140',
       bawa: LEMBAR('tablet', 71),
       salam: 'a',
     },
@@ -972,12 +1092,14 @@ const KLIEN = {
               b: [44 + 10 * sin(t * 1.7), -176 + 8 * sin(t * 2.6), 'tunjuk', -84, 1],
               bawa: [-6, -160, -3],
               bicara: 1,
-              tengok: 0.6,
+              tengok: sisa(u, 2) < 1.2 ? 0.9 : 0.1,
+              miring: 2,
+              maju: 18,
             }
-          : { bawa: [0, -154, 0], tengok: 0.9, angguk: 0.6 * sin(t * 3) };
+          : { ...simak(t, i), bawa: [0, -154, 0], tengok: 0.9, maju: 12 };
       if (i === 2)
         return jelas
-          ? { tengok: -0.9, angguk: 0.6 * sin(t * 3 + 1) }
+          ? { ...simak(t, i), tengok: -0.9, maju: -8, miring: -2 }
           : {
               a: [44, -172, 'tunjuk', -84, 1],
               ga: [13 * sin(t * 4.2), 0],
@@ -986,7 +1108,7 @@ const KLIEN = {
               tengok: sisa(t, 3) < 1.8 ? 0 : -0.7,
               angguk: 0.5,
             };
-      return { ...pinggang('a'), tengok: -0.9, angguk: 0.5 * sin(t * 2.6), mulut: 0.4 };
+      return { ...simak(t, i), ...pinggang('a'), tengok: -0.9, maju: -10 };
     },
   })),
 };

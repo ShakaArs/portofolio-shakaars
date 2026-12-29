@@ -1,0 +1,16 @@
+---
+/* Alasan memilih tema kereta, ditulis sebagai narasi. */
+import { tebal } from '../../scripts/situs/tebal.js';
+
+interface Props {
+  kata: string;
+}
+const { kata } = Astro.props;
+---
+
+<section class="tema" id="tema" aria-labelledby="tm-judul">
+  <div class="judul">
+    <h2 id="tm-judul">Kenapa kereta?</h2>
+  </div>
+  <p class="narasi" set:html={tebal(kata)} />
+</section>

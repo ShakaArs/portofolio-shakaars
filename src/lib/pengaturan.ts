@@ -10,6 +10,8 @@ export type Profil = {
   email: string;
   tautan: Tautan[];
   kaki: string;
+  /** Narasi "Kenapa kereta?". *Yang diapit bintang* ditebalkan. */
+  tema: string;
   bersama: Bersama;
 };
 
@@ -22,7 +24,8 @@ export const LABEL_BERSAMA = {
 };
 export type Bersama = Record<keyof typeof LABEL_BERSAMA, string>;
 
-/** Gambar keretanya punya tiga gerbong, jadi jumlahnya tetap tiga. */
+/** Gambar keretanya punya tiga gerbong, jadi jumlahnya tetap tiga.
+    `keterangan` adalah narasi di bawah nama keretanya. */
 export type Gerbong = { nama: string; kereta: string; keterangan: string; ucapan: string };
 
 /** Ucapan karakter, urut sesuai kapan munculnya. Labelnya dipakai di halaman admin. */

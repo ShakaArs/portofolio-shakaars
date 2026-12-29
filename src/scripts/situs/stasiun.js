@@ -4,6 +4,7 @@ import { kenangan } from './kenangan.js';
 import { AdeganStasiun } from './mesin/adegan-stasiun.js';
 import { Mesin } from './mesin/mesin.js';
 import { main, topi } from './pemandu.js';
+import { tebal } from './tebal.js';
 import { pilih, saring } from './tiket.js';
 import { tumpukan } from './tumpukan.js';
 
@@ -146,6 +147,9 @@ export function stasiun(i, awal) {
     )
     .join('');
   $('adegan').setAttribute('aria-label', 'Kereta datang dari tikungan lalu berhenti di stasiun ' + s.pendek);
+  // Siapa saja yang ikut di perjalanan ini
+  $('narasi').hidden = !s.penumpang;
+  $('narasi').innerHTML = tebal(s.penumpang);
   tumpukan(s);
   kenangan(s);
   rel.ke(kini.st);

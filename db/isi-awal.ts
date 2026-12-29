@@ -15,6 +15,7 @@ export const PROFIL = {
     { teks: 'Blog', url: 'https://shakaars.blogspot.com/' },
   ],
   kaki: 'Situs pribadi, tidak berafiliasi dengan PT Kereta Api Indonesia (Persero).',
+  tema: 'Cara saya belajar dan bekerja mirip naik kereta. Di *gerbong* ada teman, rekan, dan atasan yang ikut di perjalanan yang sama. *Barang bawaannya* skill saya, ada yang dibawa dari awal, ada juga yang baru didapat di tengah jalan. *Stasiun* jadi tempat berhenti dan belajar, lalu saya lanjut ke stasiun berikutnya.',
   bersama: {
     awal: 'Banyak teman yang ikut di perjalanan ini.',
     bersama: 'Kami sempat berhenti di stasiun yang sama.',
@@ -26,38 +27,101 @@ export const PROFIL = {
 export const GERBONG = [
   {
     nama: 'Mobile',
-    kereta: 'Kereta panoramic',
-    keterangan: 'Jendelanya lebar, atapnya pun kaca.',
-    ucapan: 'Panoramic, atapnya kaca.',
+    kereta: 'Kereta Panoramic',
+    keterangan:
+      'Ada masanya saya belajar melihat dunia dari banyak sudut pandang. Dari teman kuliah, dari warga Sambiroto, dari orang kantor. Satu hal yang sama bisa kelihatan berbeda, tergantung duduk di sisi mana.',
+    ucapan: 'Panoramic, kelihatan dari segala sisi.',
     isi: [
-      { nama: 'Flutter', dipakai: 'KLIK 7, Bengkel Koding, SIRESMA' },
-      { nama: 'Riverpod', dipakai: 'KLIK 7, Bengkel Koding' },
-      { nama: 'SwiftUI', dipakai: 'MoGu' },
-      { nama: 'Firebase', dipakai: 'KLIK 7, APOTI' },
+      {
+        nama: 'Flutter',
+        barang: 'koper',
+        guna: 'Framework untuk membuat aplikasi Android dan iPhone dari satu basis kode Dart.',
+        dipakai: 'KLIK 7, Bengkel Koding, SIRESMA',
+      },
+      {
+        nama: 'Riverpod',
+        barang: 'dompet',
+        guna: 'Mengatur state di aplikasi Flutter, supaya tampilannya ikut berubah saat datanya berubah.',
+        dipakai: 'KLIK 7, Bengkel Koding',
+      },
+      {
+        nama: 'SwiftUI',
+        barang: 'ransel',
+        guna: 'Framework Apple untuk membuat tampilan aplikasi iOS dengan bahasa Swift.',
+        dipakai: 'MoGu',
+      },
+      {
+        nama: 'Firebase',
+        barang: 'botol',
+        guna: 'Layanan backend dari Google, seperti login, database, dan notifikasi.',
+        dipakai: 'KLIK 7, APOTI',
+      },
     ],
   },
   {
     nama: 'Web',
-    kereta: 'Kereta stainless steel',
-    keterangan: 'Bodi baja dengan pita jendela yang menyambung.',
-    ucapan: 'Bodinya stainless steel.',
+    kereta: 'Kereta Stainless Steel',
+    keterangan:
+      'Ada juga masanya saya diminta untuk kuat. Kuliah, magang, dan proyek datang bersamaan, dan semuanya harus selesai. Capek, iya, tapi dari situ saya jadi lebih tahan.',
+    ucapan: 'Stainless, di sini saya diminta kuat.',
     isi: [
-      { nama: 'HTML, CSS, JavaScript', dipakai: 'Landing page KAI' },
-      { nama: 'Bootstrap', dipakai: 'Pariwisata Brebes' },
-      { nama: 'CodeIgniter 3', dipakai: 'Cryptocurrency' },
-      { nama: 'PHP dan MySQL', dipakai: 'Landing page KAI, Cryptocurrency' },
+      {
+        nama: 'HTML, CSS, JavaScript',
+        barang: 'tiket',
+        guna: 'Dasar semua website: struktur halaman, tampilan, dan interaksinya.',
+        dipakai: 'Landing page KAI',
+      },
+      {
+        nama: 'Bootstrap',
+        barang: 'bantal',
+        guna: 'Framework CSS untuk menyusun tampilan yang rapi dari HP sampai laptop.',
+        dipakai: 'Pariwisata Brebes',
+      },
+      {
+        nama: 'CodeIgniter 3',
+        barang: 'bacaan',
+        guna: 'Framework PHP dengan pola MVC untuk membangun aplikasi web.',
+        dipakai: 'Cryptocurrency',
+      },
+      {
+        nama: 'PHP dan MySQL',
+        barang: 'powerbank',
+        guna: 'PHP mengolah data di server, MySQL menyimpannya di database.',
+        dipakai: 'Landing page KAI, Cryptocurrency',
+      },
     ],
   },
   {
     nama: 'Produk dan tim',
-    kereta: 'Kawis, kereta wisata',
-    keterangan: 'Salon cokelat bergaris emas dengan balkon di ujungnya.',
-    ucapan: 'Kawis, ada balkonnya.',
+    kereta: 'Kereta Wisata',
+    keterangan:
+      'Kereta ini membawa budaya dari banyak daerah. Perjalanan saya juga begitu. Di kampus, di Sambiroto, sampai di kantor, orangnya punya kebiasaan sendiri-sendiri, dan saya belajar menyesuaikan diri.',
+    ucapan: 'Kawis, ada unsur budayanya.',
     isi: [
-      { nama: 'Manajemen proyek', dipakai: 'SIRESMA' },
-      { nama: 'Rancangan UI/UX', dipakai: 'KLIK 7' },
-      { nama: 'Kerja dengan backend Laravel', dipakai: 'SIRESMA, Bengkel Koding' },
-      { nama: 'Fullstack', dipakai: 'APOTI' },
+      {
+        nama: 'Manajemen proyek',
+        barang: 'jam',
+        guna: 'Membagi tugas, mengatur jadwal, dan menjaga proyek selesai tepat waktu.',
+        dipakai: 'SIRESMA',
+      },
+      {
+        nama: 'Rancangan UI/UX',
+        barang: 'buku',
+        guna: 'Menyusun alur dan tampilan aplikasi sebelum ditulis jadi kode.',
+        dipakai: 'KLIK 7',
+      },
+      {
+        nama: 'Kerja dengan backend Laravel',
+        barang: 'hp',
+        guna: 'Menyambungkan tampilan ke API Laravel yang dibuat tim backend.',
+        dipakai: 'SIRESMA, Bengkel Koding',
+      },
+      {
+        nama: 'Fullstack',
+        barang: 'bekal',
+        guna: 'Mengerjakan tampilan, logika di server, sampai databasenya.',
+        dipakai: 'APOTI',
+      },
     ],
   },
 ];
@@ -95,6 +159,8 @@ export const STASIUN = [
     isi: 'Lulus cumlaude. Di sini saya mulai membuat situs web dan aplikasi, dari tugas kuliah sampai proyek untuk desa sendiri.',
     ucapan: 'Alhamdulillah, wisuda!',
     logo: '/img/logo/udinus.webp',
+    penumpang:
+      'Empat tahun satu gerbong dengan *teman-teman seangkatan*. Ada juga *dosen* yang mengajari kami, dari semester satu sampai akhirnya pakai toga.',
     tautan: [],
     foto: [
       {
@@ -137,6 +203,8 @@ export const STASIUN = [
     isi: 'Membuat situs FIKRANIA, acara seni dan budaya fakultas, bersama tim berisi tiga orang. Pendaftarannya tersambung ke notifikasi panitia.',
     ucapan: 'Di sini saya bikin FIKRANIA.',
     logo: '/img/logo/bem.webp',
+    penumpang:
+      'Timnya cuma tiga orang, jadi semua kebagian kerja. *Panitia* menyiapkan acaranya, *kami bertiga* menyiapkan situsnya.',
     tautan: [{ teks: 'Lihat di Instagram', url: 'https://www.instagram.com/p/CxLHXYlP60I/' }],
     foto: [
       { besar: '/img/foto/bem-1.webp', kecil: '/img/foto/bem-1-k.webp', ket: 'Beranda situs FIKRANIA' },
@@ -176,6 +244,8 @@ export const STASIUN = [
     isi: 'Memimpin tim SIRESMA, sistem bank sampah untuk warga Sambiroto, Semarang. Aplikasinya terbit di Play Store dan dipakai 140 pengguna.',
     ucapan: 'Turun langsung ke warga.',
     logo: '/img/logo/ppk.webp',
+    penumpang:
+      'Kali ini penumpangnya ramai. Ada *tim SIRESMA* yang saya pimpin, *dosen pendamping*, dan *warga Sambiroto* yang memakai aplikasinya.',
     tautan: [{ teks: 'Lihat di Instagram', url: 'https://www.instagram.com/p/CuQk62XScHC/' }],
     foto: [
       {
@@ -244,6 +314,8 @@ export const STASIUN = [
     isi: 'Membangun versi mobile dari platform belajar kampus dengan Flutter, untuk kelas mobile, data science, dan web.',
     ucapan: 'Kelasnya pindah ke HP.',
     logo: '/img/logo/bengkod.webp',
+    penumpang:
+      'Saya ikut *tim Bengkel Koding* membuat aplikasinya. Penumpangnya *mahasiswa*, yang sekarang bisa membuka kelasnya lewat HP.',
     tautan: [
       {
         teks: 'Buka di Play Store',
@@ -291,6 +363,8 @@ export const STASIUN = [
     isi: 'Belajar membuat aplikasi iOS, lalu membangun MoGu, pengingat servis motor, bersama tim berisi enam orang.',
     ucapan: 'Kenalan dengan SwiftUI.',
     logo: '/img/logo/apple.webp',
+    penumpang:
+      'Kami *berenam* dalam satu tim. Saya belajar SwiftUI sambil jalan, dan kalau buntu ada *mentor* yang bisa ditanya.',
     tautan: [],
     foto: [
       {
@@ -321,6 +395,8 @@ export const STASIUN = [
     isi: 'Mengerjakan KLIK 7, aplikasi pemantauan tunjangan sertifikasi dosen, dari rancangan UI/UX sampai frontend.',
     ucapan: 'Magang di sini.',
     logo: '/img/logo/lldikti.webp',
+    penumpang:
+      'Saya magang di sini bareng *teman-teman*. *Pembimbing* dan *pegawai LLDIKTI* menjelaskan apa yang mereka butuhkan, lalu saya tuangkan ke KLIK 7.',
     tautan: [],
     foto: [
       {
@@ -351,6 +427,8 @@ export const STASIUN = [
     isi: 'Magang Januari sampai April 2025 membangun Elang AI, yang dipakai lebih dari 2.500 anggota tim sales di Jawa Tengah, Jawa Timur, dan Bali Nusra. Lanjut sebagai pekerja lepas sampai Juni untuk Elang AI v2, Mitra Elang, Elang AI Pro, dan BRAIND.',
     ucapan: 'Dipakai 2.500 orang lebih.',
     logo: '/img/logo/indosat.webp',
+    penumpang:
+      'Aplikasinya dibawa *tim sales* ke lapangan setiap hari. Yang membuatnya *tim Elang AI*, dan saya salah satunya, dengan arahan *atasan* kami.',
     tautan: [],
     foto: [
       {
@@ -377,6 +455,8 @@ export const STASIUN = [
     isi: 'Saya merancang ulang tampilan web MIS, sistem informasi yang dipakai di dalam perusahaan, lalu mengerjakan aplikasi mobile-nya. My MIS dan Notulen Mustika sekarang sudah ada di Play Store.',
     ucapan: 'Stasiun saya sekarang.',
     logo: '/img/logo/mustika.webp',
+    penumpang:
+      'Ini gerbong yang sekarang saya naiki. Di sini ada *tim MIS*, *atasan*, dan *rekan kantor* dari bagian lain yang memakai sistemnya untuk bekerja.',
     tautan: [
       { teks: 'My MIS di Play Store', url: 'https://play.google.com/store/apps/details?id=com.misptmjl.app' },
       { teks: 'Notulen di Play Store', url: 'https://play.google.com/store/apps/details?id=com.mis.notulen' },
@@ -441,6 +521,8 @@ export const STASIUN = [
     isi: 'Juli 2026 saya mengerjakan website AkaRaya dK, usaha kontraktor dan desain interior. Isinya layanan, cara kerja, portofolio proyek, sampai formulir konsultasi. Websitenya sudah online dan bisa dibuka lewat tombol di bawah.',
     ucapan: 'Websitenya sudah online.',
     logo: '/img/logo/freelance.webp',
+    penumpang:
+      'Penumpangnya sedikit, cuma saya dan *AkaRaya*. Kebutuhannya dibicarakan langsung, lalu saya kerjakan sampai websitenya online.',
     tautan: [{ teks: 'Buka akaraya.id', url: 'https://akaraya.id/' }],
     foto: [
       {

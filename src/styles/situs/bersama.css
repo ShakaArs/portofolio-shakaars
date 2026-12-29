@@ -226,3 +226,20 @@
   border-radius: 0.125rem;
   transform: translateY(-0.34375rem) rotate(45deg);
 }
+
+/* Matanya berkedip */
+.mt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kedip 4.6s infinite;
+}
+@keyframes kedip {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97.5% {
+    transform: scaleY(0.08);
+  }
+}

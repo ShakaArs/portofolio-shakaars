@@ -189,7 +189,8 @@ h1:focus {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #fff;
+  /* Jangan dibuat putih pekat. Chrome memotong bagian bawah kanvas WebGL yang atasnya tertutup lapisan pekat. */
+  background: rgb(255 255 255 / 0.996);
 }
 .atas .lebar {
   min-height: 4.75rem;
