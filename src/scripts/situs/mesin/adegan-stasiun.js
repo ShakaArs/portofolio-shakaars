@@ -7,6 +7,7 @@ import { LANGIT } from '../../../lib/suasana.ts';
 import GERAK from './gerak.json';
 import { Mesin } from './mesin.js';
 import { diam } from './tenang.js';
+import { HANGAT, SOROT, TIANG_LAMPU, gambarLampu, letakSorot } from './lampu.js';
 import { ROMBONGAN, Rombongan, gambarRombongan } from './orang.js';
 
 const { jepit, warna, campur, halus, muat } = Mesin;
@@ -16,7 +17,8 @@ const L = 2560,
   TEDUH = [0.07, 0.05, 0.14],
   BATAS = [0, 0.3, 0.565];
 
-/* Suasana tiap latar: warna langit (dari lib/suasana), warna awan, dan cahaya yang jatuh ke kereta serta orang-orangnya */
+/* Suasana tiap latar: warna langit (dari lib/suasana), warna awan, dan cahaya yang jatuh ke kereta serta orang-orangnya.
+   Di suasana senja dan malam orang-orangnya disorot lampu di bawah papan, jadi warnanya terang dan hangat. */
 const S = (langit, awan, tebal, deret, celup, lampu, orang, ekstra) => ({
   langit: langit.map(warna),
   awan: warna(awan),
@@ -33,8 +35,8 @@ const SUASANA = {
   sore: S(LANGIT.sore, '#ffe6c8', 0.95, 'siang', '#ffe9cb', 0.45, '#ffe8d0'),
   cerah: S(LANGIT.cerah, '#ffffff', 1, 'siang', '#fffaf0', 0.25, '#fffcf6'),
   emas: S(LANGIT.emas, '#ffe0c0', 0.95, 'siang', '#ffe3c0', 0.5, '#ffdfc0'),
-  senja: S(LANGIT.senja, '#ffc0b0', 0.8, 'senja', '#ffffff', 1, '#dcb4c6'),
-  malam: S(LANGIT.malam, '#6f78b8', 0.5, 'senja', '#9fb2ec', 1.05, '#bac1ef', { bintang: 1 }),
+  senja: S(LANGIT.senja, '#ffc0b0', 0.8, 'senja', '#ffffff', 1, '#ffeeda', { sorot: 0.8 }),
+  malam: S(LANGIT.malam, '#6f78b8', 0.5, 'senja', '#9fb2ec', 1.05, '#fff0da', { bintang: 1, sorot: 1 }),
 };
 
 const BAYANG = { pagi: 'sore', emas: 'sore', cerah: 'siang', malam: 'senja' }; // arah mataharinya hampir sama, bayangannya dipakai bersama
@@ -81,7 +83,8 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     rombongan = {},
     asap = Array.from({ length: 22 }, () => ({ umur: 9 }));
   let giliran = 0,
-    tunggu = 0;
+    tunggu = 0,
+    lampu = null;
   const bintang = Array.from({ length: 46 }, (_, i) => {
     const r = (n) => {
       const x = Math.sin(i * 91.7 + n * 47.3) * 43758.5;
@@ -144,8 +147,9 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
   }
   /* Orang-orangnya digambar seukuran layar. Kalau gambarnya gagal dibuat, stasiunnya tetap jalan tanpa mereka. */
   async function pakaiOrang(i) {
-    const n = daftar[i].orang;
-    if (!ROMBONGAN[n]) return null;
+    const { orang: nama, logo } = daftar[i],
+      n = nama + logo;
+    if (!ROMBONGAN[nama]) return null;
     kamera();
     const perlu = Math.max(0.4, k * Math.min(3, devicePixelRatio || 1) * 1.05);
     if (!rombongan[n] || rombongan[n].skala < perlu * 0.75) {
@@ -154,23 +158,36 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
       rombongan[n] = {
         skala: perlu,
         // Kalau memorinya tidak cukup untuk gambar tajam, dicoba sekali lagi dengan ukuran lebih kecil
-        janji: gambarRombongan(n, perlu, batas)
-          .catch(() => gambarRombongan(n, Math.min(perlu, 0.7), 1400))
+        janji: gambarRombongan(nama, perlu, batas, logo)
+          .catch(() => gambarRombongan(nama, Math.min(perlu, 0.7), 1400, logo))
           .then(async ({ kanvas: g, petak }) => ({ t: m.gpu ? await m.tekstur(g, 0) : g, petak }))
           .catch(() => null),
       };
     }
     const g = await rombongan[n].janji;
-    return g && Rombongan(n, g.t, g.petak);
+    return g && Rombongan(nama, g.t, g.petak);
   }
+  const pakaiLampu = (i) =>
+    SUASANA[daftar[i].suasana].sorot && (lampu ??= Promise.resolve(mesin.tekstur(gambarLampu(), 0)));
   const siapkanStasiun = async (i) => {
-    const [x, , t, orang] = await Promise.all([
+    const [x, , t, orang, sorot] = await Promise.all([
       pakaiLatar(i),
       pakaiDeret(SUASANA[daftar[i].suasana].deret),
       pakaiTulisan(i),
       pakaiOrang(i),
+      pakaiLampu(i),
     ]);
-    return { i, latar: x, papan: t, orang, suasana: SUASANA[daftar[i].suasana], s: -200, pudar: 1, lihat: 0 };
+    return {
+      i,
+      latar: x,
+      papan: t,
+      orang,
+      sorot,
+      suasana: SUASANA[daftar[i].suasana],
+      s: -200,
+      pudar: 1,
+      lihat: 0,
+    };
   };
 
   function pakai2D() {
@@ -187,7 +204,7 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
   }
   function lupakan() {
     for (const o of [deret, latar, tulisan, rombongan]) Object.keys(o).forEach((n) => delete o[n]);
-    awan = kini = lama = null;
+    awan = kini = lama = lampu = null;
     tahap = 'diam';
   }
 
@@ -432,7 +449,19 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
       pudar: p,
       celup: u.lampu > 0.9 ? [0.93, 0.92, 1] : campur(PUTIH, u.celup, 0.5),
     });
+    if (d.sorot) sorotan(d, p);
     if (d.orang) d.orang.gambar(mesin, { k, X0, Y0, geser }, { celup: u.orang, pudar: p, teduh: TEDUH });
+  }
+  /* Tiga lampu di bawah papan, genangan cahayanya di lantai peron, dan pendar di tiang lampunya */
+  function sorotan(d, p) {
+    const terang = d.suasana.sorot * p,
+      [, y, , t] = gerak.papan;
+    for (const [x, y, r] of TIANG_LAMPU) mesin.bola(X(x), Y(y), r * k, HANGAT, 0.42 * terang, 0);
+    mesin.bola(X(893), Y(1150), 520 * k, HANGAT, 0.42 * terang, 0, 104 * k);
+    for (const x of SOROT) {
+      mesin.bola(X(x), Y(1156), 190 * k, HANGAT, 0.26 * terang, 0, 46 * k);
+      lapisan(d.sorot, letakSorot(x, y + t), { pudar: terang });
+    }
   }
   function gambar(t) {
     if (!w || !kini) return;

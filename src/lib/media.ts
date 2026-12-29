@@ -31,4 +31,5 @@ export async function simpanMedia(besar: Buffer, kecil: Buffer) {
 export const buangSisa = () =>
   db.run(sql`DELETE FROM media WHERE dibuat < ${Date.now() - 24 * 3600_000}
     AND NOT EXISTS (SELECT 1 FROM foto WHERE besar = '/media/' || media.id)
+    AND NOT EXISTS (SELECT 1 FROM stasiun WHERE logo = '/media/' || media.id)
     AND NOT EXISTS (SELECT 1 FROM proyek WHERE gambar = '/media/' || media.id OR cerita_gambar = '/media/' || media.id)`);

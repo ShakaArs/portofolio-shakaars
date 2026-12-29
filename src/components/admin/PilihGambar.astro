@@ -7,13 +7,15 @@ interface Props {
   petunjuk: string;
   rasio: string;
   bolehKosong?: boolean;
+  /** Tampil utuh, tidak dipotong. Untuk logo. */
+  utuh?: boolean;
 }
-const { nama, label, nilai, petunjuk, rasio, bolehKosong } = Astro.props;
+const { nama, label, nilai, petunjuk, rasio, bolehKosong, utuh } = Astro.props;
 ---
 
 <div class="kolom gambar" data-gambar>
   <span class="label">{label}</span>
-  <div class="bingkai" style={`aspect-ratio:${rasio}`}>
+  <div class:list={['bingkai', { utuh }]} style={`aspect-ratio:${rasio}`}>
     <img src={nilai || undefined} alt="" hidden={!nilai} />
     <p>Belum ada gambar</p>
   </div>

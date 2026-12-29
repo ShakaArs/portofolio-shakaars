@@ -179,6 +179,7 @@ export const badan = (o) => {
     badan: {
       kotak: [-92, -270 - PINGGANG, 184, 276],
       svg: `<g transform="translate(0 ${-PINGGANG})">${LEHER(o.kulit)}${atas}</g>`,
+      ...(o.pakai === 'jaket' && { cap: [39, -186 - PINGGANG, 18] }),
     },
     kepala: { kotak: [-110, -118, 220, 242], svg: kepala(o) },
     wajah: { kotak: [-62, -30, 124, 66], svg: wajah(o) },
@@ -244,7 +245,8 @@ export const BENDA = {
   },
   bendera: {
     kotak: [0, -52, 170, 104],
-    svg: `<rect x="0" y="-48" width="166" height="96" fill="#252272"/><path d="M0 22H166V48H0Z" fill="#f06b24"/><path d="M0 16H166V22H0Z" fill="#fff"/><path d="M83-38L91-20L111-18L96-5L101 14L83 4L65 14L70-5L55-18L75-20Z" fill="#fff"/><path d="M0-48H166V48H0Z" fill="none" stroke="${G}" stroke-width="${TEBAL}"/>`,
+    cap: [83, -4, 38],
+    svg: `<rect x="0" y="-48" width="166" height="96" fill="#2b5a9b"/><path d="M0 39H166V48H0Z" fill="#ffd21f"/><path d="M0-48H166V48H0Z" fill="none" stroke="${G}" stroke-width="${TEBAL}"/>`,
   },
   denah: {
     kotak: [-66, -52, 132, 100],

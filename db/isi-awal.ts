@@ -94,6 +94,7 @@ export const STASIUN = [
     peran: 'Teknik Informatika, Fakultas Ilmu Komputer',
     isi: 'Lulus cumlaude. Di sini saya mulai membuat situs web dan aplikasi, dari tugas kuliah sampai proyek untuk desa sendiri.',
     ucapan: 'Alhamdulillah, wisuda!',
+    logo: '/img/logo/udinus.webp',
     tautan: [],
     foto: [
       {
@@ -135,6 +136,7 @@ export const STASIUN = [
     peran: 'Front End Developer',
     isi: 'Membuat situs FIKRANIA, acara seni dan budaya fakultas, bersama tim berisi tiga orang. Pendaftarannya tersambung ke notifikasi panitia.',
     ucapan: 'Di sini saya bikin FIKRANIA.',
+    logo: '/img/logo/bem.webp',
     tautan: [{ teks: 'Lihat di Instagram', url: 'https://www.instagram.com/p/CxLHXYlP60I/' }],
     foto: [
       { besar: '/img/foto/bem-1.webp', kecil: '/img/foto/bem-1-k.webp', ket: 'Beranda situs FIKRANIA' },
@@ -173,6 +175,7 @@ export const STASIUN = [
     peran: 'Project Manager, Front End Developer',
     isi: 'Memimpin tim SIRESMA, sistem bank sampah untuk warga Sambiroto, Semarang. Aplikasinya terbit di Play Store dan dipakai 140 pengguna.',
     ucapan: 'Turun langsung ke warga.',
+    logo: '/img/logo/ppk.webp',
     tautan: [{ teks: 'Lihat di Instagram', url: 'https://www.instagram.com/p/CuQk62XScHC/' }],
     foto: [
       {
@@ -240,6 +243,7 @@ export const STASIUN = [
     peran: 'Front End Mobile Developer',
     isi: 'Membangun versi mobile dari platform belajar kampus dengan Flutter, untuk kelas mobile, data science, dan web.',
     ucapan: 'Kelasnya pindah ke HP.',
+    logo: '/img/logo/bengkod.webp',
     tautan: [
       {
         teks: 'Buka di Play Store',
@@ -286,6 +290,7 @@ export const STASIUN = [
     peran: 'SwiftUI Developer',
     isi: 'Belajar membuat aplikasi iOS, lalu membangun MoGu, pengingat servis motor, bersama tim berisi enam orang.',
     ucapan: 'Kenalan dengan SwiftUI.',
+    logo: '/img/logo/apple.webp',
     tautan: [],
     foto: [
       {
@@ -315,6 +320,7 @@ export const STASIUN = [
     peran: 'Junior Mobile Application Developer',
     isi: 'Mengerjakan KLIK 7, aplikasi pemantauan tunjangan sertifikasi dosen, dari rancangan UI/UX sampai frontend.',
     ucapan: 'Magang di sini.',
+    logo: '/img/logo/lldikti.webp',
     tautan: [],
     foto: [
       {
@@ -344,6 +350,7 @@ export const STASIUN = [
     peran: 'Mobile Developer',
     isi: 'Magang Januari sampai April 2025 membangun Elang AI, yang dipakai lebih dari 2.500 anggota tim sales di Jawa Tengah, Jawa Timur, dan Bali Nusra. Lanjut sebagai pekerja lepas sampai Juni untuk Elang AI v2, Mitra Elang, Elang AI Pro, dan BRAIND.',
     ucapan: 'Dipakai 2.500 orang lebih.',
+    logo: '/img/logo/indosat.webp',
     tautan: [],
     foto: [
       {
@@ -369,6 +376,7 @@ export const STASIUN = [
     peran: 'Software Developer, Management Information System',
     isi: 'Saya merancang ulang tampilan web MIS, sistem informasi yang dipakai di dalam perusahaan, lalu mengerjakan aplikasi mobile-nya. My MIS dan Notulen Mustika sekarang sudah ada di Play Store.',
     ucapan: 'Stasiun saya sekarang.',
+    logo: '/img/logo/mustika.webp',
     tautan: [
       { teks: 'My MIS di Play Store', url: 'https://play.google.com/store/apps/details?id=com.misptmjl.app' },
       { teks: 'Notulen di Play Store', url: 'https://play.google.com/store/apps/details?id=com.mis.notulen' },
@@ -432,6 +440,7 @@ export const STASIUN = [
     peran: 'Web Developer',
     isi: 'Juli 2026 saya mengerjakan website AkaRaya dK, usaha kontraktor dan desain interior. Isinya layanan, cara kerja, portofolio proyek, sampai formulir konsultasi. Websitenya sudah online dan bisa dibuka lewat tombol di bawah.',
     ucapan: 'Websitenya sudah online.',
+    logo: '/img/logo/freelance.webp',
     tautan: [{ teks: 'Buka akaraya.id', url: 'https://akaraya.id/' }],
     foto: [
       {

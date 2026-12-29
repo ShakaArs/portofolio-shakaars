@@ -51,6 +51,7 @@ export const sahStasiun = z.object({
   peran: wajib(90),
   isi: wajib(500),
   ucapan: wajib(40),
+  logo: z.union([z.literal(''), gambar]),
   tautan,
   foto: z.array(foto).max(20),
   kenangan: z.array(foto).max(40),

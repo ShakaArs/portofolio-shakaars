@@ -41,6 +41,7 @@ export const stasiun = sqliteTable('stasiun', {
   peran: text('peran').notNull(),
   isi: text('isi').notNull(),
   ucapan: text('ucapan').notNull(),
+  logo: text('logo').notNull().default(''),
   tautan: text('tautan', { mode: 'json' }).$type<Tautan[]>().notNull(),
 });
 

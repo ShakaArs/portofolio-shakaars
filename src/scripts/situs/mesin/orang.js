@@ -5,6 +5,7 @@
 import { GAMBAR_AYAM } from './ayam.js';
 import { TANGAN, lengan, tangan } from './lengan-gambar.js';
 import { BENDA, MULUT, badan } from './orang-gambar.js';
+import { Mesin } from './mesin.js';
 import { ROMBONGAN, besar, lantai } from './orang-rombongan.js';
 import { Tulang } from './orang-tulang.js';
 
@@ -43,7 +44,8 @@ function tata(r) {
   }
   return { isi, tinggi: y + t };
 }
-export async function gambarRombongan(nama, skala, maks) {
+/* logo: alamat logo tempatnya, dipasang di bendera dan jaket (bagian yang punya `cap`) */
+export async function gambarRombongan(nama, skala, maks, logo) {
   const r = ROMBONGAN[nama],
     { isi, tinggi } = tata(r),
     s = min(skala, maks / LEBAR, maks / tinggi),
@@ -65,7 +67,20 @@ export async function gambarRombongan(nama, skala, maks) {
     const k = document.createElement('canvas');
     k.width = w;
     k.height = h;
-    k.getContext('2d').drawImage(img, 0, 0, w, h);
+    const c = k.getContext('2d');
+    c.drawImage(img, 0, 0, w, h);
+    const cap = logo && (await Mesin.muat(logo).catch(() => null));
+    if (cap) {
+      c.imageSmoothingQuality = 'high';
+      for (const { cap: a, di, kotak } of Object.values(isi)) {
+        if (!a) continue;
+        const [x, y, r] = a, // titik tengah dan jari-jari tempatnya
+          q = min((2 * r) / cap.naturalWidth, (2 * r) / cap.naturalHeight) * s,
+          lb = cap.naturalWidth * q,
+          tb = cap.naturalHeight * q;
+        c.drawImage(cap, (di[0] - kotak[0] + x) * s - lb / 2, (di[1] - kotak[1] + y) * s - tb / 2, lb, tb);
+      }
+    }
     const petak = {};
     for (const [n, b] of Object.entries(isi)) {
       const [px, py, lb, tb] = b.kotak;

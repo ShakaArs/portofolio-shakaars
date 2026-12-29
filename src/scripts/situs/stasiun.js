@@ -2,6 +2,7 @@ import { $, aman, getar, ikon, jepit, lebar, teks, caraGulir } from './alat.js';
 import { PROYEK, STASIUN, UCAPAN, kini } from './isi.js';
 import { kenangan } from './kenangan.js';
 import { AdeganStasiun } from './mesin/adegan-stasiun.js';
+import { Mesin } from './mesin/mesin.js';
 import { main, topi } from './pemandu.js';
 import { pilih, saring } from './tiket.js';
 import { tumpukan } from './tumpukan.js';
@@ -10,34 +11,77 @@ import { tumpukan } from './tumpukan.js';
 const huruf = document.fonts
   ? Promise.all(['700', '600'].map((b) => document.fonts.load(b + ' 60px "Zalando Sans"'))).catch(() => {})
   : Promise.resolve();
+const muatkan = (c, teks, berat, u, lebar, F) => {
+  c.font = `${berat} ${u}${F}`;
+  const u2 = Math.min(u, Math.floor((u * lebar) / c.measureText(teks).width));
+  c.font = `${berat} ${u2}${F}`;
+  return u2;
+};
+/* Nama panjang dipecah jadi dua baris yang paling seimbang */
+const duaBaris = (judul) => {
+  const kata = judul.split(' ');
+  return kata
+    .slice(1)
+    .map((_, n) => [kata.slice(0, n + 1).join(' '), kata.slice(n + 1).join(' ')])
+    .sort((a, b) => Math.max(...a.map((x) => x.length)) - Math.max(...b.map((x) => x.length)))[0];
+};
 async function papanNama(i) {
-  await huruf;
   const s = STASIUN[i],
+    [logo] = await Promise.all([s.logo && Mesin.muat(s.logo).catch(() => null), huruf]),
     k = document.createElement('canvas'),
     c = k.getContext('2d'),
     W = (k.width = 1536),
     H = (k.height = 444),
     F = 'px "Zalando Sans", system-ui, sans-serif',
-    judul = s.pendek.toUpperCase();
+    judul = s.pendek.toUpperCase(),
+    tahun = s.tahun.replace(' sampai ', '–');
   c.fillStyle = '#252272';
   c.fillRect(0, 0, W, H);
   c.fillStyle = '#f06b24';
   c.fillRect(0, H - 34, W, 34);
   c.fillStyle = '#fff';
   c.fillRect(0, H - 42, W, 8);
+
+  /* Logo di kotak putih. Kotaknya melebar kalau logonya melebar. */
+  let kiri = 72;
+  if (logo) {
+    const T = 306,
+      rasio = logo.naturalWidth / logo.naturalHeight,
+      lb = Math.min(254 * Math.max(rasio, 0.6), 400),
+      tb = lb / rasio,
+      kotak = Math.max(T, lb + 48);
+    c.strokeStyle = '#fff';
+    c.lineWidth = 48;
+    c.lineJoin = 'round'; // sudutnya membulat tanpa roundRect, yang belum ada di Safari lama
+    c.strokeRect(72, 72, kotak - 48, T - 48);
+    c.fillRect(72, 72, kotak - 48, T - 48);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(logo, 48 + (kotak - lb) / 2, 48 + (T - tb) / 2, lb, tb);
+    kiri = 48 + kotak + 48;
+  }
+  const lebar = W - 72 - kiri;
   c.textBaseline = 'alphabetic';
-  c.fillStyle = '#ffb27f';
-  c.font = '600 62' + F;
-  c.fillText(s.label, 72, 108);
   c.textAlign = 'right';
-  c.fillStyle = '#fff';
-  c.fillText(s.tahun.replace(' sampai ', '–'), W - 72, 108);
+  c.font = '600 62' + F;
+  c.fillText(tahun, W - 72, 108);
+  const sisa = lebar - c.measureText(tahun).width - 48;
   c.textAlign = 'left';
-  let u = 230;
-  c.font = '700 ' + u + F;
-  u = Math.min(u, Math.floor((u * (W - 144)) / c.measureText(judul).width));
-  c.font = '700 ' + u + F;
-  c.fillText(judul, 72 - u * 0.05, 252 + u * 0.36);
+  c.fillStyle = '#ffb27f';
+  muatkan(c, s.label, 600, 62, sisa, F);
+  c.fillText(s.label, kiri, 108);
+  c.fillStyle = '#fff';
+  const u = muatkan(c, judul, 700, logo ? 210 : 230, lebar, F),
+    dua = duaBaris(judul);
+  if (dua) {
+    const u2 = Math.min(...dua.map((b) => muatkan(c, b, 700, 124, lebar, F)));
+    if (u2 > u * 1.08) {
+      c.font = `700 ${u2}${F}`;
+      dua.forEach((b, n) => c.fillText(b, kiri - u2 * 0.05, 240 + n * u2 * 1.02));
+      return k;
+    }
+    c.font = `700 ${u}${F}`;
+  }
+  c.fillText(judul, kiri - u * 0.05, 252 + u * 0.36);
   return k;
 }
 

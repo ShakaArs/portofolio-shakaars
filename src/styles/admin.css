@@ -416,7 +416,8 @@ noscript + .bagian {
   max-width: 38rem;
   margin-top: 0.5rem;
 }
-[data-kalau] .kolom.gambar {
+[data-kalau] .kolom.gambar,
+.isi-bagian + .kolom.gambar {
   margin-top: 1.25rem;
 }
 .bingkai {
@@ -431,6 +432,16 @@ noscript + .bagian {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.bingkai.utuh {
+  max-width: 18rem;
+  border: 1px solid var(--garis);
+  background: #fff;
+}
+.bingkai.utuh img {
+  box-sizing: border-box;
+  padding: 1rem;
+  object-fit: contain;
 }
 .bingkai p {
   position: absolute;
