@@ -556,20 +556,14 @@ const SIKLUS_REKAN = 11,
   CEKREK = [7.4, 8.9];
 const REKAN = {
   orang: [
-    { x: 664, j: 12.7, kulit: 2, rambut: 'ikal', pakai: 'kaos', baju: '#c4262e', pendek: 1 },
-    {
-      x: 822,
-      j: 12.1,
-      kulit: 0,
-      hijab: '#e3d3b8',
-      pakai: 'jas',
-      baju: '#f4f5fa',
-      dalam: '#e8eaf3',
-      rok: '#23232c',
-    },
-    { x: 978, j: 12.5, kulit: 1, rambut: 'cepak', kacamata: 1, pakai: 'kaos', baju: '#c4262e', pendek: 1 },
-    { x: 1134, j: 12, kulit: 1, rambut: 'jambul', pakai: 'kaos', baju: '#f4f5fa', pendek: 1, swafoto: 1 },
+    { x: 664, j: 12.7, kulit: 2, rambut: 'ikal' },
+    { x: 822, j: 12.1, kulit: 0, hijab: '#e79ba0' },
+    { x: 978, j: 12.5, kulit: 1, rambut: 'cepak', kacamata: 1 },
+    { x: 1134, j: 12, kulit: 1, rambut: 'jambul', swafoto: 1 },
   ].map((o, i) => ({
+    pakai: 'seragam',
+    baju: '#3a4058',
+    celana: '#eddcbd',
     tanganA: 'dua',
     tanganB: o.swafoto ? 'buka' : 'dua',
     ...o,

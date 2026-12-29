@@ -91,6 +91,8 @@ const kalung = (w) =>
 const kancing = `<path d="M0-232V-108" stroke="${G}" stroke-width="3"/>`;
 const kerah = (w) =>
   `<path d="M-30-246L-36-222L-12-212L0-230L12-212L36-222L30-246L0-226Z" fill="${w}" stroke="${G}" stroke-width="3.400" stroke-linejoin="round"/>`;
+const saku = (x) =>
+  `<g transform="translate(${x} -182)" stroke="${G}" stroke-width="3" stroke-linejoin="round"><path d="M-17 4V36C-17 39-15 40-12 40H12C15 40 17 39 17 36V4" fill="#fff" fill-opacity=".05"/><path d="M-19 0H19V10L0 17L-19 10Z" fill="#fff" fill-opacity=".1"/></g>`;
 let nomor = 0;
 const batik = (dasar, motif) => {
   const n = 'ob' + nomor++;
@@ -126,6 +128,13 @@ const PAKAIAN = {
   kemeja: (o) =>
     (o.rok ? rok(o.rok, '#17171d') : kaki(o.celana || '#2b2f45', '#17171d')) +
     torso(o.baju, `${kancing}${kerah(o.baju)}${o.kalung ? kalung(o.kalung) : ''}`),
+  // Kemeja lapangan: dua saku berpenutup, lambang lonjong polos di dada
+  seragam: (o) =>
+    kaki(o.celana, '#2a211d') +
+    torso(
+      o.baju,
+      `${kancing}<g fill="${G}"><circle cx="5" cy="-196" r="2.600"/><circle cx="5" cy="-168" r="2.600"/><circle cx="5" cy="-140" r="2.600"/></g>${saku(-31)}${saku(33)}<ellipse cx="33" cy="-201" rx="15" ry="8.600" fill="#fff" stroke="${G}" stroke-width="2.600"/>${kerah(o.baju)}`,
+    ),
   // Rompi proyek dengan pita pemantul cahaya
   rompi: (o) =>
     (o.rok ? rok(o.rok, '#17171d') : kaki(o.celana || '#3a4468', '#6b4a2e')) +
