@@ -1,5 +1,5 @@
 /* Dijalankan Vercel setiap kali membangun website (lihat vercel.json): memasang tabel baru, dan saat pertama
-   kali juga isi awal dan akun admin. Isi yang sudah ada tidak diubah. */
+   kali juga isi awal dan akun admin. Isi yang sudah diubah lewat admin tidak disentuh. */
 import { ALAMAT_DATABASE } from '../src/lib/db/klien.ts';
 import { adaPengelola, pasangIsiAwal } from './isi-awal.ts';
 import { pasangMigrasi } from './pasang.ts';

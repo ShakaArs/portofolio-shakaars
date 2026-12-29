@@ -99,7 +99,7 @@ const BADAN = `<g class="tk-seragam">
   ${pundak(1)}${pundak(-1)}${saku(-52)}${saku(52)}
   <g transform="translate(-52 207)"><rect x="-29" y="-7" width="58" height="13" rx="2" fill="#1b1d2e"/><text y="3" text-anchor="middle" font-size="7.600" font-weight="700" textLength="52" lengthAdjust="spacingAndGlyphs" fill="#fff">SHAKA ARISYA</text></g>
   <g transform="translate(52 192) scale(.72)" fill="${EMAS}" stroke="${G}" stroke-width="1.600">${bulu(1)}${bulu(-1)}<circle r="7.500" fill="#2f8f4e"/></g>
-  <image href="/img/logo-kai.webp" x="35" y="201" width="34" height="14.500"/>
+  <image href="/img/logo-sa.svg" x="35" y="201" width="34" height="14.725"/>
   <path d="M-10 164L10 164L15 178L22 306L0 326L-22 306L-15 178Z" fill="${BIRU}" stroke="${G}" stroke-width="4" stroke-linejoin="round"/><path d="M3 184L18 306L2 321Z" fill="${BIRUG}" opacity=".7"/>
   <path d="M-15 262H15" stroke="#e9ecf6" stroke-width="4"/>
   <path d="M-13 156H13L10 180H-10Z" fill="${BIRU}" stroke="${G}" stroke-width="4" stroke-linejoin="round"/>

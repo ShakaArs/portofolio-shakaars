@@ -9,13 +9,13 @@ export const PROFIL = {
     'Portofolio Shaka Arisya, software, web, dan mobile developer. Jalankan keretanya, singgah di stasiun pengalaman kerja dan kuliah, dan sobek tiket proyeknya.',
   kalimat:
     'Saya berangkat dari situs wisata Brebes tahun 2021. Sekarang saya membuat aplikasi mobile yang dipakai lebih dari 2.500 pengguna.',
-  email: '111202113406@mhs.dinus.ac.id',
+  email: 'shakaarisyaa@gmail.com',
   tautan: [
     { teks: 'LinkedIn', url: 'https://www.linkedin.com/in/shaka-arisya-3b92601a7/' },
     { teks: 'GitHub', url: 'https://github.com/ShakaArs' },
     { teks: 'Blog', url: 'https://shakaars.blogspot.com/' },
   ],
-  kaki: 'Logo KAI milik PT Kereta Api Indonesia (Persero). Situs pribadi ini tidak berafiliasi dengan KAI.',
+  kaki: 'Situs pribadi, tidak berafiliasi dengan PT Kereta Api Indonesia (Persero).',
 };
 
 export const GERBONG = [
