@@ -26,6 +26,18 @@ const alamatWajib = alamat.refine((s) => s !== '', 'Belum diisi.');
 const gambar = z
   .string()
   .regex(/^(\/img\/[\w-]+(\/[\w-]+)*\.(webp|jpg|png)|\/media\/[0-9a-f]{24}(-k)?)$/, 'Pilih gambarnya dulu.');
+/** Bulan boleh kosong. Hasilnya "2025-01", atau "2025" kalau tanpa bulan. */
+const waktu = (bolehKosong: boolean) =>
+  z
+    .object({
+      bulan: z.string().regex(/^(|0[1-9]|1[0-2])$/),
+      tahun: z.string().trim(),
+    })
+    .superRefine(({ bulan, tahun }, ctx) => {
+      if (/^(19|20)\d\d$/.test(tahun) || (bolehKosong && !tahun && !bulan)) return;
+      ctx.addIssue({ code: 'custom', path: ['tahun'], message: 'Isi tahunnya, misalnya 2025.' });
+    })
+    .transform(({ bulan, tahun }) => (bulan ? `${tahun}-${bulan}` : tahun));
 const tautan = z.array(z.object({ teks: wajib(40), url: alamatWajib })).max(6);
 const foto = z.object({ besar: gambar, kecil: gambar, ket: wajib(140), video: alamat.default('') });
 const id = z
@@ -33,31 +45,46 @@ const id = z
   .regex(/^[a-z0-9-]{1,48}$/)
   .nullable();
 
-export const sahStasiun = z.object({
-  id,
-  tampil: z.boolean(),
-  pendek: wajib(24),
-  kode: z
-    .string()
-    .trim()
-    .toUpperCase()
-    .regex(/^[A-Z0-9]{2,4}$/, 'Isi 2 sampai 4 huruf atau angka.'),
-  nama: wajib(90),
-  label: wajib(30),
-  tahun: wajib(24).refine((s) => /\d{4}/.test(s), 'Tulis tahunnya, misalnya 2024 atau 2021 sampai 2025.'),
-  kuliah: z.boolean(),
-  wisuda: z.boolean(),
-  suasana: z.enum(SUASANA, 'Pilih salah satu.'),
-  orang: z.enum(ORANG, 'Pilih salah satu.'),
-  peran: wajib(90),
-  isi: wajib(500),
-  ucapan: wajib(40),
-  logo: z.union([z.literal(''), gambar]),
-  penumpang: teks(240),
-  tautan,
-  foto: z.array(foto).max(20),
-  kenangan: z.array(foto).max(40),
-});
+export const sahStasiun = z
+  .object({
+    id,
+    tampil: z.boolean(),
+    pendek: wajib(24),
+    kode: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z0-9]{2,4}$/, 'Isi 2 sampai 4 huruf atau angka.'),
+    nama: wajib(90),
+    label: wajib(30),
+    mulai: waktu(false),
+    selesai: waktu(true),
+    lokasi: teks(30),
+    kuliah: z.boolean(),
+    wisuda: z.boolean(),
+    suasana: z.enum(SUASANA, 'Pilih salah satu.'),
+    orang: z.enum(ORANG, 'Pilih salah satu.'),
+    peran: wajib(90),
+    isi: wajib(500),
+    ucapan: wajib(40),
+    logo: z.union([z.literal(''), gambar]),
+    penumpang: teks(240),
+    tautan,
+    foto: z.array(foto).max(20),
+    kenangan: z.array(foto).max(40),
+  })
+  .superRefine(({ mulai, selesai }, ctx) => {
+    // Salah satunya belum benar, pesannya sudah ada di kolomnya sendiri
+    if (typeof mulai !== 'string' || typeof selesai !== 'string') return;
+    // Bulan hanya dibandingkan kalau dua-duanya diisi
+    const n = Math.min(mulai.length, selesai.length);
+    if (selesai && selesai.slice(0, n) < mulai.slice(0, n))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['selesai', 'tahun'],
+        message: 'Selesainya lebih dulu dari mulainya.',
+      });
+  });
 
 export const sahProyek = z
   .object({

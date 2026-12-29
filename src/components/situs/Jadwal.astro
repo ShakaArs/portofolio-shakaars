@@ -1,0 +1,108 @@
+---
+/* Monitor jadwal yang menggantung di stasiun. Isinya tiga perjalanan terbaru:
+   yang masih berjalan paling atas dan disorot, yang sudah lewat di bawahnya. */
+import type { Stasiun } from '../../lib/isi.ts';
+import { lama, panjang, pendek } from '../../lib/jadwal.ts';
+interface Props {
+  stasiun: Stasiun[];
+}
+const BANYAK = 3;
+const baris = Astro.props.stasiun
+  .map((s, nomor) => ({ ...s, nomor }))
+  .filter((s) => s.mulai)
+  .sort(
+    (a, b) =>
+      +!!a.selesai - +!!b.selesai ||
+      b.selesai.localeCompare(a.selesai) ||
+      b.mulai.localeCompare(a.mulai) ||
+      b.nomor - a.nomor,
+  )
+  .slice(0, BANYAK);
+---
+
+{baris.length > 0 && (
+  <div class="monitor" id="jadwal">
+    <img
+      class="mn-dinding"
+      src="/img/tawang-1920.webp"
+      srcset="/img/tawang-1200.webp 1200w, /img/tawang-1920.webp 1920w, /img/tawang-3840.webp 3840w"
+      sizes="(max-width: 719.98px) 78rem, max(103rem, 100vw)"
+      width="3840"
+      height="1196"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <i class="mn-atap" aria-hidden="true"></i>
+    <img
+      class="mn-tulisan"
+      src="/img/tawang-nama.webp"
+      width="1440"
+      height="216"
+      alt="Semarang"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="mn-gantung">
+      <i class="mn-tiang" aria-hidden="true"></i>
+      <i class="mn-tiang" aria-hidden="true"></i>
+      <div class="mn-layar">
+        <div class="mn-atas">
+          <svg viewBox="42 20 390 160" aria-hidden="true">
+            <path
+              d="M200 39H93A30.500 30.500 0 0 0 93 100H151A30.500 30.500 0 0 1 151 161H42"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="38"
+            />
+            <path d="M222 180L306 20H348L432 180H392L327 56L262 180Z" fill="currentColor" />
+            <path
+              d="M314 96H340L346 108H308ZM300 122H354L362 138H292ZM282 156H372L384.500 180H269.500Z"
+              fill="#f06b24"
+            />
+          </svg>
+          <h3>Jadwal perjalanan</h3>
+          <p>
+            <span id="mn-tanggal"></span>
+            <b>
+              <span id="mn-jam"></span> WIB
+            </b>
+          </p>
+        </div>
+        <div class="mn-kepala" aria-hidden="true">
+          <span>Perjalanan</span>
+          <span>Lokasi</span>
+          <span>Berangkat</span>
+          <span>Tiba</span>
+          <span>Lama perjalanan</span>
+          <span>Keterangan</span>
+        </div>
+        <ol>
+          {baris.map((s, n) => (
+            <li class:list={[{ kini: !s.selesai, sebulan: s.mulai === s.selesai }]} style={`--n:${n}`}>
+              <button type="button" data-ke={s.nomor}>
+                <span class="mn-nama">
+                  <b>{s.nama}</b>
+                  <small>{s.peran}</small>
+                </span>
+                <span class="mn-lokasi">{s.lokasi}</span>
+                <span class="mn-waktu">
+                  <span class="mn-mulai">
+                    <i class="baca">Berangkat {panjang(s.mulai)}. </i>
+                    <span aria-hidden="true">{pendek(s.mulai)}</span>
+                  </span>
+                  <span class="mn-selesai">
+                    {s.selesai && <i class="baca">Tiba {panjang(s.selesai)}. </i>}
+                    <span aria-hidden="true">{s.selesai ? pendek(s.selesai) : 'Sekarang'}</span>
+                  </span>
+                </span>
+                <span class="mn-lama">{lama(s)}</span>
+                <span class="mn-ket">{s.selesai ? 'Sudah lewat' : 'Sedang berjalan'}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+)}

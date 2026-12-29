@@ -62,7 +62,7 @@ async function baca(): Promise<Isi> {
 
   const daftarStasiun = barisStasiun.map(({ urutan: _, tampil: __, ...s }) => ({
     ...s,
-    th: tahunAwal(s.tahun),
+    th: s.mulai.slice(0, 4) || tahunAwal(s.tahun),
     foto: fotoDi(s.id, 'produk'),
     kenangan: fotoDi(s.id, 'kenangan'),
   }));

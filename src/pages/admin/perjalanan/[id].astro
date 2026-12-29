@@ -6,6 +6,7 @@ import LarikFoto from '../../../components/admin/LarikFoto.astro';
 import PilihGambar from '../../../components/admin/PilihGambar.astro';
 import Saklar from '../../../components/admin/Saklar.astro';
 import Simpan from '../../../components/admin/Simpan.astro';
+import Waktu from '../../../components/admin/Waktu.astro';
 import Admin from '../../../layouts/Admin.astro';
 import { ORANG, SUASANA } from '../../../lib/db/skema.ts';
 import { satuStasiun } from '../../../lib/kelola.ts';
@@ -46,7 +47,7 @@ if (!baru && !s) return Astro.redirect('/admin/perjalanan');
       <h2>Papan nama</h2>
       <div class="papan" aria-hidden="true">
         <span data-cermin="label">Magang</span>
-        <span data-cermin="tahun">2025</span>
+        <span data-cermin="mulai.tahun">2025</span>
         <strong data-cermin="pendek">Nama stasiun</strong>
       </div>
       <div class="isi-bagian">
@@ -75,13 +76,12 @@ if (!baru && !s) return Astro.redirect('/admin/perjalanan');
           contoh="Magang, Kerja, Organisasi"
           lebar="separuh"
         />
-        <Kolom
-          nama="tahun"
-          label="Tahun"
-          nilai={s?.tahun}
-          maks={24}
-          contoh="2024 sampai 2025"
-          lebar="separuh"
+        <Waktu nama="mulai" label="Berangkat" nilai={s?.mulai ?? ''} petunjuk="Bulannya boleh kosong." />
+        <Waktu
+          nama="selesai"
+          label="Tiba"
+          nilai={s?.selesai ?? ''}
+          petunjuk="Kosongkan kalau masih berjalan."
         />
       </div>
       <PilihGambar
@@ -104,6 +104,14 @@ if (!baru && !s) return Astro.redirect('/admin/perjalanan');
           nilai={s?.nama}
           maks={90}
           contoh="Bengkel Koding, Teknik Informatika UDINUS"
+        />
+        <Kolom
+          nama="lokasi"
+          label="Lokasi"
+          nilai={s?.lokasi}
+          maks={30}
+          contoh="Surabaya"
+          petunjuk="Nama kotanya, atau tulis jarak jauh. Boleh kosong."
         />
         <Kolom nama="peran" label="Peran Anda" nilai={s?.peran} maks={90} contoh="Mobile Developer" />
         <Kolom nama="isi" label="Yang Anda kerjakan" nilai={s?.isi} maks={500} baris={4} />

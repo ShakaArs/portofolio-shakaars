@@ -1,5 +1,6 @@
 ---
 import Admin from '../../../layouts/Admin.astro';
+import { untukKalimat } from '../../../lib/jadwal.ts';
 import { daftarStasiun } from '../../../lib/kelola.ts';
 
 const stasiun = await daftarStasiun();
@@ -24,7 +25,7 @@ const hitung = (n: number, apa: string) => (n ? [`${n} ${apa}`] : []);
         <a href={`/admin/perjalanan/${s.id}`}>
           <b>{s.pendek}</b>
           <span>
-            {s.label}, {s.tahun}
+            {s.label}, {untukKalimat(s)}
           </span>
           <small>
             {[

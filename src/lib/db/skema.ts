@@ -34,6 +34,13 @@ export const stasiun = sqliteTable('stasiun', {
   pendek: text('pendek').notNull(),
   nama: text('nama').notNull(),
   label: text('label').notNull(),
+  /** "2025-01", atau "2025" kalau bulannya belum diisi */
+  mulai: text('mulai').notNull().default(''),
+  /** Kosong berarti masih berjalan */
+  selesai: text('selesai').notNull().default(''),
+  /** Kotanya, atau cara kerjanya kalau jarak jauh. Boleh kosong. */
+  lokasi: text('lokasi').notNull().default(''),
+  /** Jadwalnya dalam kalimat, disusun dari mulai dan selesai setiap kali disimpan */
   tahun: text('tahun').notNull(),
   kuliah: ya('kuliah', false),
   wisuda: ya('wisuda', false),

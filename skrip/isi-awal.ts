@@ -2,6 +2,7 @@
 import { count } from 'drizzle-orm';
 import { GERBONG, PROFIL, PROYEK, STASIUN, UCAPAN } from '../db/isi-awal.ts';
 import { db } from '../src/lib/db/klien.ts';
+import { untukKalimat } from '../src/lib/jadwal.ts';
 import { foto, keahlian, pengaturan, pengelola, proyek, stasiun } from '../src/lib/db/skema.ts';
 
 const jumlah = async (tabel: typeof pengaturan | typeof pengelola) =>
@@ -11,7 +12,11 @@ export const adaPengelola = async () => (await jumlah(pengelola)) > 0;
 
 export async function pasangIsiAwal() {
   if (await jumlah(pengaturan)) return;
-  const barisStasiun = STASIUN.map(({ foto: _, kenangan: __, ...s }, urutan) => ({ ...s, urutan }));
+  const barisStasiun = STASIUN.map(({ foto: _, kenangan: __, ...s }, urutan) => ({
+    ...s,
+    tahun: untukKalimat(s),
+    urutan,
+  }));
   const barisFoto = STASIUN.flatMap((s) => [
     ...s.foto.map((f, urutan) => ({ ...f, stasiunId: s.id, kelompok: 'produk' as const, urutan })),
     ...s.kenangan.map((f, urutan) => ({ ...f, stasiunId: s.id, kelompok: 'kenangan' as const, urutan })),

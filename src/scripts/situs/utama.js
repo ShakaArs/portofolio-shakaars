@@ -8,6 +8,7 @@ import './jam.js';
 import './bersama.js';
 import { kenangan } from './kenangan.js';
 import { rel, stasiun } from './stasiun.js';
+import './jadwal.js';
 import { zum } from './tumpukan.js';
 import { muatGambar } from './tiket.js';
 import './gerbong.js';

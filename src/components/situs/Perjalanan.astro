@@ -1,3 +1,12 @@
+---
+import type { Stasiun } from '../../lib/isi.ts';
+import Jadwal from './Jadwal.astro';
+interface Props {
+  stasiun: Stasiun[];
+}
+const { stasiun } = Astro.props;
+---
+
 <section id="rute" class="bagian">
   <div class="judul">
     <div>
@@ -43,10 +52,27 @@
     <div class="cerita" aria-live="polite">
       <p class="cap">
         <b id="st-label"></b>
-        <span id="st-tahun"></span>
       </p>
       <h3 id="st-nama"></h3>
       <p class="st-peran" id="st-peran"></p>
+      <dl class="st-jadwal">
+        <div>
+          <dt>Lokasi</dt>
+          <dd id="st-lokasi"></dd>
+        </div>
+        <div>
+          <dt>Berangkat</dt>
+          <dd id="st-mulai"></dd>
+        </div>
+        <div>
+          <dt>Tiba</dt>
+          <dd id="st-selesai"></dd>
+        </div>
+        <div>
+          <dt>Lama perjalanan</dt>
+          <dd id="st-lama"></dd>
+        </div>
+      </dl>
       <p id="st-isi"></p>
       <div id="st-proyek"></div>
       <div class="tautan st-taut" id="st-taut" hidden></div>
@@ -95,4 +121,5 @@
     </div>
     <div class="kn-dinding" id="kn-dinding"></div>
   </div>
+  <Jadwal stasiun={stasiun} />
 </section>

@@ -1,0 +1,43 @@
+---
+/* Bulan dan tahun. Tersimpan sebagai "2025-01", atau "2025" kalau bulannya kosong. */
+import { BULAN } from '../../lib/jadwal.ts';
+interface Props {
+  nama: string;
+  label: string;
+  nilai: string;
+  petunjuk: string;
+}
+const { nama, label, nilai, petunjuk } = Astro.props;
+const [tahun = '', bulan = ''] = nilai.split('-');
+---
+
+<div class="kolom separuh" role="group" aria-labelledby={`k-${nama}`} aria-describedby={`k-${nama}-p`}>
+  <span class="label" id={`k-${nama}`}>
+    {label}
+  </span>
+  <div class="waktu">
+    <select name={`${nama}.bulan`} aria-label={`Bulan ${label.toLowerCase()}`}>
+      <option value="">Bulan</option>
+      {BULAN.map((b, i) => {
+        const n = String(i + 1).padStart(2, '0');
+        return (
+          <option value={n} selected={n === bulan}>
+            {b}
+          </option>
+        );
+      })}
+    </select>
+    <input
+      name={`${nama}.tahun`}
+      value={tahun}
+      maxlength="4"
+      inputmode="numeric"
+      autocomplete="off"
+      placeholder="Tahun"
+      aria-label={`Tahun ${label.toLowerCase()}`}
+    />
+  </div>
+  <small class="petunjuk" id={`k-${nama}-p`}>
+    {petunjuk}
+  </small>
+</div>

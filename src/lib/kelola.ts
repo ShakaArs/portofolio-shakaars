@@ -5,6 +5,7 @@ import { db, type Transaksi } from './db/klien.ts';
 import { foto, keahlian, pengaturan, proyek, stasiun } from './db/skema.ts';
 import { isiBerubah } from './isi.ts';
 import { buangSisa } from './media.ts';
+import { untukKalimat } from './jadwal.ts';
 import type { IsianGerbong, IsianProfil, IsianProyek, IsianStasiun } from './sah.ts';
 import { siput } from './teks.ts';
 
@@ -50,7 +51,8 @@ export const daftarStasiun = () =>
       kode: stasiun.kode,
       pendek: stasiun.pendek,
       label: stasiun.label,
-      tahun: stasiun.tahun,
+      mulai: stasiun.mulai,
+      selesai: stasiun.selesai,
       tampil: stasiun.tampil,
       foto: sql<number>`(SELECT count(*) FROM foto WHERE stasiun_id = stasiun.id AND kelompok = 'produk')`,
       kenangan: sql<number>`(SELECT count(*) FROM foto WHERE stasiun_id = stasiun.id AND kelompok = 'kenangan')`,
@@ -70,8 +72,9 @@ export async function satuStasiun(id: string) {
   };
 }
 
-export const simpanStasiun = ({ id: idLama, foto: produk, kenangan, ...isi }: IsianStasiun) =>
+export const simpanStasiun = ({ id: idLama, foto: produk, kenangan, ...isian }: IsianStasiun) =>
   ubah(async (tx) => {
+    const isi = { ...isian, tahun: untukKalimat(isian) };
     const id = idLama ?? (await idBaru(tx, stasiun, isi.pendek));
     if (idLama) {
       const { rowsAffected } = await tx.update(stasiun).set(isi).where(eq(stasiun.id, id));

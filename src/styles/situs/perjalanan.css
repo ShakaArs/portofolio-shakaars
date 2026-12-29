@@ -181,6 +181,24 @@
   line-height: 1.55;
   color: var(--redup);
 }
+.st-jadwal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem 2.25rem;
+  margin: 0 0 1.125rem;
+  padding: 0.875rem 0;
+  border: solid var(--garis);
+  border-width: 0.0625rem 0;
+}
+.st-jadwal dt {
+  font-size: 0.9375rem;
+  color: var(--redup);
+}
+.st-jadwal dd {
+  margin: 0.1875rem 0 0;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
 .tumpuk-luar {
   flex: 1.1 1 27.5rem;
   min-width: 0;

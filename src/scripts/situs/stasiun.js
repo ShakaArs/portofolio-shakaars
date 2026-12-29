@@ -1,3 +1,4 @@
+import { lama as lamanya, panjang, untukKalimat, untukPapan } from '../../lib/jadwal.ts';
 import { $, aman, getar, ikon, jepit, lebar, teks, caraGulir } from './alat.js';
 import { PROYEK, STASIUN, UCAPAN, kini } from './isi.js';
 import { kenangan } from './kenangan.js';
@@ -35,7 +36,7 @@ async function papanNama(i) {
     H = (k.height = 444),
     F = 'px "Zalando Sans", system-ui, sans-serif',
     judul = s.pendek.toUpperCase(),
-    tahun = s.tahun.replace(' sampai ', '–');
+    tahun = untukPapan(s);
   c.fillStyle = '#252272';
   c.fillRect(0, 0, W, H);
   c.fillStyle = '#f06b24';
@@ -93,7 +94,7 @@ let putar = false,
 $('peta').style.setProperty('--n', STASIUN.length);
 $('titik').innerHTML = STASIUN.map(
   (s) =>
-    `<button type="button" aria-label="${aman(s.pendek)}, ${aman(s.tahun)}"><i>${ikon(s.kuliah ? 'toga' : 'koper')}</i><span class="panjang">${aman(s.pendek)}</span><span class="singkat">${aman(s.kode)}</span><small>${aman(s.th)}</small></button>`,
+    `<button type="button" aria-label="${aman(s.pendek)}, ${aman(untukKalimat(s))}"><i>${ikon(s.kuliah ? 'toga' : 'koper')}</i><span class="panjang">${aman(s.pendek)}</span><span class="singkat">${aman(s.kode)}</span><small>${aman(s.th)}</small></button>`,
 ).join('');
 const titik = [...$('titik').children];
 export const rel = AdeganStasiun($('adegan'), $('kanvas-rute'), STASIUN, papanNama, {
@@ -128,7 +129,12 @@ export function stasiun(i, awal) {
   $('st-mundur').disabled = !kini.st;
   $('st-maju').disabled = kini.st === STASIUN.length - 1;
   teks('st-label', s.label);
-  teks('st-tahun', s.tahun);
+  teks('st-lokasi', s.lokasi);
+  $('st-lokasi').parentElement.hidden = !s.lokasi;
+  teks('st-mulai', panjang(s.mulai));
+  teks('st-selesai', s.selesai ? panjang(s.selesai) : 'Masih berjalan');
+  teks('st-lama', lamanya(s));
+  $('st-lama').parentElement.hidden = !lamanya(s);
   teks('st-nama', s.nama);
   teks('st-peran', s.peran);
   teks('st-isi', s.isi);
