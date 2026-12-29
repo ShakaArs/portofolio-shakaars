@@ -573,6 +573,11 @@ const REKAN = {
     tanganA: 'dua',
     tanganB: o.swafoto ? 'buka' : 'dua',
     ...o,
+    // Bersorak dengan tangan di samping kepala, karena berdirinya rapat
+    riang: (t) => {
+      const g = 134 + 14 * sin(t * 6 + i);
+      return { a1: g, a2: 186, b1: g, b2: 186, y: lompat(t, 26, i * 0.9), sorak: 1 };
+    },
     sapa: i && i < 3 ? (t) => ({ b1: 28, b2: 156 + 17 * sin(t * 8.5 + i) }) : undefined,
     gerak: (t, n) => {
       const u = sisa(n, SIKLUS_REKAN),
@@ -940,7 +945,7 @@ export function Rombongan(nama, tekstur, petak) {
           fase !== 'bertemu'
             ? (p.o.sapa || sambut)(t, p.i)
             : n < 0 && nama !== 'wisuda'
-              ? girang(t, p.i)
+              ? (p.o.riang || girang)(t, p.i)
               : p.o.gerak(t, max(0, n), p.i);
         p.tuju = { ...DIAM, ...mau };
         for (let sisa = dt; sisa > 0; sisa -= 1 / 90) {
