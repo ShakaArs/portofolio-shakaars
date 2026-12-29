@@ -1,7 +1,7 @@
 /* Enam orang naik relnya masing-masing, singgah bersama di satu stasiun, lalu berpisah.
    Letaknya dihitung dari garis rel di Bersama.astro, jadi mengubah relnya cukup di sana. */
 import { $, dekat, diam, hp, jepit } from './alat.js';
-import { kepala, sorak } from './mesin/orang-gambar.js';
+import { muka, mulut } from './mesin/orang-gambar.js';
 import { mukaShaka } from './mesin/tokoh.js';
 
 const ORANG = [
@@ -116,7 +116,7 @@ if (el) {
     wadah.forEach((w, o) => {
       const p = ORANG[o];
       w.innerHTML = p
-        ? `<svg viewBox="-82 -92 164 168">${kepala(p)}<g class="bs-sorak">${sorak(p).svg}</g></svg>`
+        ? `<svg viewBox="-82 -92 164 168">${muka(p)}<g class="bs-sorak">${mulut()}</g></svg>`
         : `<svg class="tk" viewBox="-150 -238 300 366">${mukaShaka()}</svg>`;
     });
     ukur();
