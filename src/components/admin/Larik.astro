@@ -1,0 +1,84 @@
+---
+/* Daftar baris yang bisa ditambah, dihapus, dan diurutkan. Isi barisnya mengikuti `kolom`. */
+import AlatBaris from './AlatBaris.astro';
+
+interface Props {
+  nama: string;
+  apa: string;
+  tambah: string;
+  maks: number;
+  kolom: { isi: string; label: string; contoh?: string; baris?: number; maks: number }[];
+  baris: Record<string, string>[];
+}
+const { nama, apa, tambah, maks, kolom, baris } = Astro.props;
+const kosong = Object.fromEntries(kolom.map((k) => [k.isi, '']));
+---
+
+<div class="larik" data-larik={nama} data-maks={maks}>
+  <template>
+    {[kosong].map((b) => (
+      <div class="baris" data-baris>
+        <div class:list={['isian', { tegak: kolom.some((k) => k.baris) }]}>
+          {kolom.map((k) => (
+            <label>
+              <span>{k.label}</span>
+              {k.baris ? (
+                <textarea
+                  data-isi={k.isi}
+                  rows={k.baris}
+                  maxlength={k.maks}
+                  placeholder={k.contoh}
+                  set:text={b[k.isi]}
+                />
+              ) : (
+                <input
+                  data-isi={k.isi}
+                  maxlength={k.maks}
+                  placeholder={k.contoh}
+                  value={b[k.isi]}
+                  autocomplete="off"
+                />
+              )}
+            </label>
+          ))}
+        </div>
+        <AlatBaris apa={apa} />
+      </div>
+    ))}
+  </template>
+  {baris.map((b) => (
+    <div class="baris" data-baris>
+      <div class:list={['isian', { tegak: kolom.some((k) => k.baris) }]}>
+        {kolom.map((k) => (
+          <label>
+            <span>{k.label}</span>
+            {k.baris ? (
+              <textarea
+                data-isi={k.isi}
+                rows={k.baris}
+                maxlength={k.maks}
+                placeholder={k.contoh}
+                set:text={b[k.isi]}
+              />
+            ) : (
+              <input
+                data-isi={k.isi}
+                maxlength={k.maks}
+                placeholder={k.contoh}
+                value={b[k.isi]}
+                autocomplete="off"
+              />
+            )}
+          </label>
+        ))}
+      </div>
+      <AlatBaris apa={apa} />
+    </div>
+  ))}
+  <button type="button" class="tambah" data-tambah>
+    <svg class="ik kc">
+      <use href="#i-tambah"></use>
+    </svg>
+    {tambah}
+  </button>
+</div>

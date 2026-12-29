@@ -1,0 +1,23 @@
+---
+import type { Foto } from '../../lib/isi.ts';
+import AlatBaris from './AlatBaris.astro';
+
+const { foto, contoh } = Astro.props as { foto: Foto; contoh: string };
+---
+
+<div class:list={['baris', 'foto', { video: foto.video }]} data-baris>
+  <img src={foto.kecil || undefined} alt="" width="150" height="100" loading="lazy" />
+  <input type="hidden" data-isi="besar" value={foto.besar} />
+  <input type="hidden" data-isi="kecil" value={foto.kecil} />
+  <div class="isian tegak">
+    <label>
+      <span>Keterangan</span>
+      <input data-isi="ket" maxlength="140" value={foto.ket} placeholder={contoh} autocomplete="off" />
+    </label>
+    <label class="alamat-video">
+      <span>Alamat video</span>
+      <input data-isi="video" type="url" maxlength="500" value={foto.video} autocomplete="off" />
+    </label>
+  </div>
+  <AlatBaris apa="foto" />
+</div>

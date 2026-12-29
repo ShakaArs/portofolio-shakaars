@@ -1,0 +1,168 @@
+/* Tokoh PPKA */
+.tk {
+  position: relative;
+  aspect-ratio: 440/562;
+}
+.tk > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.tk-pejam,
+.tk-belalak,
+.tk-kaget,
+.tk-tiup,
+.tk-b,
+.tk-p,
+.tk-t,
+.tk-bunyi,
+.tk-f > .tk-kiri {
+  display: none;
+}
+.tk-kedip .tk-buka,
+.tk-terbuka .tk-kiri .tk-a,
+.tk-bertongkat .tk-kanan .tk-a,
+.tk-depan .tk-l .tk-kiri .tk-tangan {
+  display: none;
+}
+.tk-kedip .tk-pejam,
+.tk-terbuka .tk-kiri .tk-b,
+.tk-bertongkat .tk-t,
+.tk-berpeluit .tk-p,
+.tk-depan .tk-f > .tk-kiri {
+  display: inline;
+}
+.tk[data-pose='kaget'] :is(.tk-buka, .tk-pejam, .tk-senyum),
+.tk-berpeluit .tk-senyum {
+  display: none;
+}
+.tk[data-pose='kaget'] :is(.tk-belalak, .tk-kaget),
+.tk-berpeluit .tk-tiup,
+.tk-berpeluit:is([data-pose='peluit'], [data-pose='awas']) .tk-bunyi {
+  display: inline;
+}
+.tk:not(.tk-wisuda) :is(.tk-toga, .tk-gaun),
+.tk-wisuda :is(.tk-ppka, .tk-seragam) {
+  display: none;
+}
+.tk-wisuda .tk-baju {
+  fill: #1d1d25;
+  stroke: #0a0a0e;
+}
+.tk-alis {
+  transition: transform 0.2s ease-out;
+}
+.tk[data-pose='kaget'] .tk-alis {
+  transform: translateY(-0.625rem);
+}
+.tk[data-pose='peluit'] .tk-alis {
+  transform: translateY(-0.25rem);
+}
+.tk-bunyi path {
+  animation: bunyi 0.9s linear infinite;
+}
+.tk-bunyi path:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.tk-bunyi path:nth-child(3) {
+  animation-delay: 0.2s;
+}
+@keyframes bunyi {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  45% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Tempatnya: di kartu pembuka, lalu di pojok layar saat halaman digulir */
+.peron {
+  position: absolute;
+  right: 1.625rem;
+  bottom: 0;
+  width: 14.75rem;
+  aspect-ratio: 440/562;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pojok {
+  position: fixed;
+  right: max(0.75rem, calc((100vw - 70rem) / 4 - 4.125rem));
+  bottom: 0;
+  z-index: 15;
+  width: 8.25rem;
+  aspect-ratio: 440/562;
+  pointer-events: none;
+}
+.pemandu {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, 108%, 0);
+  visibility: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.5, 0, 0.8, 0.4),
+    visibility 0s 0.3s;
+}
+.pemandu.naik {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.ucap {
+  position: absolute;
+  z-index: 1;
+  right: 80%;
+  bottom: 76%;
+  margin: 0;
+  white-space: nowrap;
+  padding: 0.625rem 0.9375rem;
+  border-radius: 1.125rem 1.125rem 0.25rem 1.125rem;
+  background: var(--biru);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0;
+  transform: scale(0.7);
+  transform-origin: 100% 100%;
+  transition:
+    opacity 0.16s,
+    transform 0.16s;
+}
+.ucap.bicara {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s,
+    transform 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.malam .ucap {
+  background: #fff;
+  color: var(--biru);
+}
+.ucap.merah,
+.malam .ucap.merah {
+  background: #c4161d;
+  color: #fff;
+}
+.pojok .ucap {
+  right: 0.25rem;
+  bottom: 112%;
+  font-size: 0.875rem;
+}
+.peron .tk {
+  transition: filter 0.8s;
+}
+.malam .tk {
+  filter: brightness(0.82) saturate(0.92);
+}

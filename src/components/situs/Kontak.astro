@@ -1,0 +1,69 @@
+---
+import type { Profil } from '../../lib/pengaturan.ts';
+
+interface Props {
+  profil: Profil;
+}
+const { profil } = Astro.props;
+---
+
+<section id="kontak" class="bagian">
+  <div class="pesan">
+    <form id="form">
+      <h2>Kereta berikutnya berangkat bersama Anda</h2>
+      <label>
+        Nama
+        <input id="nama" type="text" maxlength="28" autocomplete="name" />
+      </label>
+      <label>
+        Pesan<textarea id="pesan" maxlength="150"></textarea>
+      </label>
+      <div class="tombol">
+        <button class="pil jingga" type="submit" id="cetak">
+          Cetak tiket
+        </button>
+        <a class="pil" id="kirim" href={`mailto:${profil.email}`} hidden>
+          Kirim lewat email
+          <svg class="ik kc">
+            <use href="#i-luar" />
+          </svg>
+        </a>
+      </div>
+    </form>
+    <div class="mesin">
+      <div class="mulut" aria-hidden="true"></div>
+      <div class="celah">
+        <div class="kertas" id="kertas">
+          <i class="pita"></i>
+          <div class="kop">
+            <span>Tiket pesan</span>
+            <em>Tujuan: {profil.nama.split(' ')[0]}</em>
+          </div>
+          <div class="tulis">
+            <p id="k-pesan">Pesan Anda tercetak di sini.</p>
+            <div class="penumpang">
+              <div>
+                <span>Penumpang</span>
+                <b id="k-nama">Nama Anda</b>
+              </div>
+              <svg class="krt" aria-hidden="true">
+                <use href="#i-kereta" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div>
+      <a href={`mailto:${profil.email}`}>{profil.email}</a>
+      <span>
+        {profil.tautan.map((t) => (
+          <a href={t.url}>{t.teks}</a>
+        ))}
+      </span>
+    </div>
+    <p>{profil.kaki}</p>
+  </footer>
+</section>

@@ -1,0 +1,92 @@
+<section id="rute" class="bagian">
+  <div class="judul">
+    <div>
+      <h2>Perjalanan kerja dan kuliah</h2>
+      <p>
+        <span class="luas">Pilih stasiunnya, keretanya datang menjemput.</span>
+        <span class="hp">Geser gambarnya untuk ke stasiun berikutnya.</span>
+      </p>
+    </div>
+    <div class="tombol">
+      <button class="pil garis" type="button" id="st-putar" aria-pressed="false">
+        <svg class="ik kc">
+          <use href="#i-putar" />
+        </svg>
+        <span>Putar perjalanan</span>
+      </button>
+      <button class="bulat" type="button" id="st-mundur" aria-label="Stasiun sebelumnya">
+        <svg class="ik">
+          <use href="#i-kiri" />
+        </svg>
+      </button>
+      <button class="bulat" type="button" id="st-maju" aria-label="Stasiun berikutnya">
+        <svg class="ik">
+          <use href="#i-kanan" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="peta" id="peta">
+    <div class="peta-kereta">
+      <img src="/img/kecil.webp" alt="" width="390" height="113" />
+    </div>
+    <div class="peta-rel" aria-hidden="true">
+      <i></i>
+    </div>
+    <div class="peta-titik" id="titik"></div>
+  </div>
+  <div class="adegan" id="adegan" role="img" aria-label="Kereta datang dari tikungan lalu berhenti di peron">
+    <canvas id="kanvas-rute"></canvas>
+  </div>
+  <div class="singgah">
+    <div class="cerita" aria-live="polite">
+      <p class="cap">
+        <b id="st-label"></b>
+        <span id="st-tahun"></span>
+      </p>
+      <h3 id="st-nama"></h3>
+      <p class="st-peran" id="st-peran"></p>
+      <p id="st-isi"></p>
+      <div id="st-proyek"></div>
+    </div>
+    <div class="tumpuk-luar">
+      <div class="tumpuk" id="tumpuk" role="group" aria-label="Tumpukan foto"></div>
+      <div class="tumpuk-kaki">
+        <p id="foto-ket" aria-live="polite"></p>
+        <button class="bulat" type="button" id="foto-mundur" aria-label="Foto sebelumnya">
+          <svg class="ik">
+            <use href="#i-kiri" />
+          </svg>
+        </button>
+        <button class="bulat" type="button" id="foto-maju" aria-label="Foto berikutnya">
+          <svg class="ik">
+            <use href="#i-kanan" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="kenangan" id="kenangan" role="group" aria-labelledby="kn-judul" hidden>
+    <div class="kn-sorot">
+      <i aria-hidden="true"></i>
+      <button type="button" id="kn-besar">
+        <img alt="" width="1200" height="800" decoding="async" draggable="false" />
+      </button>
+      <a id="kn-video" target="_blank" rel="noopener" hidden>
+        <img alt="" width="1280" height="720" decoding="async" draggable="false" />
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M8.500 5.500v13l10.500-6.500z" />
+          </svg>
+          Tonton
+        </span>
+      </a>
+    </div>
+    <div class="kn-sisi">
+      <h3 id="kn-judul"></h3>
+      <p id="kn-ket"></p>
+      <div class="kn-dinding" id="kn-dinding"></div>
+      <div class="kn-taut" id="kn-taut"></div>
+    </div>
+  </div>
+</section>

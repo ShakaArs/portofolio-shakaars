@@ -1,0 +1,81 @@
+---
+import type { Isi } from '../../lib/isi.ts';
+
+interface Props {
+  isi: Isi;
+}
+const { profil, stasiun } = Astro.props.isi;
+const [depan, ...belakang] = profil.nama.split(' ');
+const pertama = stasiun[0];
+---
+
+<section id="pembuka" aria-label="Pembuka">
+  <div class="kartu" id="kartu">
+    <canvas
+      id="kanvas"
+      role="img"
+      aria-label="Lokomotif CC 206 menarik kereta panoramic, kereta stainless steel, dan kereta wisata berbalkon melewati sawah dan gunung"
+    ></canvas>
+    <div class="sorot" id="sorot" aria-hidden="true">
+      <i class="sinar"></i>
+      <i class="bohlam"></i>
+    </div>
+    <div class="kepala">
+      <h1>
+        {depan} <br class="hp" />
+        {belakang.join(' ')}
+      </h1>
+      <p>{profil.sebutan}</p>
+    </div>
+    <div class="peron" id="peron" role="img" aria-label={`Karikatur ${depan} berseragam petugas PPKA`}>
+      <div class="pemandu" id="pemandu">
+        <p class="ucap" id="ucap"></p>
+        <div class="tk" id="tokoh"></div>
+      </div>
+    </div>
+  </div>
+  <div class="kendali">
+    <label class="tuas" id="tuas">
+      <span class="baris">
+        <b>Tuas masinis, geser untuk jalan</b>
+        <span id="tuas-teks">Posisi 2</span>
+      </span>
+      <span class="lintasan">
+        <input id="tuas-nilai" type="range" min="0" max="8" step="1" value="2" aria-label="Tuas masinis" />
+        <i class="dasar"></i>
+        <i class="terisi"></i>
+        <i class="geser">
+          <i class="gagang"></i>
+        </i>
+      </span>
+    </label>
+    <div class="laju">
+      <div class="angka">
+        <span id="kmj">0</span>
+        <small>km/jam</small>
+      </div>
+      <div class="menuju">
+        Menuju{' '}
+        <span id="menuju">
+          {pertama.pendek}, {pertama.th}
+        </span>
+      </div>
+    </div>
+    <div class="tombol">
+      <button class="pil garis" type="button" id="klakson">
+        <svg class="ik">
+          <use href="#i-klakson" />
+        </svg>
+        <span>Klakson</span>
+      </button>
+      <button class="pil garis" type="button" id="lampu" aria-pressed="false">
+        <svg class="ik">
+          <use href="#i-lampu" />
+        </svg>
+        <span>Nyalakan lampu</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<p class="kata">{profil.kalimat}</p>

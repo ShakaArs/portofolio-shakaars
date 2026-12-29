@@ -1,0 +1,101 @@
+/* Foto diperbesar */
+
+.zum {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #14122f;
+  color: #fff;
+  overscroll-behavior: contain;
+}
+.zum[open] {
+  display: flex;
+  flex-direction: column;
+  animation: zum 0.22s ease-out;
+}
+@keyframes zum {
+  from {
+    background-color: rgba(20, 18, 47, 0);
+  }
+}
+.zum-atas {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  padding-top: calc(0.75rem + env(safe-area-inset-top));
+  background: #14122f;
+}
+.zum-atas p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.zum-atas b {
+  display: block;
+  font-weight: 600;
+}
+.zum-atas span {
+  color: #b9b7dc;
+  font-size: 0.9375rem;
+}
+.zum .bulat {
+  flex: none;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: #211e4c;
+  color: #fff;
+}
+.zum-panggung {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 0 env(safe-area-inset-bottom);
+  overflow: hidden;
+  touch-action: none;
+  outline: 0;
+  border-radius: 0;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zum-panggung.besar {
+  cursor: grab;
+}
+.zum-panggung img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+.zum-panggung img.halus {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.zum-sisi {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  top: 50%;
+  margin-top: -1.5rem;
+}
+.zum-sisi.kanan {
+  left: auto;
+  right: 1rem;
+}
+.terkunci {
+  overflow: hidden;
+}

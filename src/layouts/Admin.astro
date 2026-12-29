@@ -1,0 +1,105 @@
+---
+/* Kerangka semua halaman admin. `formulir` dipakai halaman yang punya tombol Simpan di bawah. */
+import '../styles/situs/dasar.css';
+import '../styles/admin.css';
+import Ikon from '../components/situs/Ikon.astro';
+
+interface Props {
+  judul: string;
+  kembali?: { teks: string; url: string };
+  formulir?: boolean;
+}
+const { judul, kembali, formulir } = Astro.props;
+const MENU = [
+  { teks: 'Ringkasan', url: '/admin', ikon: 'rumah' },
+  { teks: 'Perjalanan', url: '/admin/perjalanan', ikon: 'stasiun' },
+  { teks: 'Proyek', url: '/admin/proyek', ikon: 'tiket' },
+  { teks: 'Keahlian', url: '/admin/keahlian', ikon: 'gerbong' },
+  { teks: 'Profil', url: '/admin/profil', ikon: 'orang' },
+];
+const jalur = Astro.url.pathname.replace(/\/$/, '');
+const di = (url: string) => (url === '/admin' ? jalur === url : jalur.startsWith(url));
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>{judul}, admin portofolio</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/ikon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/font/zalando-sans.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class:list={['admin', { formulir }]}>
+    <Ikon />
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-orang" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"></path>
+      </symbol>
+      <symbol id="i-kunci" viewBox="0 0 24 24">
+        <rect x="5" y="10.500" width="14" height="10" rx="2"></rect>
+        <path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"></path>
+      </symbol>
+      <symbol id="i-buang" viewBox="0 0 24 24">
+        <path d="M4.500 6.500h15M9.500 6.500v-2h5v2M6.500 6.500l1 13.500h9l1-13.500M10 10.500v6M14 10.500v6"></path>
+      </symbol>
+      <symbol id="i-gambar" viewBox="0 0 24 24">
+        <rect x="3.500" y="5" width="17" height="14" rx="2"></rect>
+        <path d="M4 16.500l5-4.500 4 3.500 2.500-2 4.500 3.500"></path>
+        <circle cx="15.500" cy="9.500" r="1.300"></circle>
+      </symbol>
+    </svg>
+    <aside class="samping">
+      <a class="merek" href="/admin">
+        Admin<span>&nbsp;portofolio</span>
+      </a>
+      <nav aria-label="Menu admin">
+        {MENU.map((m) => (
+          <a href={m.url} aria-current={di(m.url) ? 'page' : undefined}>
+            <svg class="ik" aria-hidden="true">
+              <use href={`#i-${m.ikon}`} />
+            </svg>
+            {m.teks}
+          </a>
+        ))}
+      </nav>
+      <div class="kaki">
+        <a href="/" target="_blank">
+          <svg class="ik" aria-hidden="true">
+            <use href="#i-luar"></use>
+          </svg>
+          Lihat website
+        </a>
+        <a href="/admin/akun" aria-current={di('/admin/akun') ? 'page' : undefined}>
+          <svg class="ik" aria-hidden="true">
+            <use href="#i-kunci"></use>
+          </svg>
+          Akun
+        </a>
+      </div>
+    </aside>
+    <main class="ruang">
+      <header class="kepala">
+        {kembali && (
+          <a class="kembali" href={kembali.url}>
+            <svg class="ik kc" aria-hidden="true">
+              <use href="#i-kiri" />
+            </svg>
+            {kembali.teks}
+          </a>
+        )}
+        <div>
+          <h1>{judul}</h1>
+          <slot name="kanan" />
+        </div>
+      </header>
+      <noscript>
+        <p class="kabar salah">Halaman admin butuh JavaScript. Nyalakan dulu di browser Anda.</p>
+      </noscript>
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { daftarStasiun } from '../../../lib/kelola.ts';
+
+const stasiun = await daftarStasiun();
+const hitung = (n: number, apa: string) => (n ? [`${n} ${apa}`] : []);
+---
+
+<Admin judul="Perjalanan">
+  <a slot="kanan" class="pil jingga" href="/admin/perjalanan/baru">
+    <svg class="ik kc" aria-hidden="true">
+      <use href="#i-tambah"></use>
+    </svg>
+    Tambah stasiun
+  </a>
+  <p class="antar">
+    Satu stasiun untuk satu tempat kerja, magang, organisasi, atau kuliah. Kereta singgah sesuai urutan ini.
+  </p>
+  <p class="kabar" role="status" data-kabar-daftar></p>
+  <ol class="daftar rel" data-daftar="stasiun">
+    {stasiun.map((s) => (
+      <li data-id={s.id} class:list={{ sembunyi: !s.tampil }}>
+        <span class="kode">{s.kode}</span>
+        <a href={`/admin/perjalanan/${s.id}`}>
+          <b>{s.pendek}</b>
+          <span>
+            {s.label}, {s.tahun}
+          </span>
+          <small>
+            {[
+              ...hitung(s.proyek, 'proyek'),
+              ...hitung(s.foto, 'foto produk'),
+              ...hitung(s.kenangan, 'kenangan'),
+            ].join(', ') || 'Belum ada foto dan proyek'}
+          </small>
+        </a>
+        <label class="saklar kecil">
+          <input type="checkbox" role="switch" checked={s.tampil} aria-label={`Tampilkan ${s.pendek}`} />
+          <i aria-hidden="true" />
+        </label>
+        <div class="alat">
+          <button type="button" class="kotak" data-naik aria-label={`Naikkan ${s.pendek}`}>
+            <svg class="ik naik">
+              <use href="#i-kanan" />
+            </svg>
+          </button>
+          <button type="button" class="kotak" data-turun aria-label={`Turunkan ${s.pendek}`}>
+            <svg class="ik turun">
+              <use href="#i-kanan" />
+            </svg>
+          </button>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Admin>
+<script>
+  import '../../../scripts/admin/utama.ts';
+</script>

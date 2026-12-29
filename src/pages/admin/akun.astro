@@ -1,0 +1,58 @@
+---
+import Kolom from '../../components/admin/Kolom.astro';
+import Admin from '../../layouts/Admin.astro';
+import { SANDI_MINIMAL } from '../../lib/sandi.ts';
+
+const { pengelola } = Astro.locals;
+---
+
+<Admin judul="Akun">
+  <section class="bagian">
+    <h2>{pengelola!.nama}</h2>
+    <p>Setelah keluar, Anda perlu memasukkan kata sandi lagi di perangkat ini.</p>
+    <button type="button" class="tambah" data-keluar>
+      Keluar
+    </button>
+  </section>
+  <form
+    class="bagian"
+    data-aksi="gantiSandi"
+    data-jadi="Kata sandi sudah diganti. Perangkat lain sudah dikeluarkan."
+    data-kosongkan
+    novalidate
+  >
+    <h2>Ganti kata sandi</h2>
+    <input type="text" autocomplete="username" value={pengelola!.nama} hidden readonly />
+    <div class="isi-bagian sempit">
+      <Kolom
+        nama="lama"
+        label="Kata sandi sekarang"
+        jenis="password"
+        lengkapi="current-password"
+        maks={200}
+      />
+      <Kolom
+        nama="baru"
+        label="Kata sandi baru"
+        jenis="password"
+        lengkapi="new-password"
+        maks={200}
+        petunjuk={`Minimal ${SANDI_MINIMAL} karakter.`}
+      />
+      <Kolom
+        nama="ulang"
+        label="Ulangi kata sandi baru"
+        jenis="password"
+        lengkapi="new-password"
+        maks={200}
+      />
+    </div>
+    <button class="pil jingga" type="submit">
+      Ganti kata sandi
+    </button>
+    <p role="status" data-kabar-form></p>
+  </form>
+</Admin>
+<script>
+  import '../../scripts/admin/utama.ts';
+</script>

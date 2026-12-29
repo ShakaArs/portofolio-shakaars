@@ -1,0 +1,37 @@
+---
+/* Satu gambar yang bisa diganti. Pratinjaunya memakai potongan yang sama dengan di website. */
+interface Props {
+  nama: string;
+  label: string;
+  nilai: string;
+  petunjuk: string;
+  rasio: string;
+  bolehKosong?: boolean;
+}
+const { nama, label, nilai, petunjuk, rasio, bolehKosong } = Astro.props;
+---
+
+<div class="kolom gambar" data-gambar>
+  <span class="label">{label}</span>
+  <div class="bingkai" style={`aspect-ratio:${rasio}`}>
+    <img src={nilai || undefined} alt="" hidden={!nilai} />
+    <p>Belum ada gambar</p>
+  </div>
+  <input type="hidden" name={nama} value={nilai} />
+  <div class="tombol-gambar">
+    <label class="tambah">
+      <svg class="ik kc">
+        <use href="#i-gambar"></use>
+      </svg>
+      <span data-teks>{nilai ? 'Ganti gambar' : 'Pilih gambar'}</span>
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-berkas />
+    </label>
+    {bolehKosong && (
+      <button type="button" class="tambah" data-kosongkan hidden={!nilai}>
+        Lepas gambar
+      </button>
+    )}
+  </div>
+  <small class="petunjuk">{petunjuk}</small>
+  <p class="kabar" role="status" data-kabar></p>
+</div>

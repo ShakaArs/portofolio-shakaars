@@ -1,0 +1,54 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { daftarProyek } from '../../../lib/kelola.ts';
+
+const proyek = await daftarProyek();
+---
+
+<Admin judul="Proyek">
+  <a slot="kanan" class="pil jingga" href="/admin/proyek/baru">
+    <svg class="ik kc" aria-hidden="true">
+      <use href="#i-tambah"></use>
+    </svg>
+    Tambah proyek
+  </a>
+  <p class="antar">Satu proyek untuk satu tiket. Yang paling atas langsung terbuka di website.</p>
+  <p class="kabar" role="status" data-kabar-daftar></p>
+  <ol class="daftar" data-daftar="proyek">
+    {proyek.map((p) => (
+      <li data-id={p.id} class:list={{ sembunyi: !p.tampil }}>
+        <img src={p.gambar} alt="" width="130" height="54" loading="lazy" />
+        <a href={`/admin/proyek/${p.id}`}>
+          <b>{p.nama}</b>
+          <span>
+            {p.jenis}, {p.tahun}, {p.stasiun}
+          </span>
+          {!p.stasiunTampil ? (
+            <small>Ikut tersembunyi karena stasiunnya disembunyikan</small>
+          ) : (
+            p.cerita && <small>Punya halaman cerita</small>
+          )}
+        </a>
+        <label class="saklar kecil">
+          <input type="checkbox" role="switch" checked={p.tampil} aria-label={`Tampilkan ${p.nama}`} />
+          <i aria-hidden="true" />
+        </label>
+        <div class="alat">
+          <button type="button" class="kotak" data-naik aria-label={`Naikkan ${p.nama}`}>
+            <svg class="ik naik">
+              <use href="#i-kanan" />
+            </svg>
+          </button>
+          <button type="button" class="kotak" data-turun aria-label={`Turunkan ${p.nama}`}>
+            <svg class="ik turun">
+              <use href="#i-kanan" />
+            </svg>
+          </button>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Admin>
+<script>
+  import '../../../scripts/admin/utama.ts';
+</script>

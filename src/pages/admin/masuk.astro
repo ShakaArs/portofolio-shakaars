@@ -1,0 +1,36 @@
+---
+import '../../styles/situs/dasar.css';
+import '../../styles/admin.css';
+import Kolom from '../../components/admin/Kolom.astro';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Masuk ke admin portofolio</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/ikon.svg" type="image/svg+xml" />
+  </head>
+  <body class="masuk">
+    <main>
+      <form data-aksi="masuk" data-lanjut="/admin" data-proses="Memeriksa">
+        <h1>Masuk ke admin</h1>
+        <Kolom nama="nama" label="Nama pengguna" lengkapi="username" maks={60} />
+        <Kolom nama="sandi" label="Kata sandi" jenis="password" lengkapi="current-password" maks={200} />
+        <button class="pil jingga" type="submit">
+          Masuk
+        </button>
+        <p role="status" data-kabar-form></p>
+        <noscript>
+          <p class="salah">Halaman ini butuh JavaScript.</p>
+        </noscript>
+      </form>
+      <a href="/">Kembali ke website</a>
+    </main>
+    <script>
+      import '../../scripts/admin/utama.ts';
+    </script>
+  </body>
+</html>

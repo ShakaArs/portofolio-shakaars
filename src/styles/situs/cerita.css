@@ -1,0 +1,158 @@
+/* Halaman cerita SIRESMA */
+.pas-kanan .hp,
+.dok {
+  display: none;
+}
+.kisah {
+  gap: 4rem;
+  padding-bottom: 5.5rem;
+}
+.kembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.kisah-atas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.875rem 3rem;
+  margin-top: 0.875rem;
+}
+.kisah-atas h1 {
+  font-size: clamp(3.5rem, 8.4vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.kisah-atas p {
+  margin: 0;
+  max-width: 25rem;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  color: var(--redup);
+}
+.besar {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2rem;
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+.pas {
+  display: flex;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: var(--abu);
+}
+.pas-kiri {
+  flex: 1;
+  min-width: 0;
+}
+.pas-isi {
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+  padding: 1.625rem 1.5rem 1.75rem;
+}
+.pas dl {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem 1.75rem;
+}
+.pas dd {
+  font-size: 1.0625rem;
+}
+.pas-kanan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 2rem;
+  border-left: 0.125rem dashed #b9b7d3;
+}
+.pas-kanan .lubang {
+  left: -0.8125rem;
+}
+.pas-kanan .lubang + .lubang {
+  top: auto;
+  right: auto;
+  bottom: -0.75rem;
+}
+.pas-kanan svg {
+  flex: none;
+  display: block;
+  width: 9.25rem;
+  height: 9.25rem;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+.pas-kanan b {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.bab {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.bab section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 3rem;
+}
+.bab h2 {
+  flex: 1 1 16.25rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.bab p {
+  flex: 2.4 1 28.75rem;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #3f3d70;
+}
+.lanjut {
+  position: relative;
+  display: block;
+  height: 23.75rem;
+  border-radius: 2rem;
+  overflow: hidden;
+  text-decoration: none;
+}
+.lanjut img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 60%;
+}
+.lanjut span {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 1rem 1.375rem;
+  border-radius: 1.125rem;
+  background: #fff;
+  color: var(--biru);
+}
+.lanjut small {
+  display: block;
+  font-size: 1rem;
+  color: var(--redup);
+}
+.lanjut b {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}

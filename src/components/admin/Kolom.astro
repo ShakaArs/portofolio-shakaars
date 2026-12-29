@@ -1,0 +1,55 @@
+---
+/* Satu kolom isian: label, kotak isian, petunjuk, dan tempat pesan salah. */
+interface Props {
+  nama: string;
+  label: string;
+  nilai?: string | number;
+  jenis?: 'text' | 'email' | 'password' | 'number' | 'url';
+  baris?: number;
+  maks?: number;
+  petunjuk?: string;
+  contoh?: string;
+  lengkapi?: string;
+  lebar?: 'penuh' | 'separuh';
+}
+const {
+  nama,
+  label,
+  nilai = '',
+  jenis = 'text',
+  baris,
+  maks,
+  petunjuk,
+  contoh,
+  lengkapi = 'off',
+  lebar = 'penuh',
+} = Astro.props;
+const id = 'k-' + nama.replaceAll('.', '-');
+const umum = {
+  id,
+  name: nama,
+  maxlength: maks,
+  placeholder: contoh,
+  'aria-describedby': petunjuk ? id + '-p' : undefined,
+};
+---
+
+<div class:list={['kolom', lebar]}>
+  <label for={id}>{label}</label>
+  {baris ? (
+    <textarea {...umum} rows={baris} set:text={String(nilai)} />
+  ) : (
+    <input
+      {...umum}
+      type={jenis}
+      value={nilai}
+      autocomplete={lengkapi}
+      inputmode={jenis === 'number' ? 'numeric' : undefined}
+    />
+  )}
+  {petunjuk && (
+    <small class="petunjuk" id={id + '-p'}>
+      {petunjuk}
+    </small>
+  )}
+</div>

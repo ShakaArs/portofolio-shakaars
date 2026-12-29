@@ -1,0 +1,69 @@
+---
+import Kolom from '../../components/admin/Kolom.astro';
+import Larik from '../../components/admin/Larik.astro';
+import Simpan from '../../components/admin/Simpan.astro';
+import Admin from '../../layouts/Admin.astro';
+import { ambilPengaturan } from '../../lib/isi.ts';
+import { LABEL_UCAPAN, type Ucapan } from '../../lib/pengaturan.ts';
+
+const { profil, ucapan } = await ambilPengaturan();
+const daftarUcapan = Object.entries(LABEL_UCAPAN) as [keyof Ucapan, string][];
+---
+
+<Admin judul="Profil" formulir>
+  <form data-aksi="simpanProfil" data-jaga novalidate>
+    <section class="bagian">
+      <h2>Pembuka</h2>
+      <div class="isi-bagian">
+        <Kolom nama="nama" label="Nama" nilai={profil.nama} maks={40} lebar="separuh" />
+        <Kolom nama="sebutan" label="Pekerjaan" nilai={profil.sebutan} maks={60} lebar="separuh" />
+        <Kolom nama="kalimat" label="Kalimat perkenalan" nilai={profil.kalimat} maks={240} baris={3} />
+      </div>
+    </section>
+    <section class="bagian">
+      <h2>Kontak</h2>
+      <div class="isi-bagian">
+        <Kolom
+          nama="email"
+          label="Email"
+          jenis="email"
+          nilai={profil.email}
+          maks={120}
+          petunjuk="Pesan dari pengunjung dikirim ke alamat ini."
+        />
+      </div>
+      <h3>Tautan lain</h3>
+      <Larik
+        nama="tautan"
+        apa="tautan"
+        tambah="Tambah tautan"
+        maks={6}
+        kolom={[
+          { isi: 'teks', label: 'Tulisan', contoh: 'LinkedIn', maks: 40 },
+          { isi: 'url', label: 'Alamat', contoh: 'https://', maks: 500 },
+        ]}
+        baris={profil.tautan}
+      />
+    </section>
+    <section class="bagian">
+      <h2>Ucapan karakter</h2>
+      <div class="isi-bagian">
+        {daftarUcapan.map(([k, label]) => (
+          <Kolom nama={`ucapan.${k}`} label={label} nilai={ucapan[k]} maks={60} lebar="separuh" />
+        ))}
+      </div>
+    </section>
+    <section class="bagian">
+      <h2>Google dan catatan kaki</h2>
+      <div class="isi-bagian">
+        <Kolom nama="judul" label="Judul di Google dan tab browser" nilai={profil.judul} maks={70} />
+        <Kolom nama="deskripsi" label="Keterangan di Google" nilai={profil.deskripsi} maks={200} baris={3} />
+        <Kolom nama="kaki" label="Catatan kaki" nilai={profil.kaki} maks={200} baris={2} />
+      </div>
+    </section>
+    <Simpan />
+  </form>
+</Admin>
+<script>
+  import '../../scripts/admin/utama.ts';
+</script>

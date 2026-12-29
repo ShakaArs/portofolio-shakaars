@@ -1,0 +1,49 @@
+---
+/* Halaman satu pesan, dipakai 404 dan 500. */
+import '../styles/situs/dasar.css';
+
+const { judul } = Astro.props as { judul: string };
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>{judul}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/ikon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <h1>{judul}</h1>
+      <slot />
+    </main>
+    <style>
+      main {
+        display: grid;
+        align-content: center;
+        gap: 1rem;
+        box-sizing: border-box;
+        max-width: 40rem;
+        min-height: 100dvh;
+        margin: auto;
+        padding: 2rem 1.5rem;
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+      h1 {
+        font-size: 2.25rem;
+        line-height: 1.15;
+      }
+      main :global(p) {
+        margin: 0;
+      }
+      main :global(code) {
+        padding: 0.125rem 0.5rem;
+        border-radius: 0.375rem;
+        background: var(--abu);
+      }
+    </style>
+  </body>
+</html>

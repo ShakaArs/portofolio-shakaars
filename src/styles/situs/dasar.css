@@ -1,0 +1,235 @@
+/* Portofolio Shaka Arisya
+   Semua ukuran memakai rem. Di layar lebar (2K sampai 4K) ukuran dasar huruf
+   membesar, jadi seluruh halaman ikut membesar dan tetap tajam. */
+
+@font-face {
+  font-family: 'Zalando Sans';
+  src: url(/font/zalando-sans.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --biru: #252272;
+  --redup: #5a5880;
+  --abu: #f4f4f8;
+  --garis: #e3e3ec;
+  --tepi: #c9c8dc;
+  --jingga: #f06b24;
+  --tua: #b8440a;
+  --access: linear-gradient(100deg, #3b1a9c 0%, #7321c0 48%, #c42a7d 100%);
+}
+html {
+  font-size: max(100%, 0.909vw);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--biru);
+  font-family: 'Zalando Sans', Arial, sans-serif;
+  line-height: normal;
+}
+[hidden] {
+  display: none !important;
+}
+a {
+  color: var(--biru);
+  -webkit-tap-highlight-color: transparent;
+}
+a:hover {
+  color: var(--tua);
+}
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(button, a, input, textarea):focus-visible {
+  outline: 0.1875rem solid var(--jingga);
+  outline-offset: 0.1875rem;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+h1:focus {
+  outline: none;
+}
+.ik {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kc {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.hp {
+  display: none;
+}
+
+.lebar {
+  max-width: 74rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-inline: 2rem;
+}
+.isi {
+  overflow-x: clip;
+  padding-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8.5rem;
+}
+.bagian {
+  scroll-margin-top: 6.25rem;
+}
+.tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+/* Tombol */
+.pil {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  box-sizing: border-box;
+  padding: 0 1.375rem;
+  border: 0.0625rem solid var(--biru);
+  border-radius: 6.1875rem;
+  background: var(--biru);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+.pil:hover {
+  color: #fff;
+}
+.pil.garis {
+  background: #fff;
+  border-color: var(--tepi);
+  color: var(--biru);
+}
+.pil.garis[aria-pressed='true'] {
+  background: var(--biru);
+  color: #fff;
+}
+.pil.jingga {
+  background: var(--jingga);
+  border-color: var(--jingga);
+  color: var(--biru);
+}
+.pil.pendek {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+}
+.bulat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0.0625rem solid var(--tepi);
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.25s;
+}
+@media (hover: none) {
+  .pil:active,
+  .bulat:active,
+  .saring button:active,
+  .daftar button:active {
+    transform: scale(0.96);
+  }
+}
+@media (hover: hover) {
+  .pil:hover,
+  .bulat:hover {
+    transform: translateY(-0.125rem);
+  }
+}
+
+/* Kepala halaman, kereta kecil mengikuti gulir */
+.atas {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+}
+.atas .lebar {
+  min-height: 4.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+.nama {
+  padding: 0.625rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.atas nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+.atas nav a {
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.gulir {
+  position: relative;
+  height: 0.125rem;
+  overflow-x: clip;
+  background: var(--garis);
+}
+.gulir i {
+  position: absolute;
+  inset: 0;
+  background: var(--jingga);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+.gulir span {
+  position: absolute;
+  left: 0;
+  bottom: 0.0625rem;
+  width: calc(100% - 3.5rem);
+  will-change: transform;
+  pointer-events: none;
+}
+.gulir img {
+  display: block;
+  width: 3.5rem;
+  height: auto;
+}

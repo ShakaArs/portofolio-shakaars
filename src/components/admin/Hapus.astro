@@ -1,0 +1,34 @@
+---
+/* Tombol hapus dengan pertanyaan lebih dulu. */
+interface Props {
+  aksi: 'hapusStasiun' | 'hapusProyek';
+  id: string;
+  apa: string;
+  nama: string;
+  akibat: string;
+  lanjut: string;
+}
+const { aksi, id, apa, nama, akibat, lanjut } = Astro.props;
+---
+
+<div class="hapus" data-hapus={aksi} data-id={id} data-lanjut={lanjut}>
+  <button type="button" class="tambah bahaya" data-buka>
+    <svg class="ik kc">
+      <use href="#i-buang"></use>
+    </svg>
+    Hapus {apa} ini
+  </button>
+  <dialog aria-labelledby="hapus-judul">
+    <h2 id="hapus-judul">Hapus {nama}?</h2>
+    <p>{akibat}</p>
+    <p class="kabar salah" role="alert" data-kabar></p>
+    <div>
+      <button type="button" class="pil garis" data-tutup>
+        Batal
+      </button>
+      <button type="button" class="pil merah" data-ya>
+        Hapus
+      </button>
+    </div>
+  </dialog>
+</div>

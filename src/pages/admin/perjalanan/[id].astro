@@ -1,0 +1,165 @@
+---
+import Hapus from '../../../components/admin/Hapus.astro';
+import Kolom from '../../../components/admin/Kolom.astro';
+import Larik from '../../../components/admin/Larik.astro';
+import LarikFoto from '../../../components/admin/LarikFoto.astro';
+import Saklar from '../../../components/admin/Saklar.astro';
+import Simpan from '../../../components/admin/Simpan.astro';
+import Admin from '../../../layouts/Admin.astro';
+import { SUASANA } from '../../../lib/db/skema.ts';
+import { satuStasiun } from '../../../lib/kelola.ts';
+import { LANGIT } from '../../../lib/suasana.ts';
+
+const baru = Astro.params.id === 'baru';
+const s = baru ? null : await satuStasiun(Astro.params.id!);
+if (!baru && !s) return Astro.redirect('/admin/perjalanan');
+---
+
+<Admin
+  judul={s?.pendek ?? 'Stasiun baru'}
+  kembali={{ teks: 'Perjalanan', url: '/admin/perjalanan' }}
+  formulir
+>
+  <form
+    data-aksi="simpanStasiun"
+    data-id={s?.id ?? ''}
+    data-lanjut="/admin/perjalanan/{id}"
+    data-jaga
+    novalidate
+  >
+    <section class="bagian">
+      <h2>Papan nama</h2>
+      <div class="papan" aria-hidden="true">
+        <span data-cermin="label">Magang</span>
+        <span data-cermin="tahun">2025</span>
+        <strong data-cermin="pendek">Nama stasiun</strong>
+      </div>
+      <div class="isi-bagian">
+        <Kolom
+          nama="pendek"
+          label="Nama di papan"
+          nilai={s?.pendek}
+          maks={24}
+          contoh="Bengkel Koding"
+          lebar="separuh"
+        />
+        <Kolom
+          nama="kode"
+          label="Kode stasiun"
+          nilai={s?.kode}
+          maks={4}
+          contoh="BKD"
+          petunjuk="Untuk peta di HP dan tiket."
+          lebar="separuh"
+        />
+        <Kolom
+          nama="label"
+          label="Jenis pengalaman"
+          nilai={s?.label}
+          maks={30}
+          contoh="Magang, Kerja, Organisasi"
+          lebar="separuh"
+        />
+        <Kolom
+          nama="tahun"
+          label="Tahun"
+          nilai={s?.tahun}
+          maks={24}
+          contoh="2024 sampai 2025"
+          lebar="separuh"
+        />
+      </div>
+    </section>
+
+    <section class="bagian">
+      <h2>Cerita singkat</h2>
+      <div class="isi-bagian">
+        <Kolom
+          nama="nama"
+          label="Nama lengkap tempatnya"
+          nilai={s?.nama}
+          maks={90}
+          contoh="Bengkel Koding, Teknik Informatika UDINUS"
+        />
+        <Kolom nama="peran" label="Peran Anda" nilai={s?.peran} maks={90} contoh="Mobile Developer" />
+        <Kolom nama="isi" label="Yang Anda kerjakan" nilai={s?.isi} maks={500} baris={4} />
+        <Kolom
+          nama="ucapan"
+          label="Ucapan karakter saat kereta tiba"
+          nilai={s?.ucapan}
+          maks={40}
+          contoh="Magang di sini."
+        />
+      </div>
+    </section>
+
+    <section class="bagian" id="kenangan">
+      <h2>Foto kenangan</h2>
+      <p>Dipajang di dinding biru, disorot bergantian. Kalau kosong, dindingnya tidak muncul.</p>
+      <LarikFoto nama="kenangan" foto={s?.kenangan ?? []} maks={40} contoh="Acara dan tahunnya" denganVideo />
+      <h3>Tombol di bawah dinding</h3>
+      <Larik
+        nama="tautan"
+        apa="tombol"
+        tambah="Tambah tombol"
+        maks={6}
+        kolom={[
+          { isi: 'teks', label: 'Tulisan', contoh: 'Lihat di Instagram', maks: 40 },
+          { isi: 'url', label: 'Alamat', contoh: 'https://', maks: 500 },
+        ]}
+        baris={s?.tautan ?? []}
+      />
+    </section>
+
+    <section class="bagian">
+      <h2>Foto produk</h2>
+      <p>Tumpukan foto di samping cerita, untuk tampilan aplikasi atau situsnya.</p>
+      <LarikFoto nama="foto" foto={s?.foto ?? []} maks={20} contoh="Beranda dan halaman masuk" />
+    </section>
+
+    <section class="bagian">
+      <h2>Suasana stasiun</h2>
+      <div class="kolom">
+        <div class="suasana" role="radiogroup" aria-label="Suasana stasiun">
+          {SUASANA.map((x) => (
+            <label>
+              <input type="radio" name="suasana" value={x} checked={x === (s?.suasana ?? 'cerah')} />
+              <img
+                src={`/img/perjalanan/${x}-k.webp`}
+                alt=""
+                width="320"
+                height="160"
+                loading="lazy"
+                style={`background:linear-gradient(${LANGIT[x].join()} 70%)`}
+              />
+              <span>{x[0].toUpperCase() + x.slice(1)}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+      <Saklar
+        nama="kuliah"
+        label="Tempat belajar"
+        petunjuk="Memakai ikon toga di peta, bukan ikon koper."
+        nyala={s?.kuliah ?? false}
+      />
+      <Saklar nama="wisuda" label="Karakter memakai jubah wisuda" nyala={s?.wisuda ?? false} />
+      <Saklar nama="tampil" label="Tampil di website" nyala={s?.tampil ?? true} />
+    </section>
+
+    <Simpan />
+  </form>
+  {s && (
+    <Hapus
+      aksi="hapusStasiun"
+      id={s.id}
+      apa="stasiun"
+      nama={`stasiun ${s.pendek}`}
+      akibat="Cerita dan foto di stasiun ini ikut terhapus dan tidak bisa dikembalikan. Kalau hanya ingin menyembunyikan, matikan saklar Tampil di website."
+      lanjut="/admin/perjalanan"
+    />
+  )}
+</Admin>
+<script>
+  import '../../../scripts/admin/utama.ts';
+</script>

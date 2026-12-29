@@ -1,0 +1,174 @@
+---
+import Hapus from '../../../components/admin/Hapus.astro';
+import Kolom from '../../../components/admin/Kolom.astro';
+import Larik from '../../../components/admin/Larik.astro';
+import PilihGambar from '../../../components/admin/PilihGambar.astro';
+import Saklar from '../../../components/admin/Saklar.astro';
+import Simpan from '../../../components/admin/Simpan.astro';
+import Admin from '../../../layouts/Admin.astro';
+import { JENIS } from '../../../lib/db/skema.ts';
+import { daftarStasiun, satuProyek } from '../../../lib/kelola.ts';
+
+const baru = Astro.params.id === 'baru';
+const [p, stasiun] = await Promise.all([baru ? null : satuProyek(Astro.params.id!), daftarStasiun()]);
+if (!baru && !p) return Astro.redirect('/admin/proyek');
+const di = p?.stasiunId ?? stasiun.at(-1)?.id;
+const BAB = ['Masalahnya', 'Yang saya kerjakan', 'Yang sulit', 'Hasilnya'].map((judul) => ({
+  judul,
+  isi: '',
+}));
+---
+
+<Admin judul={p?.nama ?? 'Proyek baru'} kembali={{ teks: 'Proyek', url: '/admin/proyek' }} formulir>
+  <form data-aksi="simpanProyek" data-id={p?.id ?? ''} data-lanjut="/admin/proyek/{id}" data-jaga novalidate>
+    <section class="bagian">
+      <h2>Tiket</h2>
+      <div class="isi-bagian">
+        <Kolom
+          nama="nama"
+          label="Nama proyek"
+          nilai={p?.nama}
+          maks={60}
+          contoh="SIRESMA, Sistem Resik Mandiri"
+          lebar="separuh"
+        />
+        <Kolom
+          nama="pendek"
+          label="Nama singkat"
+          nilai={p?.pendek}
+          maks={24}
+          contoh="SIRESMA"
+          petunjuk="Untuk layar HP dan judul cerita."
+          lebar="separuh"
+        />
+        <div class="kolom separuh">
+          <label for="k-jenis">Jenis</label>
+          <select id="k-jenis" name="jenis">
+            {JENIS.map((j) => (
+              <option selected={j === (p?.jenis ?? 'Mobile')}>{j}</option>
+            ))}
+          </select>
+        </div>
+        <Kolom
+          nama="tahun"
+          label="Tahun"
+          jenis="number"
+          nilai={p?.tahun ?? new Date().getFullYear()}
+          lebar="separuh"
+        />
+        <div class="kolom separuh">
+          <label for="k-stasiunId">Dikerjakan di stasiun</label>
+          <select id="k-stasiunId" name="stasiunId">
+            {stasiun.map((s) => (
+              <option value={s.id} selected={s.id === di}>
+                {s.pendek}, {s.tahun}
+              </option>
+            ))}
+          </select>
+        </div>
+        <Kolom
+          nama="status"
+          label="Status"
+          nilai={p?.status}
+          maks={40}
+          contoh="Terbit di Play Store"
+          lebar="separuh"
+        />
+        <Kolom
+          nama="peran"
+          label="Peran Anda"
+          nilai={p?.peran}
+          maks={80}
+          contoh="Mobile Developer"
+          lebar="separuh"
+        />
+        <Kolom
+          nama="teknologi"
+          label="Teknologi"
+          nilai={p?.teknologi}
+          maks={80}
+          contoh="Flutter, Firebase"
+          lebar="separuh"
+        />
+        <Kolom nama="isi" label="Penjelasan singkat" nilai={p?.isi} maks={300} baris={3} />
+      </div>
+      <div class="saklar-bawah">
+        <Saklar nama="tampil" label="Tampil di website" nyala={p?.tampil ?? true} />
+      </div>
+    </section>
+
+    <section class="bagian">
+      <h2>Gambar dan tautan</h2>
+      <PilihGambar
+        nama="gambar"
+        label="Gambar di balik sobekan tiket"
+        nilai={p?.gambar ?? ''}
+        rasio="1300 / 538"
+        petunjuk="Yang terlihat di kotak ini yang tampil di website. Gambar melebar paling pas."
+      />
+      <h3>Tautan</h3>
+      <p>Tautan pertama jadi tombol utama dan kode QR di halaman cerita.</p>
+      <Larik
+        nama="tautan"
+        apa="tautan"
+        tambah="Tambah tautan"
+        maks={6}
+        kolom={[
+          { isi: 'teks', label: 'Tulisan', contoh: 'Play Store, Kode, Situs', maks: 40 },
+          { isi: 'url', label: 'Alamat', contoh: 'https://', maks: 500 },
+        ]}
+        baris={p?.tautan ?? []}
+      />
+    </section>
+
+    <section class="bagian" id="cerita">
+      <h2>Halaman cerita</h2>
+      <Saklar
+        nama="cerita"
+        label="Proyek ini punya halaman cerita"
+        petunjuk="Tombol Baca ceritanya muncul di tiketnya."
+        nyala={p?.cerita ?? false}
+      />
+      <div data-kalau="cerita">
+        <div class="isi-bagian">
+          <Kolom nama="ceritaRingkas" label="Kalimat pembuka" nilai={p?.ceritaRingkas} maks={200} baris={2} />
+        </div>
+        <PilihGambar
+          nama="ceritaGambar"
+          label="Gambar besar"
+          nilai={p?.ceritaGambar ?? ''}
+          rasio="2480 / 1029"
+          petunjuk="Kalau kosong, memakai gambar tiket."
+          bolehKosong
+        />
+        <h3>Isi cerita</h3>
+        <Larik
+          nama="ceritaBab"
+          apa="bagian"
+          tambah="Tambah bagian"
+          maks={10}
+          kolom={[
+            { isi: 'judul', label: 'Judul', maks: 50 },
+            { isi: 'isi', label: 'Isi', baris: 4, maks: 1500 },
+          ]}
+          baris={p?.ceritaBab.length ? p.ceritaBab : BAB}
+        />
+      </div>
+    </section>
+
+    <Simpan />
+  </form>
+  {p && (
+    <Hapus
+      aksi="hapusProyek"
+      id={p.id}
+      apa="proyek"
+      nama={p.nama}
+      akibat="Tiket, gambar, dan ceritanya ikut terhapus dan tidak bisa dikembalikan. Kalau hanya ingin menyembunyikan, matikan saklar Tampil di website."
+      lanjut="/admin/proyek"
+    />
+  )}
+</Admin>
+<script>
+  import '../../../scripts/admin/utama.ts';
+</script>

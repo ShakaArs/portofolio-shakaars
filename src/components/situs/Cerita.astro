@@ -1,0 +1,142 @@
+---
+/* Halaman cerita satu proyek. Dibuka lewat #cerita-<id>, diatur oleh src/scripts/situs/cerita.js */
+import { encode } from 'uqr';
+import type { Isi, Proyek } from '../../lib/isi.ts';
+
+interface Props {
+  proyek: Proyek;
+  isi: Isi;
+}
+const { proyek, isi } = Astro.props;
+const { stasiun } = isi;
+const n = stasiun.findIndex((s) => s.id === proyek.stasiunId);
+const ke = stasiun[n];
+const asal = stasiun[n - 1] ?? { kode: 'AWL', pendek: 'Titik awal', th: ke.th };
+const lanjut = stasiun[n + 1];
+const [utama, ...lain] = proyek.tautan;
+const ajakan =
+  utama && (utama.teks === 'Play Store' || utama.teks === 'App Store' ? `Buka di ${utama.teks}` : utama.teks);
+
+const qr = utama && encode(utama.url, { ecc: 'M', border: 3 });
+const titik = qr?.data
+  .flatMap((baris, y) => baris.flatMap((isi, x) => (isi ? [`M${x} ${y}h1v1h-1z`] : [])))
+  .join('');
+---
+
+<main class="lebar isi kisah" id={`cerita-${proyek.id}`} hidden>
+  <div>
+    <a class="kembali" href="#proyek">
+      <svg class="ik kc">
+        <use href="#i-kiri"></use>
+      </svg>
+      Kembali ke tiket
+    </a>
+    <div class="kisah-atas">
+      <h1 tabindex="-1">{proyek.pendek}</h1>
+      <p>{proyek.ceritaRingkas}</p>
+    </div>
+  </div>
+  <img
+    class="besar"
+    src={proyek.ceritaGambar || proyek.gambar}
+    alt={`Tampilan ${proyek.nama}`}
+    loading="lazy"
+  />
+  <div class="pas">
+    <div class="pas-kiri">
+      <div class="kop">
+        <span>Boarding pass {proyek.pendek}</span>
+        <em>{proyek.jenis}</em>
+      </div>
+      <div class="pas-isi">
+        <div class="lintas">
+          <div>
+            <b>{asal.kode}</b>
+            <span>{asal.pendek}</span>
+            <strong>{asal.th}</strong>
+          </div>
+          <div class="garis-rute" aria-hidden="true">
+            <i></i>
+            <u></u>
+            <svg>
+              <use href="#i-kereta"></use>
+            </svg>
+            <u></u>
+            <i></i>
+          </div>
+          <div class="ujung">
+            <b>{ke.kode}</b>
+            <span>{ke.pendek}</span>
+            <strong>{proyek.tahun}</strong>
+          </div>
+        </div>
+        <dl>
+          <div>
+            <dt>Peran</dt>
+            <dd>{proyek.peran}</dd>
+          </div>
+          <div>
+            <dt>Teknologi</dt>
+            <dd>{proyek.teknologi}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{proyek.status}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    {qr && (
+      <div class="pas-kanan">
+        <i class="lubang" />
+        <i class="lubang" />
+        <svg
+          viewBox={`0 0 ${qr.size} ${qr.size}`}
+          role="img"
+          aria-label={`Kode QR ke ${utama.teks}`}
+          shape-rendering="crispEdges"
+        >
+          <path d={titik} fill="#252272" />
+        </svg>
+        <b>Pindai untuk ke {utama.teks}</b>
+        <a class="pil jingga hp" href={utama.url}>
+          {ajakan}
+        </a>
+      </div>
+    )}
+  </div>
+  {proyek.ceritaBab.length > 0 && (
+    <div class="bab">
+      {proyek.ceritaBab.map((b) => (
+        <section>
+          <h2>{b.judul}</h2>
+          {b.isi.split(/\n\s*\n/).map((p) => (
+            <p>{p}</p>
+          ))}
+        </section>
+      ))}
+    </div>
+  )}
+  {utama && (
+    <div class="tombol">
+      <a class="pil jingga" href={utama.url}>
+        {ajakan}
+      </a>
+      {lain.map((t) => (
+        <a class="pil garis" href={t.url}>
+          {t.teks}
+          <svg class="ik kc">
+            <use href="#i-luar" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  )}
+  <a class="lanjut" href="#rute" data-stasiun={(lanjut ?? ke).id}>
+    <img src="/img/perjalanan/poster.webp" alt="" width="2000" height="1000" loading="lazy" />
+    <span>
+      <small>{lanjut ? `Stasiun berikutnya, ${lanjut.th}` : `Stasiun proyek ini, ${ke.th}`}</small>
+      <b>{(lanjut ?? ke).pendek}</b>
+    </span>
+  </a>
+</main>

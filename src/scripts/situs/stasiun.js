@@ -1,0 +1,143 @@
+import { $, aman, diam, getar, ikon, jepit, lebar, teks } from './alat.js';
+import { PROYEK, STASIUN, UCAPAN, kini } from './isi.js';
+import { kenangan } from './kenangan.js';
+import { AdeganStasiun } from './mesin/adegan-stasiun.js';
+import { main, topi } from './pemandu.js';
+import { pilih, saring } from './tiket.js';
+import { tumpukan } from './tumpukan.js';
+
+/* Papan nama stasiun: digambar dari data, lalu dipasang di papan yang berdiri di peron */
+const huruf = document.fonts
+  ? Promise.all(['700', '600'].map((b) => document.fonts.load(b + ' 60px "Zalando Sans"'))).catch(() => {})
+  : Promise.resolve();
+async function papanNama(i) {
+  await huruf;
+  const s = STASIUN[i],
+    k = document.createElement('canvas'),
+    c = k.getContext('2d'),
+    W = (k.width = 1536),
+    H = (k.height = 444),
+    F = 'px "Zalando Sans", system-ui, sans-serif',
+    judul = s.pendek.toUpperCase();
+  c.fillStyle = '#252272';
+  c.fillRect(0, 0, W, H);
+  c.fillStyle = '#f06b24';
+  c.fillRect(0, H - 34, W, 34);
+  c.fillStyle = '#fff';
+  c.fillRect(0, H - 42, W, 8);
+  c.textBaseline = 'alphabetic';
+  c.fillStyle = '#ffb27f';
+  c.font = '600 62' + F;
+  c.fillText(s.label, 72, 108);
+  c.textAlign = 'right';
+  c.fillStyle = '#fff';
+  c.fillText(s.tahun.replace(' sampai ', '–'), W - 72, 108);
+  c.textAlign = 'left';
+  let u = 230;
+  c.font = '700 ' + u + F;
+  u = Math.min(u, Math.floor((u * (W - 144)) / c.measureText(judul).width));
+  c.font = '700 ' + u + F;
+  c.fillText(judul, 72 - u * 0.05, 252 + u * 0.36);
+  return k;
+}
+
+/* Perjalanan: kereta datang ke stasiun yang dipilih, ceritanya dan tumpukan fotonya ikut berganti */
+const JEDA = 4200;
+let putar = false,
+  jamPutar = 0;
+$('peta').style.setProperty('--n', STASIUN.length);
+$('titik').innerHTML = STASIUN.map(
+  (s) =>
+    `<button type="button" aria-label="${aman(s.pendek)}, ${aman(s.tahun)}"><i>${ikon(s.kuliah ? 'toga' : 'koper')}</i><span class="panjang">${aman(s.pendek)}</span><span class="singkat">${aman(s.kode)}</span><small>${aman(s.th)}</small></button>`,
+).join('');
+const titik = [...$('titik').children];
+export const rel = AdeganStasiun($('adegan'), $('kanvas-rute'), STASIUN, papanNama, {
+  pindah: (i) => {
+    getar(8);
+    henti();
+    stasiun(i);
+  },
+  tiba: (i) => {
+    if (i !== kini.st) return;
+    if (!kini.diPeron && kini.bagian === 'rute')
+      main(
+        STASIUN[i].wisuda
+          ? [...topi(STASIUN[i].ucapan, 1500), ['sapa', 1800]]
+          : [['sapa', 2500, STASIUN[i].ucapan]],
+      );
+    if (putar) {
+      if (i === STASIUN.length - 1) henti();
+      else jamPutar = setTimeout(() => stasiun(i + 1), JEDA);
+    }
+  },
+});
+export function stasiun(i, awal) {
+  const lama = kini.st;
+  kini.st = jepit(0, STASIUN.length - 1, i);
+  const s = STASIUN[kini.st];
+  $('peta').style.setProperty('--i', kini.st);
+  titik.forEach((b, n) => {
+    b.setAttribute('aria-pressed', n === kini.st);
+    b.classList.toggle('lewat', n <= kini.st);
+  });
+  $('st-mundur').disabled = !kini.st;
+  $('st-maju').disabled = kini.st === STASIUN.length - 1;
+  teks('st-label', s.label);
+  teks('st-tahun', s.tahun);
+  teks('st-nama', s.nama);
+  teks('st-peran', s.peran);
+  teks('st-isi', s.isi);
+  $('st-proyek').innerHTML = PROYEK.filter((p) => p.stasiunId === s.id)
+    .map(
+      (p) => `<button type="button" data-id="${p.id}"><span>${aman(p.nama)}</span>${ikon('kanan')}</button>`,
+    )
+    .join('');
+  $('adegan').setAttribute('aria-label', 'Kereta datang dari tikungan lalu berhenti di stasiun ' + s.pendek);
+  tumpukan(s);
+  kenangan(s);
+  rel.ke(kini.st);
+  if (!awal && lama !== kini.st && !kini.diPeron && kini.bagian === 'rute' && lebar.matches)
+    main(
+      s.wisuda
+        ? [['arah', 3600, UCAPAN.menuju + ' ' + s.pendek]]
+        : [
+            ['peluit', 1200, UCAPAN.peluit],
+            ['arah', 2800, UCAPAN.menuju + ' ' + s.pendek],
+          ],
+    );
+}
+function henti() {
+  putar = false;
+  clearTimeout(jamPutar);
+  $('st-putar').setAttribute('aria-pressed', false);
+  $('st-putar').innerHTML = ikon('putar', 1) + '<span>Putar perjalanan</span>';
+}
+$('st-putar').onclick = () => {
+  if (putar) {
+    henti();
+    return;
+  }
+  putar = true;
+  $('st-putar').setAttribute('aria-pressed', true);
+  $('st-putar').innerHTML = ikon('henti', 1) + '<span>Berhenti</span>';
+  $('peta').scrollIntoView({ block: 'start', behavior: diam ? 'instant' : 'smooth' });
+  if (kini.st === STASIUN.length - 1) stasiun(0);
+  else if (rel.keadaan.tahap === 'diam') stasiun(kini.st + 1);
+};
+export const pilihStasiun = (i) => {
+  henti();
+  stasiun(i);
+};
+titik.forEach((b, i) => {
+  b.onclick = () => pilihStasiun(i);
+});
+$('st-mundur').onclick = () => pilihStasiun(kini.st - 1);
+$('st-maju').onclick = () => pilihStasiun(kini.st + 1);
+$('st-proyek').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  henti();
+  saring('Semua');
+  pilih(b.dataset.id);
+  $('proyek').scrollIntoView();
+};

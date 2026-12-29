@@ -1,0 +1,11 @@
+---
+/* Bilah simpan yang selalu terlihat di bawah layar. */
+const { teks = 'Simpan' } = Astro.props as { teks?: string };
+---
+
+<div class="simpan">
+  <p role="status" data-kabar-form></p>
+  <button class="pil jingga" type="submit">
+    {teks}
+  </button>
+</div>

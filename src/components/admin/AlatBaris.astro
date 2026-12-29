@@ -1,0 +1,22 @@
+---
+/* Tombol naik, turun, dan hapus untuk satu baris di dalam larik. */
+const { apa } = Astro.props as { apa: string };
+---
+
+<div class="alat">
+  <button type="button" class="kotak" data-naik aria-label={`Naikkan ${apa}`}>
+    <svg class="ik naik">
+      <use href="#i-kanan"></use>
+    </svg>
+  </button>
+  <button type="button" class="kotak" data-turun aria-label={`Turunkan ${apa}`}>
+    <svg class="ik turun">
+      <use href="#i-kanan"></use>
+    </svg>
+  </button>
+  <button type="button" class="kotak" data-buang aria-label={`Hapus ${apa}`}>
+    <svg class="ik">
+      <use href="#i-buang"></use>
+    </svg>
+  </button>
+</div>

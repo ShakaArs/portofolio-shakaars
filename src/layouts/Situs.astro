@@ -1,0 +1,41 @@
+---
+import '../styles/situs/dasar.css';
+import '../styles/situs/masinis.css';
+import '../styles/situs/perjalanan.css';
+import '../styles/situs/kenangan.css';
+import '../styles/situs/pembesar.css';
+import '../styles/situs/tiket.css';
+import '../styles/situs/gerbong.css';
+import '../styles/situs/kontak.css';
+import '../styles/situs/cerita.css';
+import '../styles/situs/pemandu.css';
+import '../styles/situs/layar-kecil.css';
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+}
+const { judul, deskripsi } = Astro.props;
+const sampul = new URL('/sampul.jpg', Astro.url).href;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>{judul}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="description" content={deskripsi} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:image" content={sampul} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/ikon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/font/zalando-sans.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

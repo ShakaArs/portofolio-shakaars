@@ -1,0 +1,47 @@
+---
+/* Daftar foto: unggah dari galeri (boleh banyak sekaligus), dan video YouTube kalau `denganVideo`. */
+import type { Foto } from '../../lib/isi.ts';
+import BarisFoto from './BarisFoto.astro';
+
+interface Props {
+  nama: string;
+  foto: Foto[];
+  maks: number;
+  contoh: string;
+  denganVideo?: boolean;
+}
+const { nama, foto, maks, contoh, denganVideo } = Astro.props;
+---
+
+<div class="larik" data-larik={nama} data-maks={maks} data-unggah>
+  <template>
+    <BarisFoto foto={{ besar: '', kecil: '', ket: '', video: '' }} contoh={contoh} />
+  </template>
+  {foto.map((f) => (
+    <BarisFoto foto={f} contoh={contoh} />
+  ))}
+  <div class="tambah-foto">
+    <label class="tambah">
+      <svg class="ik kc">
+        <use href="#i-gambar"></use>
+      </svg>
+      Pilih foto
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple data-berkas />
+    </label>
+    {denganVideo && (
+      <div class="tambah-video">
+        <input
+          type="url"
+          placeholder="Tempel alamat video YouTube"
+          aria-label="Alamat video YouTube"
+          data-video
+          autocomplete="off"
+        />
+        <button type="button" class="tambah" data-ambil-video>
+          Tambah video
+        </button>
+      </div>
+    )}
+  </div>
+  <p class="kabar" role="status" data-kabar></p>
+</div>

@@ -1,0 +1,51 @@
+---
+import Cerita from '../components/situs/Cerita.astro';
+import Dok from '../components/situs/Dok.astro';
+import Ikon from '../components/situs/Ikon.astro';
+import Keahlian from '../components/situs/Keahlian.astro';
+import Kepala from '../components/situs/Kepala.astro';
+import Kontak from '../components/situs/Kontak.astro';
+import Pembesar from '../components/situs/Pembesar.astro';
+import Pembuka from '../components/situs/Pembuka.astro';
+import Perjalanan from '../components/situs/Perjalanan.astro';
+import Tiket from '../components/situs/Tiket.astro';
+import Situs from '../layouts/Situs.astro';
+import { ambilIsi, LABEL_ISI } from '../lib/isi.ts';
+import { jsonAman } from '../lib/teks.ts';
+
+const isi = await ambilIsi();
+// Pengunjung selalu dapat halaman jadi. Setelah satu menit, halamannya diperbarui diam-diam di belakang.
+if (Astro.cache.enabled) Astro.cache.set({ maxAge: 60, swr: 86400, tags: [LABEL_ISI] });
+const { profil, proyek, gerbong } = isi;
+
+// Yang dikirim ke browser. Teks cerita sudah ada di halamannya, jadi tidak diulang di sini.
+const untukBrowser = {
+  ...isi,
+  profil: { nama: profil.nama, judul: profil.judul, email: profil.email },
+  proyek: proyek.map(({ ceritaRingkas, ceritaGambar, ceritaBab, ...p }) => p),
+};
+---
+
+<Situs judul={profil.judul} deskripsi={profil.deskripsi}>
+  <Ikon />
+  <Kepala nama={profil.nama} />
+  <main class="lebar isi" id="beranda">
+    <Pembuka isi={isi} />
+    <Perjalanan />
+    <Tiket proyek={proyek} />
+    <Keahlian gerbong={gerbong} />
+    <Kontak profil={profil} />
+  </main>
+  {proyek
+    .filter((p) => p.cerita)
+    .map((p) => (
+      <Cerita proyek={p} isi={isi} />
+    ))}
+  <div class="pojok" id="pojok" aria-hidden="true"></div>
+  <Dok />
+  <Pembesar />
+  <script is:inline type="application/json" id="isi" set:html={jsonAman(untukBrowser)} />
+  <script>
+    import '../scripts/situs/utama.js';
+  </script>
+</Situs>

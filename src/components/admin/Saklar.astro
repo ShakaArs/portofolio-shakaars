@@ -1,0 +1,18 @@
+---
+interface Props {
+  nama: string;
+  label: string;
+  petunjuk?: string;
+  nyala: boolean;
+}
+const { nama, label, petunjuk, nyala } = Astro.props;
+---
+
+<label class="saklar">
+  <span>
+    <b>{label}</b>
+    {petunjuk && <small>{petunjuk}</small>}
+  </span>
+  <input type="checkbox" role="switch" name={nama} checked={nyala} />
+  <i aria-hidden="true"></i>
+</label>

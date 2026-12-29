@@ -1,0 +1,59 @@
+---
+import Kolom from '../../components/admin/Kolom.astro';
+import Larik from '../../components/admin/Larik.astro';
+import Simpan from '../../components/admin/Simpan.astro';
+import Admin from '../../layouts/Admin.astro';
+import { ambilPengaturan } from '../../lib/isi.ts';
+import { daftarKeahlian } from '../../lib/kelola.ts';
+
+const [{ gerbong }, keahlian] = await Promise.all([ambilPengaturan(), daftarKeahlian()]);
+---
+
+<Admin judul="Keahlian" formulir>
+  <p class="antar">Keretanya punya tiga gerbong, satu gerbong untuk satu kelompok keahlian.</p>
+  <form data-aksi="simpanGerbong" data-jaga novalidate>
+    {gerbong.map((g, i) => (
+      <section class="bagian">
+        <h2>Gerbong {i + 1}</h2>
+        <div class="isi-bagian">
+          <Kolom nama={`gerbong.${i}.nama`} label="Nama kelompok" nilai={g.nama} maks={24} />
+        </div>
+        <Larik
+          nama={`gerbong.${i}.isi`}
+          apa="keahlian"
+          tambah="Tambah keahlian"
+          maks={12}
+          kolom={[
+            { isi: 'nama', label: 'Keahlian', contoh: 'Flutter', maks: 40 },
+            { isi: 'dipakai', label: 'Dipakai di', contoh: 'KLIK 7, SIRESMA', maks: 90 },
+          ]}
+          baris={keahlian.filter((k) => k.gerbong === i).map(({ nama, dipakai }) => ({ nama, dipakai }))}
+        />
+        <details>
+          <summary>Teks tentang jenis keretanya</summary>
+          <div class="isi-bagian">
+            <Kolom
+              nama={`gerbong.${i}.kereta`}
+              label="Jenis kereta"
+              nilai={g.kereta}
+              maks={40}
+              lebar="separuh"
+            />
+            <Kolom
+              nama={`gerbong.${i}.ucapan`}
+              label="Ucapan karakter"
+              nilai={g.ucapan}
+              maks={40}
+              lebar="separuh"
+            />
+            <Kolom nama={`gerbong.${i}.keterangan`} label="Keterangan" nilai={g.keterangan} maks={90} />
+          </div>
+        </details>
+      </section>
+    ))}
+    <Simpan />
+  </form>
+</Admin>
+<script>
+  import '../../scripts/admin/utama.ts';
+</script>

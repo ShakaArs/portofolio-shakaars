@@ -1,0 +1,36 @@
+<dialog class="zum" id="zum" aria-label="Foto diperbesar">
+  <div class="zum-atas">
+    <p>
+      <b data-z="ket"></b>
+      <span data-z="hitung"></span>
+    </p>
+    <button class="bulat" type="button" data-z="kurang" aria-label="Perkecil">
+      <svg class="ik">
+        <use href="#i-kurang" />
+      </svg>
+    </button>
+    <button class="bulat" type="button" data-z="tambah" aria-label="Perbesar">
+      <svg class="ik">
+        <use href="#i-zum" />
+      </svg>
+    </button>
+    <button class="bulat" type="button" data-z="tutup" aria-label="Tutup">
+      <svg class="ik">
+        <use href="#i-tutup" />
+      </svg>
+    </button>
+  </div>
+  <div class="zum-panggung" data-z="panggung" tabindex="-1">
+    <img data-z="gambar" alt="" draggable="false" />
+  </div>
+  <button class="bulat zum-sisi" type="button" data-z="mundur" aria-label="Foto sebelumnya">
+    <svg class="ik">
+      <use href="#i-kiri" />
+    </svg>
+  </button>
+  <button class="bulat zum-sisi kanan" type="button" data-z="maju" aria-label="Foto berikutnya">
+    <svg class="ik">
+      <use href="#i-kanan" />
+    </svg>
+  </button>
+</dialog>

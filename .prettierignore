@@ -1,0 +1,8 @@
+dist
+node_modules
+.astro
+data
+public
+package-lock.json
+src/components/situs/Ikon.astro
+src/scripts/situs/mesin/gerak.json

@@ -1,0 +1,28 @@
+---
+interface Props {
+  nama: string;
+}
+const { nama } = Astro.props;
+---
+
+<header class="atas" id="atas">
+  <div class="lebar">
+    <a class="nama" href="#atas">
+      {nama}
+    </a>
+    <nav aria-label="Utama">
+      <a href="#rute">Pengalaman</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#keahlian">Keahlian</a>
+    </nav>
+    <a class="pil pendek" href="#kontak">
+      Hubungi saya
+    </a>
+  </div>
+  <div class="gulir" aria-hidden="true">
+    <i id="maju"></i>
+    <span id="kecil">
+      <img src="/img/kecil.webp" alt="" width="390" height="113" />
+    </span>
+  </div>
+</header>

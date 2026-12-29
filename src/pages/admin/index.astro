@@ -1,0 +1,64 @@
+---
+/* Ringkasan: apa saja yang masih kosong di website, lengkap dengan jalan pintasnya. */
+import Admin from '../../layouts/Admin.astro';
+import { daftarProyek, daftarStasiun } from '../../lib/kelola.ts';
+
+const [stasiun, proyek] = await Promise.all([daftarStasiun(), daftarProyek()]);
+const tanpaKenangan = stasiun.filter((s) => s.tampil && !s.kenangan);
+const tanpaCerita = proyek.filter((p) => p.tampil && !p.cerita);
+const sembunyi = [
+  ...stasiun.filter((s) => !s.tampil).map((s) => ({ nama: s.pendek, url: `/admin/perjalanan/${s.id}` })),
+  ...proyek.filter((p) => !p.tampil).map((p) => ({ nama: p.nama, url: `/admin/proyek/${p.id}` })),
+];
+const DAFTAR = [
+  {
+    judul: 'Belum punya foto kenangan',
+    isi: 'Dinding biru di stasiun ini belum muncul untuk pengunjung.',
+    tautan: tanpaKenangan.map((s) => ({ nama: s.pendek, url: `/admin/perjalanan/${s.id}#kenangan` })),
+  },
+  {
+    judul: 'Belum punya halaman cerita',
+    isi: 'Cerita singkat tentang masalah, peran, dan hasilnya membantu perekrut mengenal cara kerja Anda.',
+    tautan: tanpaCerita.map((p) => ({ nama: p.nama, url: `/admin/proyek/${p.id}#cerita` })),
+  },
+  { judul: 'Sedang disembunyikan', isi: 'Hanya terlihat di sini, tidak di website.', tautan: sembunyi },
+].filter((d) => d.tautan.length);
+---
+
+<Admin judul="Ringkasan">
+  <div class="pintas">
+    <a class="pil jingga" href="/admin/proyek/baru">
+      <svg class="ik kc" aria-hidden="true">
+        <use href="#i-tambah"></use>
+      </svg>
+      Tambah proyek
+    </a>
+    <a class="pil garis" href="/admin/perjalanan/baru">
+      <svg class="ik kc" aria-hidden="true">
+        <use href="#i-tambah"></use>
+      </svg>
+      Tambah stasiun
+    </a>
+  </div>
+  <p class="jumlah">
+    Website Anda berisi <a href="/admin/perjalanan">{stasiun.length} stasiun</a> dan{' '}
+    <a href="/admin/proyek">{proyek.length} proyek</a>.
+  </p>
+  {DAFTAR.map((d) => (
+    <section class="lengkapi">
+      <h2>{d.judul}</h2>
+      <p>{d.isi}</p>
+      <ul>
+        {d.tautan.map((t) => (
+          <li>
+            <a href={t.url}>{t.nama}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {!DAFTAR.length && <p class="kosong">Semua stasiun punya foto kenangan, dan semua proyek punya cerita.</p>}
+</Admin>
+<script>
+  import '../../scripts/admin/utama.ts';
+</script>

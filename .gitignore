@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+
+# Rahasia dan isi database, jangan diunggah ke GitHub
+.env
+data/

@@ -1,0 +1,97 @@
+---
+import type { Proyek } from '../../lib/isi.ts';
+import { terbilang } from '../../lib/teks.ts';
+
+interface Props {
+  proyek: Proyek[];
+}
+const { proyek } = Astro.props;
+const jenis = ['Semua', ...new Set(proyek.map((p) => p.jenis))];
+---
+
+<section id="proyek" class="bagian">
+  <div class="judul">
+    <div>
+      <h2>Tiket perjalanan</h2>
+      <p>
+        <span class="luas">{terbilang(proyek.length)} proyek. Sobek tiketnya, lihat isinya.</span>
+        <span class="hp">Geser tiketnya, sobek untuk melihat.</span>
+      </p>
+    </div>
+    <div class="saring" id="saring" role="group" aria-label="Saring proyek">
+      {jenis.map((j) => (
+        <button type="button" aria-pressed="false">
+          {j}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="loket">
+    <div class="daftar" id="daftar">
+      {proyek.map((p) => (
+        <button type="button" data-id={p.id}>
+          <span class="panjang">{p.nama}</span>
+          <span class="singkat">{p.pendek}</span>
+          <small>{p.tahun}</small>
+        </button>
+      ))}
+    </div>
+    <div class="tiket" id="tiket">
+      <div class="lembar">
+        <div class="kop">
+          <span id="t-nama"></span>
+          <em id="t-jenis"></em>
+        </div>
+        <div class="badan">
+          <div class="lintas">
+            <div>
+              <b id="t-a1"></b>
+              <span id="t-a2"></span>
+              <strong id="t-a3"></strong>
+            </div>
+            <div class="garis-rute" aria-hidden="true">
+              <i></i>
+              <u></u>
+              <svg>
+                <use href="#i-kereta" />
+              </svg>
+              <u></u>
+              <i></i>
+            </div>
+            <div class="ujung">
+              <b id="t-b1"></b>
+              <span id="t-b2"></span>
+              <strong id="t-b3"></strong>
+            </div>
+          </div>
+          <p id="t-isi"></p>
+          <dl>
+            <div>
+              <dt>Peran</dt>
+              <dd id="t-peran"></dd>
+            </div>
+            <div>
+              <dt>Teknologi</dt>
+              <dd id="t-tek"></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="sobekan" id="sobekan">
+        <img id="t-gambar" alt="" width="1300" height="538" />
+        <div class="bon" id="bon">
+          <i class="lubang"></i>
+          <i class="lubang"></i>
+          <b id="t-status"></b>
+          <button class="pil jingga" type="button" id="sobek">
+            Sobek tiket untuk melihat
+          </button>
+        </div>
+        <button class="pil garis pendek pasang" type="button" id="pasang" hidden>
+          Pasang lagi
+        </button>
+      </div>
+      <div class="tautan" id="tautan"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import type { Isi } from '../../lib/isi.ts';
+
+interface Props {
+  gerbong: Isi['gerbong'];
+}
+const { gerbong } = Astro.props;
+---
+
+<section id="keahlian" class="bagian">
+  <div class="judul">
+    <div>
+      <h2>Isi gerbong</h2>
+      <p>Tarik keretanya ke kiri atau kanan.</p>
+    </div>
+    <div class="saring" id="gerbong" role="group" aria-label="Pilih gerbong">
+      {gerbong.map((g) => (
+        <button type="button">{g.nama}</button>
+      ))}
+    </div>
+  </div>
+  <div class="langsir" id="langsir">
+    <i class="batu" aria-hidden="true"></i>
+    <div class="rangkai" id="rangkai">
+      <img
+        src="/img/kereta.webp"
+        alt="Lokomotif, kereta panoramic hijau, kereta stainless steel, dan kereta wisata cokelat berbalkon, tampak samping"
+        width="4096"
+        height="241"
+        draggable="false"
+        decoding="async"
+      />
+    </div>
+  </div>
+  <p class="jenis" id="jenis"></p>
+  <div class="muatan" id="muatan"></div>
+</section>
