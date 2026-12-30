@@ -1,0 +1,4 @@
+-- Pelajaran dari naik kereta: disiplin. Hanya mengganti isi bawaan, isian dari admin dibiarkan.
+
+UPDATE pengaturan SET nilai = json_set(nilai, '$.tema', 'Perjalanan menggunakan kereta api itu mengajarkan saya *disiplin*, karena di dalamnya ada ketepatan waktu, keteraturan, dan ketertiban. Keretanya berhenti di banyak *stasiun*, dan di tiap stasiun saya belajar hal baru. Saya juga tidak sendirian. Di *gerbong* selalu ada teman, rekan, dan atasan yang ikut membantu. *Barang bawaannya* skill saya, dan sampai sekarang masih terus bertambah.')
+WHERE kunci = 'profil' AND json_extract(nilai, '$.tema') = 'Perjalanan menggunakan kereta api itu mengajarkan saya untuk tidak buru-buru. Keretanya berhenti di banyak *stasiun*, dan di tiap stasiun saya belajar hal baru. Saya juga tidak sendirian, karena di *gerbong* selalu ada teman, rekan, dan atasan yang ikut membantu. *Barang bawaannya* skill saya, dan sampai sekarang masih terus bertambah.';

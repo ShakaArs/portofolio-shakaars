@@ -15,7 +15,7 @@ export const PROFIL = {
     { teks: 'LinkedIn', url: 'https://www.linkedin.com/in/shaka-arisya/' },
   ],
   kaki: 'Situs pribadi, tidak berafiliasi dengan PT Kereta Api Indonesia (Persero).',
-  tema: 'Perjalanan menggunakan kereta api itu mengajarkan saya untuk tidak buru-buru. Keretanya berhenti di banyak *stasiun*, dan di tiap stasiun saya belajar hal baru. Saya juga tidak sendirian, karena di *gerbong* selalu ada teman, rekan, dan atasan yang ikut membantu. *Barang bawaannya* skill saya, dan sampai sekarang masih terus bertambah.',
+  tema: 'Perjalanan menggunakan kereta api itu mengajarkan saya *disiplin*, karena di dalamnya ada ketepatan waktu, keteraturan, dan ketertiban. Keretanya berhenti di banyak *stasiun*, dan di tiap stasiun saya belajar hal baru. Saya juga tidak sendirian. Di *gerbong* selalu ada teman, rekan, dan atasan yang ikut membantu. *Barang bawaannya* skill saya, dan sampai sekarang masih terus bertambah.',
   bersama: {
     awal: 'Banyak teman yang ikut di perjalanan ini.',
     bersama: 'Kami sempat berhenti di stasiun yang sama.',
