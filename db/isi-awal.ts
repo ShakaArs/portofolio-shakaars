@@ -15,7 +15,7 @@ export const PROFIL = {
     { teks: 'LinkedIn', url: 'https://www.linkedin.com/in/shaka-arisya/' },
   ],
   kaki: 'Situs pribadi, tidak berafiliasi dengan PT Kereta Api Indonesia (Persero).',
-  tema: 'Perjalanan menggunakan kereta api itu mengajarkan saya *disiplin*, karena di dalamnya ada ketepatan waktu, keteraturan, dan ketertiban. Penumpang di *gerbong* adalah rekan kuliah dan rekan kerja, yang tadinya tidak saya kenal. Di tiap *stasiun* saya belajar hal baru dan jadi kenal dengan mereka, baik yang tujuannya sama maupun yang berbeda. *Barang bawaannya* skill saya, dan sampai sekarang masih terus bertambah.',
+  tema: 'Perjalanan menggunakan kereta api itu mengajarkan saya *disiplin*: tepat waktu, teratur, dan tertib. Di tiap *stasiun* saya jadi kenal rekan kuliah dan rekan kerja yang tadinya asing.',
   bersama: {
     awal: 'Banyak teman yang ikut di perjalanan ini.',
     bersama: 'Kami sempat berhenti di stasiun yang sama.',
@@ -29,7 +29,7 @@ export const GERBONG = [
     nama: 'Mobile',
     kereta: 'Kereta Panoramic',
     keterangan:
-      'Teman kuliah, warga Sambiroto, dan orang kantor punya pendapat masing-masing. Dari mereka saya belajar melihat satu masalah dari beberapa sudut pandang.',
+      'Dari teman kuliah, warga Sambiroto, dan orang kantor, saya belajar melihat satu masalah dari beberapa sudut pandang.',
     ucapan: 'Panoramic, kelihatan dari segala sisi.',
     isi: [
       {
@@ -62,7 +62,7 @@ export const GERBONG = [
     nama: 'Web',
     kereta: 'Kereta Stainless Steel',
     keterangan:
-      'Tahun 2024 saya diminta untuk kuat. Waktu itu saya kuliah sambil magang di Bengkel Koding dan LLDIKTI, dan juga belajar di Apple Foundation. Semuanya harus selesai, jadi saya tidak boleh gampang menyerah.',
+      'Tahun 2024 saya diminta untuk kuat: kuliah, magang di dua tempat, dan belajar di Apple Foundation.',
     ucapan: 'Stainless, di sini saya diminta kuat.',
     isi: [
       {
@@ -95,7 +95,7 @@ export const GERBONG = [
     nama: 'Produk dan tim',
     kereta: 'Kereta Wisata',
     keterangan:
-      'Kebiasaan orang di kampus, di Sambiroto, dan di kantor tidak sama. Saya yang menyesuaikan diri, dan dari situ saya belajar menghargai budaya tiap tempat.',
+      'Kebiasaan orang di kampus, di Sambiroto, dan di kantor berbeda. Saya belajar menghargai budaya tiap tempat.',
     ucapan: 'Kawis, ada unsur budayanya.',
     isi: [
       {
@@ -162,7 +162,7 @@ export const STASIUN = [
     ucapan: 'Alhamdulillah, wisuda!',
     logo: '/img/logo/udinus.webp',
     penumpang:
-      'Saya kuliah di sini bersama *teman-teman seangkatan*, dari 2021 sampai wisuda. Yang mengajari kami para *dosen* Teknik Informatika.',
+      'Saya kuliah di sini bersama *teman-teman seangkatan*, diajar para *dosen* Teknik Informatika.',
     tautan: [],
     foto: [
       {
@@ -250,7 +250,7 @@ export const STASIUN = [
     ucapan: 'Turun langsung ke warga.',
     logo: '/img/logo/ppk.webp',
     penumpang:
-      'Saya memimpin *tim SIRESMA*, didampingi *dosen* kami. Di lapangan, kami bekerja langsung dengan *warga Sambiroto* yang memakai aplikasinya.',
+      'Saya memimpin *tim SIRESMA* dan bekerja langsung dengan *warga Sambiroto*, didampingi *dosen* kami.',
     tautan: [{ teks: 'Lihat di Instagram', url: 'https://www.instagram.com/p/CuQk62XScHC/' }],
     foto: [
       {
@@ -321,8 +321,7 @@ export const STASIUN = [
     isi: 'Membangun versi mobile dari platform belajar kampus dengan Flutter, untuk kelas mobile, data science, dan web.',
     ucapan: 'Kelasnya pindah ke HP.',
     logo: '/img/logo/bengkod.webp',
-    penumpang:
-      'Aplikasinya saya buat bersama *tim Bengkel Koding*. Yang memakainya *mahasiswa*, untuk membuka kelas lewat HP.',
+    penumpang: 'Aplikasinya saya buat bersama *tim Bengkel Koding*, untuk dipakai *mahasiswa*.',
     tautan: [
       {
         teks: 'Buka di Play Store',
@@ -407,7 +406,7 @@ export const STASIUN = [
     ucapan: 'Magang di sini.',
     logo: '/img/logo/lldikti.webp',
     penumpang:
-      'Saya magang di sini bersama *teman-teman*. Kebutuhan aplikasinya dijelaskan *pembimbing* dan *pegawai LLDIKTI*, lalu saya buat rancangannya.',
+      'Saya magang bersama *teman-teman*. Kebutuhan aplikasinya dijelaskan *pembimbing* dan *pegawai LLDIKTI*.',
     tautan: [],
     foto: [
       {
@@ -441,7 +440,7 @@ export const STASIUN = [
     ucapan: 'Dipakai 2.500 orang lebih.',
     logo: '/img/logo/indosat.webp',
     penumpang:
-      'Saya masuk *tim Elang AI* dan bekerja dengan arahan *atasan* kami. Aplikasinya dipakai *tim sales* saat mengunjungi outlet.',
+      'Saya bekerja di *tim Elang AI* dengan arahan *atasan* kami. Yang memakai aplikasinya *tim sales*.',
     tautan: [],
     foto: [
       {
@@ -471,7 +470,7 @@ export const STASIUN = [
     ucapan: 'Stasiun saya sekarang.',
     logo: '/img/logo/mustika.webp',
     penumpang:
-      'Sekarang saya bekerja di sini bersama *tim MIS* dan *atasan* saya. Sistemnya dipakai *rekan kantor* dari bagian lain.',
+      'Sekarang saya bekerja bersama *tim MIS* dan *atasan* saya. Sistemnya dipakai *rekan kantor* dari bagian lain.',
     tautan: [
       { teks: 'My MIS di Play Store', url: 'https://play.google.com/store/apps/details?id=com.misptmjl.app' },
       { teks: 'Notulen di Play Store', url: 'https://play.google.com/store/apps/details?id=com.mis.notulen' },
@@ -538,8 +537,7 @@ export const STASIUN = [
     isi: 'Juli 2026 saya mengerjakan website AkaRaya dK, usaha kontraktor dan desain interior. Isinya layanan, cara kerja, portofolio proyek, sampai formulir konsultasi. Websitenya sudah online dan bisa dibuka lewat tombol di bawah.',
     ucapan: 'Websitenya sudah online.',
     logo: '/img/logo/freelance.webp',
-    penumpang:
-      'Proyek ini saya kerjakan sendiri. Kebutuhannya saya bicarakan langsung dengan *AkaRaya*, sampai websitenya online.',
+    penumpang: 'Proyek ini saya kerjakan sendiri, dan kebutuhannya saya bicarakan langsung dengan *AkaRaya*.',
     tautan: [{ teks: 'Buka akaraya.id', url: 'https://akaraya.id/' }],
     foto: [
       {

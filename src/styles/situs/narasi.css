@@ -8,8 +8,8 @@
 }
 .narasi {
   max-width: 60rem;
-  /* Tingginya tetap tiga baris, supaya isi di bawahnya tidak naik turun saat pindah stasiun */
-  min-height: 3lh;
+  /* Tingginya tetap dua baris, supaya isi di bawahnya tidak naik turun saat pindah stasiun */
+  min-height: 2lh;
   margin: 2.75rem 0 0;
   font-family: 'Zalando Sans Lebar', 'Zalando Sans', Arial, sans-serif;
   font-size: 2.0625rem;
