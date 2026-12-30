@@ -152,7 +152,7 @@ export const sahProfil = z.object({
   judul: wajib(70),
   deskripsi: wajib(200),
   kaki: teks(200),
-  tema: teks(420),
+  tema: teks(600),
   bersama: z.object({ awal: wajib(90), bersama: wajib(90), berpisah: wajib(90), penutup: wajib(60) }),
   ucapan: z.object(
     Object.fromEntries(Object.keys(LABEL_UCAPAN).map((k) => [k, wajib(60)])) as Record<
