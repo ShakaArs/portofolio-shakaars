@@ -184,6 +184,16 @@
   color: var(--biru);
   cursor: pointer;
 }
+.jeda.teks {
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  width: auto;
+  padding: 0 1.125rem 0 0.875rem;
+  border-radius: 1.375rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
 .jeda[hidden] {
   display: none;
 }

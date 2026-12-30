@@ -293,8 +293,8 @@ export const AdeganKereta = function (kartu, kanvas, sorot, lapor) {
     ke(dekat === henti && Math.abs(jauh) * k > 44 ? jepit(-1, 2, henti + Math.sign(jauh)) : dekat); // tarikan pendek pun sudah cukup
     if (henti !== lama && lapor.gerbong) lapor.gerbong(henti);
   };
-  kartu.addEventListener('pointerup', lepas);
-  kartu.addEventListener('pointercancel', lepas);
+  addEventListener('pointerup', lepas);
+  addEventListener('pointercancel', lepas);
 
   function langkah(ms) {
     jalan = 0;

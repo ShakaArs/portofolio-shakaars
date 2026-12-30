@@ -50,7 +50,7 @@ export function Kolase(el, pilih) {
   /* Lebarnya baru pasti setelah gambarnya masuk, jadi jumlah salinan dihitung ulang tiap kali berubah */
   const ukuran = new ResizeObserver(() => {
     for (const j of jalur) {
-      j.lebar = j.seri.offsetWidth;
+      j.lebar = j.seri.getBoundingClientRect().width;
       if (!j.lebar) continue;
       const perlu = Math.ceil(el.clientWidth / j.lebar) + 1;
       while (j.el.children.length > perlu) j.el.lastElementChild.remove();
@@ -77,7 +77,8 @@ export function Kolase(el, pilih) {
   }
   function langkah(t) {
     raf = 0;
-    const dt = jepit(0, 0.05, (t - lalu) / 1000);
+    // Waktunya diukur antar gambar saja. Di browser yang sedang berat, cap waktunya bisa jauh di belakang jam.
+    const dt = lalu ? jepit(0, 0.05, (t - lalu) / 1000) : 1 / 60;
     lalu = t;
     const tuju = tarik || fokus || diam ? 0 : ditunjuk ? 0.25 : 1;
     laju += (tuju - laju) * Math.min(1, dt * 5);
@@ -87,19 +88,22 @@ export function Kolase(el, pilih) {
     nyala();
   }
   function nyala() {
-    if (raf || !terlihat || !jalur.length) return;
-    if (diam && !tarik && Math.abs(luncur) < 2) return;
-    if (performance.now() - lalu > 200) lalu = performance.now();
+    if (raf) return;
+    if (!terlihat || !jalur.length || (diam && !tarik && Math.abs(luncur) < 2)) {
+      lalu = 0;
+      return;
+    }
     raf = requestAnimationFrame(langkah);
   }
   new IntersectionObserver((e) => {
-    terlihat = e[0].isIntersecting;
+    terlihat = e[e.length - 1].isIntersecting;
     nyala();
   }).observe(el);
 
   /* Digeser: pointer baru ditangkap setelah jelas mendatar, supaya klik dan gulir halaman tetap normal */
   el.addEventListener('pointerdown', (e) => {
     if (e.button) return;
+    fokus = false;
     tarik = { id: e.pointerId, x: e.clientX, mulai: e.clientX, t: e.timeStamp, geser: false };
     luncur = 0;
   });
@@ -127,8 +131,9 @@ export function Kolase(el, pilih) {
     setTimeout(() => (baruGeser = false));
     nyala();
   };
-  el.addEventListener('pointerup', lepas);
-  el.addEventListener('pointercancel', lepas);
+  // Didengar dari seluruh halaman, karena tetikusnya bisa saja dilepas di luar kolase
+  addEventListener('pointerup', lepas);
+  addEventListener('pointercancel', lepas);
   el.addEventListener('pointerenter', (e) => (ditunjuk = e.pointerType === 'mouse'));
   el.addEventListener('pointerleave', () => (ditunjuk = false));
   el.addEventListener('click', (e) => {

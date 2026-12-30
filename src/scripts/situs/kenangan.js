@@ -76,7 +76,7 @@ function jalanSorot() {
 }
 new IntersectionObserver(
   (e) => {
-    terlihat = e[0].isIntersecting;
+    terlihat = e[e.length - 1].isIntersecting;
     jalanSorot();
   },
   { threshold: 0.35 },

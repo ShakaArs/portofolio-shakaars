@@ -672,8 +672,8 @@ export const AdeganStasiun = function (kartu, kanvas, daftar, papan, lapor) {
     const n = jepit(0, daftar.length - 1, tujuan + (d < 0 ? 1 : -1));
     if (n !== tujuan) lapor.pindah(n);
   };
-  kartu.addEventListener('pointerup', lepas);
-  kartu.addEventListener('pointercancel', lepas);
+  addEventListener('pointerup', lepas);
+  addEventListener('pointercancel', lepas);
 
   new IntersectionObserver(
     (e) => {

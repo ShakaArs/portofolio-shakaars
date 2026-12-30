@@ -723,6 +723,8 @@
   transition-duration: 0.01ms !important;
   transition-delay: 0s !important;
   animation-duration: 0.01ms !important;
+  /* Tanpa ini, animasi yang berulang terus malah diputar sangat cepat dan terlihat bergetar */
+  animation-iteration-count: 1 !important;
 }
 .diam .bs-alam * {
   animation: none;

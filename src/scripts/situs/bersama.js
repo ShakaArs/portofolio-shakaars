@@ -99,7 +99,7 @@ if (el) {
   function langkah(t) {
     raf = 0;
     if (!terlihat) return;
-    jam += jepit(0, 0.05, (t - lalu) / 1000);
+    jam += lalu ? jepit(0, 0.05, (t - lalu) / 1000) : 1 / 60;
     lalu = t;
     if (jam > ULANG) jam = 0;
     gambar();
@@ -107,7 +107,7 @@ if (el) {
   }
   const nyala = () => {
     if (raf || !terlihat || !rel) return;
-    lalu = performance.now();
+    lalu = 0;
     raf = requestAnimationFrame(langkah);
   };
 
@@ -129,7 +129,7 @@ if (el) {
     if (diam) return;
     new IntersectionObserver(
       (e) => {
-        terlihat = e[0].isIntersecting;
+        terlihat = e[e.length - 1].isIntersecting;
         if (terlihat) el.classList.add('tampak');
         nyala();
       },

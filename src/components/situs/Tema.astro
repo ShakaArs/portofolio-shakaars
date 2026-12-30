@@ -1,5 +1,5 @@
 ---
-/* Alasan memilih tema kereta, ditulis sebagai narasi. */
+/* Yang dipelajari dari naik kereta, langsung kalimatnya tanpa judul. */
 import { tebal } from '../../scripts/situs/tebal.js';
 
 interface Props {
@@ -8,9 +8,6 @@ interface Props {
 const { kata } = Astro.props;
 ---
 
-<section class="tema" id="tema" aria-labelledby="tm-judul">
-  <div class="judul">
-    <h2 id="tm-judul">Kenapa kereta?</h2>
-  </div>
+<section class="tema" id="tema" aria-label="Perjalanan dengan kereta api">
   <p class="narasi" set:html={tebal(kata)} />
 </section>

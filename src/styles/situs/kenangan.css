@@ -95,6 +95,7 @@
 /* Foto yang disorot mendekat pelan, seperti diingat kembali */
 .kn-bingkai img {
   animation: kn-dekat 9s ease-in-out infinite alternate;
+  will-change: transform;
 }
 @keyframes kn-dekat {
   from {

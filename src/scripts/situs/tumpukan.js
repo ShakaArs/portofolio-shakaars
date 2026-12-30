@@ -111,8 +111,8 @@ const lepasFoto = (e) => {
   getar(8);
   gantiFoto(1, { x: g.d, t });
 };
-$('tumpuk').addEventListener('pointerup', lepasFoto);
-$('tumpuk').addEventListener('pointercancel', lepasFoto);
+addEventListener('pointerup', lepasFoto);
+addEventListener('pointercancel', lepasFoto);
 $('tumpuk').addEventListener('click', (e) => {
   if (performance.now() - habisTarik < 80) return;
   const k = e.target.closest('.kartu-foto');
