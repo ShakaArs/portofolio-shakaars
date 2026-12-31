@@ -20,7 +20,7 @@ export const PROFIL = {
     awal: 'Banyak teman yang ikut di perjalanan ini.',
     bersama: 'Kami sempat berhenti di stasiun yang sama.',
     berpisah: 'Setelah itu, lanjut ke tujuan masing-masing.',
-    penutup: 'Maknai setiap perjalanan.',
+    penutup: 'Maknai setiap momen dalam perjalanan.',
   },
 };
 
@@ -158,11 +158,11 @@ export const STASIUN = [
     suasana: 'pagi',
     orang: 'wisuda',
     peran: 'Teknik Informatika, Fakultas Ilmu Komputer',
-    isi: 'Lulus cumlaude. Di sini saya mulai membuat situs web dan aplikasi, dari tugas kuliah sampai proyek untuk desa sendiri.',
+    isi: 'Saya lulus dari Teknik Informatika dengan predikat cumlaude. Selama kuliah, saya membangun beberapa website dan aplikasi mobile, termasuk APOTI untuk posyandu di desa saya.',
     ucapan: 'Alhamdulillah, wisuda!',
     logo: '/img/logo/udinus.webp',
     penumpang:
-      'Saya kuliah di sini bersama *teman-teman seangkatan*, diajar para *dosen* Teknik Informatika.',
+      'Masa kuliah saya jalani bersama *teman-teman seangkatan*, dengan bimbingan para *dosen* Teknik Informatika.',
     tautan: [],
     foto: [
       {
@@ -204,10 +204,11 @@ export const STASIUN = [
     suasana: 'cerah',
     orang: 'organisasi',
     peran: 'Front End Developer',
-    isi: 'Membuat situs FIKRANIA, acara seni dan budaya fakultas, bersama tim berisi tiga orang. Pendaftarannya tersambung ke notifikasi panitia.',
+    isi: 'FIKRANIA adalah acara seni dan budaya yang diadakan BEM FIK UDINUS. Website ini menangani pendaftarannya melalui Google Forms, lengkap dengan pembuatan PDF dan notifikasi WhatsApp.',
     ucapan: 'Di sini saya bikin FIKRANIA.',
     logo: '/img/logo/bem.webp',
-    penumpang: 'Situsnya saya kerjakan bertiga dengan *teman satu tim*. Acaranya diurus *panitia FIKRANIA*.',
+    penumpang:
+      'Bersama *dua rekan satu tim*, saya membangun website FIKRANIA untuk membantu *panitia* dan *peserta* acara.',
     tautan: [{ teks: 'Lihat di Instagram', url: 'https://www.instagram.com/p/CxLHXYlP60I/' }],
     foto: [
       { besar: '/img/foto/bem-1.webp', kecil: '/img/foto/bem-1-k.webp', ket: 'Beranda situs FIKRANIA' },
@@ -246,11 +247,11 @@ export const STASIUN = [
     suasana: 'siang',
     orang: 'pengabdian',
     peran: 'Project Manager, Front End Developer',
-    isi: 'Memimpin tim SIRESMA, sistem bank sampah untuk warga Sambiroto, Semarang. Aplikasinya terbit di Play Store dan dipakai 140 pengguna.',
+    isi: 'SIRESMA adalah sistem informasi bank sampah untuk TPS3R Resik Mandiri di Sambiroto, Semarang. Saya berperan sebagai project manager sekaligus front end developer. Aplikasinya terbit di Play Store dan digunakan 140 pengguna.',
     ucapan: 'Turun langsung ke warga.',
     logo: '/img/logo/ppk.webp',
     penumpang:
-      'Saya memimpin *tim SIRESMA* dan bekerja langsung dengan *warga Sambiroto*, didampingi *dosen* kami.',
+      'Saya memimpin *tim SIRESMA* dan berdiskusi langsung dengan *warga Sambiroto* tentang kebutuhan mereka.',
     tautan: [{ teks: 'Lihat di Instagram', url: 'https://www.instagram.com/p/CuQk62XScHC/' }],
     foto: [
       {
@@ -318,10 +319,11 @@ export const STASIUN = [
     suasana: 'sore',
     orang: 'koding',
     peran: 'Front End Mobile Developer',
-    isi: 'Membangun versi mobile dari platform belajar kampus dengan Flutter, untuk kelas mobile, data science, dan web.',
+    isi: 'Bengkel Koding adalah platform belajar di UDINUS. Saya merancang dan mengembangkan versi mobile-nya dengan Flutter dan Riverpod, untuk kelas mobile, data science, dan web.',
     ucapan: 'Kelasnya pindah ke HP.',
     logo: '/img/logo/bengkod.webp',
-    penumpang: 'Aplikasinya saya buat bersama *tim Bengkel Koding*, untuk dipakai *mahasiswa*.',
+    penumpang:
+      'Saya mengerjakan aplikasi ini bersama *satu rekan mobile developer*, *tim backend*, dan seorang *scrum master*.',
     tautan: [
       {
         teks: 'Buka di Play Store',
@@ -368,11 +370,11 @@ export const STASIUN = [
     suasana: 'emas',
     orang: 'belajar',
     peran: 'SwiftUI Developer',
-    isi: 'Belajar membuat aplikasi iOS, lalu membangun MoGu, pengingat servis motor, bersama tim berisi enam orang.',
+    isi: 'Di sini saya belajar membuat aplikasi iOS dengan SwiftUI. Tim kami membangun MoGu, pengingat servis motor. Idenya berawal dari pengalaman saya sendiri saat motor bermasalah di jalan.',
     ucapan: 'Kenalan dengan SwiftUI.',
     logo: '/img/logo/apple.webp',
     penumpang:
-      'Satu tim isinya *enam orang*. Waktu itu saya baru belajar SwiftUI, dibantu *teman satu tim* dan *mentor*.',
+      'Di tim berisi *enam orang* dengan latar belakang berbeda, saya belajar menyatukan ide menjadi satu aplikasi.',
     tautan: [],
     foto: [
       {
@@ -402,11 +404,11 @@ export const STASIUN = [
     suasana: 'senja',
     orang: 'kantor',
     peran: 'Junior Mobile Application Developer',
-    isi: 'Mengerjakan KLIK 7, aplikasi pemantauan tunjangan sertifikasi dosen, dari rancangan UI/UX sampai frontend.',
+    isi: 'KLIK 7 adalah aplikasi untuk memantau tunjangan sertifikasi dosen. Saya mengerjakannya dari rancangan UI/UX sampai frontend dengan Flutter, supaya dosen mudah memantau status tunjangannya.',
     ucapan: 'Magang di sini.',
     logo: '/img/logo/lldikti.webp',
     penumpang:
-      'Saya magang bersama *teman-teman*. Kebutuhan aplikasinya dijelaskan *pembimbing* dan *pegawai LLDIKTI*.',
+      'Saya mengerjakan KLIK 7 bersama *teman-teman satu tim*, dengan masukan dari para *kepala divisi*.',
     tautan: [],
     foto: [
       {
@@ -436,11 +438,11 @@ export const STASIUN = [
     suasana: 'malam',
     orang: 'tim',
     peran: 'Mobile Developer',
-    isi: 'Magang Januari sampai April 2025 membangun Elang AI, yang dipakai lebih dari 2.500 anggota tim sales di Jawa Tengah, Jawa Timur, dan Bali Nusra. Lanjut sebagai pekerja lepas sampai Juni untuk Elang AI v2, Mitra Elang, Elang AI Pro, dan BRAIND.',
+    isi: 'Saya magang pada Januari sampai April 2025 dan ikut merilis Elang AI, yang digunakan lebih dari 2.500 anggota tim sales. Setelah itu saya lanjut sebagai pekerja lepas hingga Juni untuk Elang AI v2, Mitra Elang, Elang AI Pro, dan BRAIND.',
     ucapan: 'Dipakai 2.500 orang lebih.',
     logo: '/img/logo/indosat.webp',
     penumpang:
-      'Saya bekerja di *tim Elang AI* dengan arahan *atasan* kami. Yang memakai aplikasinya *tim sales*.',
+      'Sebagai bagian dari *Tim Elang*, saya membangun aplikasi yang digunakan *tim sales* Indosat di lapangan.',
     tautan: [],
     foto: [
       {
@@ -466,11 +468,10 @@ export const STASIUN = [
     suasana: 'pagi',
     orang: 'rekan',
     peran: 'Software Developer, Management Information System',
-    isi: 'Saya merancang ulang tampilan web MIS, sistem informasi yang dipakai di dalam perusahaan, lalu mengerjakan aplikasi mobile-nya. My MIS dan Notulen Mustika sekarang sudah ada di Play Store.',
+    isi: 'Saya merancang ulang tampilan web MIS, sistem informasi internal perusahaan, lalu mengembangkan aplikasi mobile-nya. My MIS dan Notulen Mustika sudah tersedia di Play Store.',
     ucapan: 'Stasiun saya sekarang.',
     logo: '/img/logo/mustika.webp',
-    penumpang:
-      'Sekarang saya bekerja bersama *tim MIS* dan *atasan* saya. Sistemnya dipakai *rekan kantor* dari bagian lain.',
+    penumpang: 'Saat ini saya bekerja di *tim MIS* bersama *atasan* dan *rekan kantor* dari berbagai bagian.',
     tautan: [
       { teks: 'My MIS di Play Store', url: 'https://play.google.com/store/apps/details?id=com.misptmjl.app' },
       { teks: 'Notulen di Play Store', url: 'https://play.google.com/store/apps/details?id=com.mis.notulen' },
@@ -534,10 +535,11 @@ export const STASIUN = [
     suasana: 'cerah',
     orang: 'klien',
     peran: 'Web Developer (Freelance)',
-    isi: 'Juli 2026 saya mengerjakan website AkaRaya dK, usaha kontraktor dan desain interior. Isinya layanan, cara kerja, portofolio proyek, sampai formulir konsultasi. Websitenya sudah online dan bisa dibuka lewat tombol di bawah.',
+    isi: 'AkaRaya dK adalah usaha kontraktor dan desain interior. Saya membangun website-nya dengan Laravel dan Tailwind CSS, mulai dari halaman layanan dan portofolio sampai formulir konsultasi.',
     ucapan: 'Websitenya sudah online.',
     logo: '/img/logo/freelance.webp',
-    penumpang: 'Proyek ini saya kerjakan sendiri, dan kebutuhannya saya bicarakan langsung dengan *AkaRaya*.',
+    penumpang:
+      'Proyek ini saya kerjakan secara mandiri, dengan kebutuhan yang dibicarakan langsung bersama *AkaRaya*.',
     tautan: [{ teks: 'Buka akaraya.id', url: 'https://akaraya.id/' }],
     foto: [
       {
